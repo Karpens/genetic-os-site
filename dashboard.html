@@ -13,9 +13,12 @@
   html,body{margin:0;height:100%;background:#050608;overflow:hidden;cursor:default}
   canvas{display:block;width:100vw;height:100vh}
   #skip{position:fixed;right:18px;bottom:14px;font:12px Menlo,Monaco,Consolas,monospace;color:#5b6170;letter-spacing:.04em;user-select:none}
+  #setup{display:none;position:fixed;left:50%;bottom:7vh;transform:translateX(-50%);padding:18px 26px;border-radius:14px;background:rgba(5,6,8,.92);border:1px solid #2a2f3a;font:15px/1.6 Menlo,Monaco,Consolas,monospace;color:#e9e3d6;text-align:center;white-space:nowrap}
+  #setup b{color:#ffc233}#setup a{color:#8fa6ff}
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="skip">click to skip</div>
+<div id="setup">Make it an app: in Safari choose <b>File → Add to Dock…</b><br><small>(Súbor → Pridať do Docku…)</small><br><a href="/#stats">open the dashboard →</a></div>
 <script>
 // The owner's way into the Full Marks dashboard (/#stats): an eye drawn out of text opens, looks around and
 // pulls you into its pupil, then the dashboard opens. Meant to be added to the Dock from Safari (File → Add
@@ -165,13 +168,19 @@ function frame(t) {
 setup(); addEventListener('resize', setup);
 const frozen = /[?#&]t=([\d.]+)/.exec(location.search + location.hash);   // ?t=1.5 shows one moment (for checking)
 if (BARE) document.getElementById('skip').remove();
+// ?setup in Safari: the eye keeps looking around and the page stays, so it can be added to the Dock.
+const inApp = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const SETUP = !inApp && /[?&]setup/.test(location.search);
 let gone = false;
-const go = () => { if (gone || frozen) return; gone = true; location.href = DASHBOARD; };
+const go = () => { if (gone || frozen || SETUP) return; gone = true; location.href = DASHBOARD; };
 addEventListener('click', go); addEventListener('keydown', go);
+if (SETUP) { document.getElementById('setup').style.display = 'block'; document.getElementById('skip').remove(); }
 if (frozen) { for (let s = 0; s <= +frozen[1]; s += 0.25) frame(s); frame(+frozen[1]); }
 else {
   const t0 = performance.now();
-  const tick = (now) => { const t = (now - t0) / 1000; frame(Math.min(t, END)); if (t >= END) go(); else requestAnimationFrame(tick); };
+  const tick = (now) => { const t = (now - t0) / 1000;
+    if (SETUP) { frame(t < 3.2 ? t : 1.25 + ((t - 3.2) % 1.95)); requestAnimationFrame(tick); return; }
+    frame(Math.min(t, END)); if (t >= END) go(); else requestAnimationFrame(tick); };
   requestAnimationFrame(tick);
 }
 </script>
