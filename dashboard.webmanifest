@@ -1,0 +1,15 @@
+{
+  "name": "Full Marks Dashboard",
+  "short_name": "FM Dashboard",
+  "description": "The Full Marks owner dashboard: visitors, sales and accounts.",
+  "id": "/dashboard",
+  "start_url": "/dashboard.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#050608",
+  "theme_color": "#050608",
+  "icons": [
+    { "src": "/img/dashboard-icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/img/dashboard-icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
