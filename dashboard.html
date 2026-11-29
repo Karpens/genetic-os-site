@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Full Marks Dashboard</title>
+<meta name="theme-color" content="#050608">
+<meta name="apple-mobile-web-app-title" content="FM Dashboard">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="/dashboard.webmanifest">
+<link rel="apple-touch-icon" href="/img/dashboard-icon-512.png">
+<link rel="icon" type="image/png" href="/img/dashboard-icon-192.png">
+<style>
+  html,body{margin:0;height:100%;background:#050608;overflow:hidden;cursor:default}
+  canvas{display:block;width:100vw;height:100vh}
+  #skip{position:fixed;right:18px;bottom:14px;font:12px Menlo,Monaco,Consolas,monospace;color:#5b6170;letter-spacing:.04em;user-select:none}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="skip">click to skip</div>
+<script>
+// The owner's way into the Full Marks dashboard (/#stats): an eye drawn out of text opens, looks around and
+// pulls you into its pupil, then the dashboard opens. Meant to be added to the Dock from Safari (File → Add
+// to Dock), so it opens in its own window like an app. Click or press a key to skip.
+const DASHBOARD = '/#stats';
+const END = 4.7; // seconds until the dashboard opens
+const BARE = /[?&]bare=1/.test(location.search); // no text on top (used to draw the app icon)
+
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const RAMP = " .'`,:;~-_+<>i!lI?/\\|()1{}[]rcvunxzjftLCJUYXZO0Qoahkbdpqwm*#MW&8%B@$";
+const FONT = 'Menlo, Monaco, Consolas, "Courier New", monospace';
+let W, H, dpr, cols, rows, cw, ch, low, lctx, col, cctx, atlas, noise, fs;
+
+function setup() {
+  dpr = Math.min(2, window.devicePixelRatio || 1); W = innerWidth; H = innerHeight;
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  fs = Math.max(9, Math.min(18, W / 150 / 0.6));          // about 150 characters across
+  cw = fs * 0.6; ch = fs * 1.3;                            // gaps between the rows, like a terminal
+  cols = Math.ceil(W / cw); rows = Math.ceil(H / ch);
+  low = document.createElement('canvas'); low.width = cols; low.height = rows; lctx = low.getContext('2d', { willReadFrequently: true });
+  col = document.createElement('canvas'); col.width = cols; col.height = rows; cctx = col.getContext('2d');
+  // every character of the ramp, white, once
+  const gw = Math.ceil(cw * dpr), gh = Math.ceil(ch * dpr);
+  atlas = document.createElement('canvas'); atlas.width = gw * RAMP.length; atlas.height = gh;
+  const a = atlas.getContext('2d'); a.fillStyle = '#fff'; a.font = `bold ${fs * dpr}px ${FONT}`; a.textBaseline = 'middle'; a.textAlign = 'center';
+  for (let i = 0; i < RAMP.length; i++) a.fillText(RAMP[i], i * gw + gw / 2, gh / 2 + dpr * 0.5);
+  atlas.gw = gw; atlas.gh = gh;
+  // fixed skin texture, one value per character
+  let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  noise = new Float32Array(cols * rows).map(() => rnd());
+}
+
+// ---------- the eye, drawn in screen coordinates onto the small canvas (one pixel per character) ----------
+let fibres = null;
+function eye(g, st) {
+  const cx = W / 2, cy = H * 0.47, ew = Math.min(W * 0.84, H * 1.85), eh = ew * 0.2;
+  g.save(); g.setTransform(cols / W, 0, 0, rows / H, 0, 0);
+  if (st.zoom > 1) { g.translate(st.px, st.py); g.scale(st.zoom, st.zoom); g.translate(-st.px, -st.py); }
+  // skin
+  let gr = g.createRadialGradient(cx, cy - eh * 0.4, eh * 0.5, cx, cy, Math.max(W, H) * 0.8);
+  gr.addColorStop(0, '#ffb27a'); gr.addColorStop(0.3, '#f08a4b'); gr.addColorStop(0.62, '#b8551f'); gr.addColorStop(1, '#3a1406');
+  g.fillStyle = gr; g.fillRect(-W, -H, W * 3, H * 3);
+  // brow shadow and the crease of the upper lid
+  gr = g.createLinearGradient(0, cy - eh * 4.5, 0, cy - eh * 1.2); gr.addColorStop(0, 'rgba(40,15,6,.75)'); gr.addColorStop(1, 'rgba(40,15,6,0)');
+  g.fillStyle = gr; g.fillRect(-W, -H, W * 3, cy - eh * 1.2 + H);
+  g.strokeStyle = 'rgba(90,38,16,.55)'; g.lineWidth = eh * 0.22; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(cx - ew * 0.56, cy - eh * 0.25); g.bezierCurveTo(cx - ew * 0.3, cy - eh * 2.35, cx + ew * 0.25, cy - eh * 2.45, cx + ew * 0.57, cy - eh * 0.45); g.stroke();
+  // the opening
+  const o = Math.max(0, st.open), Lx = cx - ew / 2, Ly = cy + eh * 0.12, Rx = cx + ew / 2, Ry = cy - eh * 0.08;
+  const top = cy - eh * 1.55 * o - eh * 0.04, bot = cy + eh * 1.05 * o + eh * 0.04;
+  const path = () => { g.beginPath(); g.moveTo(Lx, Ly); g.bezierCurveTo(cx - ew * 0.28, top, cx + ew * 0.22, top, Rx, Ry); g.bezierCurveTo(cx + ew * 0.22, bot, cx - ew * 0.28, bot, Lx, Ly); g.closePath(); };
+  if (o > 0.015) {
+    g.save(); path(); g.clip();
+    gr = g.createRadialGradient(cx, cy, eh * 0.3, cx, cy, ew * 0.55);
+    gr.addColorStop(0, '#ffffff'); gr.addColorStop(0.55, '#f4ece6'); gr.addColorStop(1, '#d9a89b');
+    g.fillStyle = gr; g.fillRect(Lx - 10, top - 10, ew + 20, bot - top + 20);
+    gr = g.createRadialGradient(Lx + ew * 0.05, Ly, 0, Lx + ew * 0.05, Ly, eh * 0.9); gr.addColorStop(0, 'rgba(214,108,98,.9)'); gr.addColorStop(1, 'rgba(214,108,98,0)');
+    g.fillStyle = gr; g.fillRect(Lx - 10, top - 10, ew * 0.3, bot - top + 20);
+    // iris
+    const r = eh * 1.22, ix = cx + st.gx * ew * 0.2, iy = cy + st.gy * eh * 0.35;
+    gr = g.createRadialGradient(ix, iy, 0, ix, iy, r);
+    gr.addColorStop(0, '#fff09a'); gr.addColorStop(0.3, '#ffc233'); gr.addColorStop(0.6, '#f08a12'); gr.addColorStop(0.84, '#8a3a06'); gr.addColorStop(1, '#1d0a02');
+    g.fillStyle = gr; g.beginPath(); g.arc(ix, iy, r, 0, Math.PI * 2); g.fill();
+    if (!fibres) { let s = 3; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647; fibres = Array.from({ length: 150 }, (_, k) => [k / 150 * Math.PI * 2 + rnd() * 0.03, rnd(), rnd()]); }
+    g.lineWidth = r * 0.035;
+    for (const [a, l, d] of fibres) { g.strokeStyle = l > 0.5 ? `rgba(255,226,150,${0.25 + d * 0.3})` : `rgba(55,25,5,${0.25 + d * 0.35})`;
+      g.beginPath(); g.moveTo(ix + Math.cos(a) * r * 0.4, iy + Math.sin(a) * r * 0.4); g.lineTo(ix + Math.cos(a) * r * (0.82 + d * 0.15), iy + Math.sin(a) * r * (0.82 + d * 0.15)); g.stroke(); }
+    g.strokeStyle = 'rgba(25,10,3,.9)'; g.lineWidth = r * 0.09; g.beginPath(); g.arc(ix, iy, r * 0.96, 0, Math.PI * 2); g.stroke();
+    // pupil and the light in it
+    g.fillStyle = '#020202'; g.beginPath(); g.arc(ix, iy, r * st.dil, 0, Math.PI * 2); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.95)'; g.beginPath(); g.ellipse(ix - r * 0.32, iy - r * 0.34, r * 0.17, r * 0.12, -0.5, 0, Math.PI * 2); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.45)'; g.beginPath(); g.arc(ix + r * 0.28, iy + r * 0.3, r * 0.06, 0, Math.PI * 2); g.fill();
+    // the upper lid's shadow on the eyeball
+    gr = g.createLinearGradient(0, top + eh * 0.2, 0, top + eh * 1.4); gr.addColorStop(0, 'rgba(45,18,6,.75)'); gr.addColorStop(1, 'rgba(45,18,6,0)');
+    g.fillStyle = gr; g.fillRect(Lx - 10, top - 10, ew + 20, eh * 1.6);
+    g.restore();
+  }
+  // lash line and lower lid
+  g.strokeStyle = '#2a0e04'; g.lineWidth = eh * (0.07 + 0.05 * Math.min(1, o)); g.lineJoin = 'round';
+  g.beginPath(); g.moveTo(Lx, Ly); g.bezierCurveTo(cx - ew * 0.28, top, cx + ew * 0.22, top, Rx, Ry); g.stroke();
+  g.strokeStyle = 'rgba(95,40,20,.85)'; g.lineWidth = eh * 0.05;
+  g.beginPath(); g.moveTo(Lx, Ly); g.bezierCurveTo(cx - ew * 0.28, bot, cx + ew * 0.22, bot, Rx, Ry); g.stroke();
+  g.restore();
+  return { px: cx + st.gx * ew * 0.2, py: cy + st.gy * eh * 0.35 };
+}
+
+// ---------- the timeline ----------
+const ease = (x) => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3);
+const io = (x) => { x = Math.max(0, Math.min(1, x)); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const seg = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
+function state(t) {
+  let open = ease(seg(t, 0.45, 1.25)) * 1.04 - 0.04 * io(seg(t, 1.25, 1.6));
+  open *= 1 - Math.sin(Math.PI * seg(t, 2.72, 2.98)) * 0.97;                     // a blink
+  const look = [[1.25, 0], [1.55, -0.55], [2.05, -0.55], [2.3, 0.5], [2.62, 0.5], [2.95, 0]];
+  let gx = 0;
+  for (let i = 1; i < look.length; i++) if (t >= look[i - 1][0]) gx = look[i - 1][1] + (look[i][1] - look[i - 1][1]) * io(seg(t, look[i - 1][0], look[i - 1][0] + 0.14 + (i % 2) * 0.05));
+  const gy = -0.08 * Math.sin(t * 2.1) * seg(t, 1.2, 1.5);
+  const dil = 0.36 + 0.12 * io(seg(t, 3.05, 3.45)) - 0.06 * io(seg(t, 1.0, 1.3)) * (1 - seg(t, 3.0, 3.2));
+  const zoom = 1 + Math.pow(io(seg(t, 3.6, END - 0.12)), 2.2) * 26;
+  return { open, gx, gy, dil, zoom };
+}
+
+let px = 0, py = 0;
+function frame(t) {
+  const st = state(t); st.px = px; st.py = py;
+  const p = eye(lctx, st); if (st.zoom <= 1.001) { px = p.px; py = p.py; }
+  const im = lctx.getImageData(0, 0, cols, rows).data, out = cctx.createImageData(cols, rows), od = out.data;
+  const g = ctx, gw = atlas.gw, gh = atlas.gh, n = RAMP.length, sx = cw * dpr, sy = ch * dpr;
+  g.globalCompositeOperation = 'source-over'; g.fillStyle = '#050608'; g.fillRect(0, 0, cv.width, cv.height);
+  const reveal = seg(t, 0, 0.55);
+  for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+    const i = y * cols + x, k = i * 4, R = im[k], G = im[k + 1], B = im[k + 2];
+    let L = (0.299 * R + 0.587 * G + 0.114 * B) / 255;
+    L = Math.min(1, Math.pow(L, 1.15) * (0.82 + 0.36 * noise[i]));
+    let c = Math.min(n - 1, Math.floor(L * n));
+    // the first half second: characters flicker until each one settles
+    if (noise[(i * 7) % noise.length] > reveal) c = Math.floor(Math.random() * n);
+    if (c > 0) g.drawImage(atlas, c * gw, 0, gw, gh, Math.round(x * sx), Math.round(y * sy), gw, gh);
+    const boost = 1.35 + 0.5 * (1 - L);
+    od[k] = Math.min(255, R * boost + 20); od[k + 1] = Math.min(255, G * boost + 6); od[k + 2] = Math.min(255, B * boost); od[k + 3] = 255;
+  }
+  cctx.putImageData(out, 0, 0);
+  g.globalCompositeOperation = 'multiply'; g.imageSmoothingEnabled = false;
+  g.drawImage(col, 0, 0, cols, rows, 0, 0, Math.round(cols * sx), Math.round(rows * sy));
+  g.globalCompositeOperation = 'source-over';
+  if (BARE) return;
+  // a terminal line and the caption, each on a dark plate
+  const plate = (x, y, w, h, a) => { g.fillStyle = `rgba(5,6,8,${0.88 * a})`; g.beginPath(); g.roundRect ? g.roundRect(x, y, w, h, 8 * dpr) : g.rect(x, y, w, h); g.fill(); };
+  g.font = `${13 * dpr}px ${FONT}`; g.textBaseline = 'top';
+  const cmd = '$ python3 fullmarks_dashboard.py', shown = cmd.slice(0, Math.floor(seg(t, 0, 0.6) * cmd.length)) + (Math.floor(t * 3) % 2 ? '▌' : '');
+  plate(10 * dpr, 8 * dpr, g.measureText(cmd + '▌').width + 16 * dpr, 26 * dpr, 1);
+  g.fillStyle = 'rgba(170,180,200,.9)'; g.fillText(shown, 18 * dpr, 14 * dpr);
+  const cap = 'FULL MARKS  ·  owner dashboard', sub = 'visitors · sales · accounts';
+  const ca = seg(t, 1.3, 1.6) * (1 - seg(t, 3.7, 4.0));
+  if (ca > 0) {
+    g.textAlign = 'center'; g.font = `bold ${Math.max(14, fs * 1.25) * dpr}px ${FONT}`;
+    const bw = g.measureText(cap).width + 48 * dpr, bh = Math.max(22, fs * 2) * dpr + Math.max(12, fs) * dpr * 1.6 + 24 * dpr;
+    plate(cv.width / 2 - bw / 2, cv.height * 0.86 - 12 * dpr, bw, bh, ca);
+    g.fillStyle = `rgba(255,236,200,${ca})`;
+    g.fillText(cap.slice(0, Math.ceil(seg(t, 1.3, 2.1) * cap.length)), cv.width / 2, cv.height * 0.86);
+    g.fillStyle = `rgba(170,178,196,${ca * seg(t, 2.1, 2.4)})`; g.font = `${Math.max(12, fs) * dpr}px ${FONT}`;
+    g.fillText(sub, cv.width / 2, cv.height * 0.86 + Math.max(22, fs * 2) * dpr); g.textAlign = 'left';
+  }
+}
+
+// ---------- run ----------
+setup(); addEventListener('resize', setup);
+const frozen = /[?#&]t=([\d.]+)/.exec(location.search + location.hash);   // ?t=1.5 shows one moment (for checking)
+if (BARE) document.getElementById('skip').remove();
+let gone = false;
+const go = () => { if (gone || frozen) return; gone = true; location.href = DASHBOARD; };
+addEventListener('click', go); addEventListener('keydown', go);
+if (frozen) { for (let s = 0; s <= +frozen[1]; s += 0.25) frame(s); frame(+frozen[1]); }
+else {
+  const t0 = performance.now();
+  const tick = (now) => { const t = (now - t0) / 1000; frame(Math.min(t, END)); if (t >= END) go(); else requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+}
+</script>
+</body></html>
