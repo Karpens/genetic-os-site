@@ -31,7 +31,9 @@ const MEMORY = join(here, 'fm-historia.json')
 const SITE = 'fullmarkss.com'
 const LEVELS = ['GCSE', 'AS', 'A2']
 const LEVEL_NAME = { GCSE: 'GCSE', AS: 'A-level · Year 12', A2: 'A-level · Year 13' }
-const FORMATS = ['quiz', 'notes', 'challenge', 'flashcards']
+// Notes and flashcards only: the 3D reels and the app carry the quizzes (a quiz is only the fallback
+// when a subject has no notes left).
+const FORMATS = ['notes', 'flashcards']
 const L = 'ABCD'
 
 const memo = (() => { try { return JSON.parse(readFileSync(MEMORY, 'utf8')) } catch { return {} } })()
@@ -57,7 +59,7 @@ const questionsOf = (s, l) => {
   return all.filter(shortQ)
 }
 const plain = (n) => String(n).replace(/\*\*/g, '').trim()
-const rich = (n, colour) => esc(n).replace(/\*\*([^*]+)\*\*/g, `<b style="color:${colour}">$1</b>`)
+const rich = (n, colour) => esc(n).replace(/\*\*([^*]+)\*\*/g, `<b style="color:${colour}">$1</b>`).replace(/\*([^*\s][^*]*)\*/g, '<i>$1</i>')
 const isTip = (n) => /^\**\s*exam (technique|tip)/i.test(n)
 const isEval = (n) => /^\**\s*evaluation/i.test(n)
 const notesFor = (x) => {
@@ -294,13 +296,15 @@ for (const [i, html] of slides.entries()) await shoot(tab, html, join(dir, `${i 
 await browser.close()
 
 // ---------- caption ----------
-const tags = ['#gcse', '#alevel', '#revision', '#studygram', '#studytips', `#${subject === 'computing' ? 'computerscience' : subject === 'further' ? 'furthermaths' : subject}`, `#${level === 'GCSE' ? 'gcserevision' : 'alevelrevision'}`, '#exams', '#fullmarks', '#ukstudents']
+const tags = ['#alevel', '#revision', '#studygram', '#studytips', `#${subject === 'computing' ? 'computerscience' : subject === 'further' ? 'furthermaths' : subject}`, `#${level === 'GCSE' ? 'gcserevision' : 'alevelrevision'}`, '#exams', '#fullmarks', '#ukstudents']
 const answerAt = format === 'quiz' ? 3 : 5
+const STORE = 'Free on the App Store 📲 '
+const APP = 'Notes, exam-style questions and 300+ topics in 3D: search “Full Marks Revision” on the App Store (link in bio).'
 let caption = {
-  quiz: () => `${name} quiz (${LEVEL_NAME[level]}) 🧠\n\n${qs[0][0]}\n${qs[0][1].map((o, k) => `${L[k]}) ${o}`).join('\n')}\n\nComment your answer 👇 – it's on slide ${answerAt}.\n\nWant full marks? 100,000+ exam-style questions and notes on ${SITE} (link in bio).`,
-  challenge: () => `3-question ${name} challenge (${LEVEL_NAME[level]}) – how many can you get? 🔥\n\nAnswers on slide ${answerAt}. Comment your score /3 👇\n\nMore questions like these on ${SITE} (link in bio).`,
-  notes: () => `${shortTitle(sub.title)} in 60 seconds (${name}, ${LEVEL_NAME[level]}) 📚\n\nSave this for revision 🔖${check ? ' and test yourself on the quick check at the end' : ''}.\n\nFull notes and 100,000+ exam-style questions on ${SITE} (link in bio).`,
-  flashcards: () => `${cards.length} key terms for ${shortTitle(sub.title)} (${name}, ${LEVEL_NAME[level]}) 🗂️\n\nSave this, cover each definition and say it out loud before you swipe.\n\nMore on ${SITE} (link in bio).`,
+  quiz: () => `${STORE}${name} quiz 🧠\n\n${qs[0][0]}\n${qs[0][1].map((o, k) => `${L[k]}) ${o}`).join('\n')}\n\nComment your answer 👇 – it's on slide ${answerAt}.\n\n${APP}`,
+  challenge: () => `${STORE}${name} challenge – how many can you get? 🔥\n\nAnswers on slide ${answerAt}. Comment your score 👇\n\n${APP}`,
+  notes: () => `${STORE}${shortTitle(sub.title)} in 60 seconds (${name}) 📚\n\nSave this for revision 🔖${check ? ' and test yourself on the quick check at the end' : ''}.\n\n${APP}`,
+  flashcards: () => `${STORE}${cards.length} key terms for ${shortTitle(sub.title)} (${name}) 🗂️\n\nSave this, cover each definition and say it out loud before you swipe.\n\n${APP}`,
 }[format]() + `\n\n${tags.join(' ')}`
 const about = { quiz: 'one-question quiz carousel', challenge: '3-question challenge carousel', notes: '60-second revision notes carousel with a quick check', flashcards: 'key-term flashcards carousel' }[format]
 caption = await creativeCaption('fullmarks', caption, `${about}, ${name} ${LEVEL_NAME[level]}${sub ? `, topic: ${sub.title}` : ''}`)
