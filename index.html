@@ -2820,6 +2820,8 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 /* Visitor numbers without cookies (stats.js in the backend). A visit is an arrival from outside the site; nothing
    that identifies anyone is sent: no cookie, no ID. Off for robots and in the owner's own browser (fm-nostats). */
 const Stats={q:[],ev:[],on:false,
+  // Signed in as the owner (or the App Review demo account): this browser is never counted again.
+  mine(a){if(a&&(a.plan==='owner'||a.plan==='review'))try{localStorage.setItem('fm-nostats','1')}catch(e){}},
   off(){try{return !!navigator.webdriver||localStorage.getItem('fm-nostats')==='1'}catch(e){return true}},
   send(extra){if(!API_BASE||this.off())return;const b={...extra,views:this.q.splice(0),events:this.ev.splice(0)};if(!b.visit&&!b.views.length&&!b.events.length)return;
     const body=JSON.stringify(b);try{if(navigator.sendBeacon&&navigator.sendBeacon(`${API_BASE}/t`,body))return}catch(e){}
@@ -2832,7 +2834,9 @@ const Stats={q:[],ev:[],on:false,
     const nav=((performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{}).type||'navigate',qs=new URLSearchParams(location.search);
     const visit=nav==='navigate'&&(ext||!document.referrer)&&!/(^|\.)stripe\.com$/.test(ref)&&!qs.has('checkout')&&!qs.has('restore');
     const short=Math.min(screen.width,screen.height),coarse=matchMedia('(pointer:coarse)').matches;
-    this.send(visit?{visit:1,ref,utm:qs.get('utm_source')||'',invite:qs.has('invite')?1:0,dev:coarse?(short<600?'phone':'tablet'):'desktop',lang:(navigator.language||'').slice(0,2).toLowerCase(),land:p}:{});
+    const first=()=>this.send(visit?{visit:1,ref,utm:qs.get('utm_source')||'',invite:qs.has('invite')?1:0,dev:coarse?(short<600?'phone':'tablet'):'desktop',lang:(navigator.language||'').slice(0,2).toLowerCase(),land:p}:{});
+    // Signed in: wait for the account check (up to 4 s) before the first count, so the owner's own phone or laptop is never counted.
+    if(authToken()&&!ACCOUNT){let n=0;const w=setInterval(()=>{if(ACCOUNT||++n>16){clearInterval(w);first()}},250)}else first();
     addEventListener('pagehide',()=>this.send({}));document.addEventListener('visibilitychange',()=>{if(document.hidden)this.send({})});setInterval(()=>this.send({}),60000)},
   // After a sign-in with the emailed code: the backend counts an account's first one as a new account.
   signin(via){if(API_BASE&&authToken()&&!this.off())fetch(`${API_BASE}/t/signin${via?'?via='+encodeURIComponent(via):''}`,{method:'POST',headers:{Authorization:'Bearer '+authToken()},keepalive:true}).catch(()=>{})}};
@@ -3608,7 +3612,7 @@ async function refreshPremiumFromServer(){
   if(!API_BASE || !authToken())return;
   try{
     const r=await fetch(`${API_BASE}/me`,{headers:{Authorization:'Bearer '+authToken()}});
-    const data=await r.json();ACCOUNT=data;
+    const data=await r.json();ACCOUNT=data;Stats.mine(data);
     if(data.premium)await loadPremium();else setPremium(false);
   }catch(e){/* offline or backend unreachable — stay on the free content */}
 }
@@ -4394,7 +4398,7 @@ function subLine(){const a=ACCOUNT||{},pn=PLAN_NAME[a.plan]||'Full access',from=
   const end=fmtD(a.periodEnd);if(!end)return pn;
   return `${pn} · ${from?from+' – ':'until '}${end} · ${a.cancelAtPeriodEnd?'cancelled, won’t renew':'renews automatically'}`}
 async function ensureAccount(){if(ACCOUNT||_acctLoading||!API_BASE||!authToken())return;_acctLoading=true;
-  try{const r=await fetch(`${API_BASE}/me`,{headers:{Authorization:'Bearer '+authToken()}});ACCOUNT=await r.json();renderOwned();if(location.hash==='#me')renderMe()}catch(e){}_acctLoading=false}
+  try{const r=await fetch(`${API_BASE}/me`,{headers:{Authorization:'Bearer '+authToken()}});ACCOUNT=await r.json();Stats.mine(ACCOUNT);renderOwned();if(location.hash==='#me')renderMe()}catch(e){}_acctLoading=false}
 function renderOwned(){const sec=$('#p-pricing'),box=$('#ownedBox'),cta=$('#navCta'),owned=premium&&!viaBonus(),bb=$('#bonusBan');
   if(bb){bb.hidden=!viaBonus();if(viaBonus())bb.querySelector('small').textContent=`Everything is open until ${Invite.day(ACCOUNT.bonusUntil)}. Choose a plan to keep it after that.`}
   // with full access the "start free" and payment lines on the home page are just noise
@@ -6020,11 +6024,11 @@ addEventListener('resize',()=>{clearTimeout(ST.rt);ST.rt=setTimeout(()=>{const L
 ST.PLAN={owner:['Owner','own'],paid:['Paying','paid'],trial:['Free trial','trial'],school:['School','school'],bonus:['Free week','bonus'],free:['Free','free']};
 ST.VIA={google:'Google',apple:'Apple',email:'Email code',app:'iPhone app'};
 ST.ago=t=>{if(!t)return '—';const m=Math.round((Date.now()-t)/6e4);return m<2?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':m<2880?'yesterday':Math.round(m/1440)+' days ago'};
-ST.accounts=function(main){const a=this.acc,root=main.querySelector('.st-root');if(!a||!root)return;const list=a.accounts||[],q=(this.accQ||'').trim().toLowerCase();
+ST.accounts=function(main){const a=this.acc,root=main.querySelector('.st-root');if(!a||!root)return;const list=(a.accounts||[]).filter(x=>x.plan!=='owner'&&x.plan!=='review'),q=(this.accQ||'').trim().toLowerCase();
   const plan=x=>{const [l,c]=this.PLAN[x.plan]||[x.plan||'Free','free'];return `<span class="st-plan ${c}">${esc(l)}${x.role?` · ${esc(x.role)}`:''}</span>`};
   const day=t=>t?new Date(t).toLocaleDateString(I18N.L.html,{day:'numeric',month:'short',year:'numeric'}):'<span class="muted" title="Before the site started counting sign-ups">earlier</span>';
   const n=k=>list.filter(x=>x.plan===k).length,week=list.filter(x=>x.joined&&Date.now()-x.joined<7*864e5).length,shown=q?list.filter(x=>x.email.includes(q)):list;
-  const html=`<div class="sc-card st-acc"><div class="st-head"><div><h4 style="margin:0">Accounts <span class="st-accn">${this.n(list.length)}</span></h4><p class="muted">${this.n(week)} new this week · ${this.n(n('paid'))} paying · ${this.n(n('trial'))} on a free trial · ${this.n(n('school'))} through a school · ${this.n(n('free'))} free</p></div><input type="search" class="lbinput st-accq" placeholder="Search an email" value="${esc(this.accQ||'')}" aria-label="Search accounts"></div>
+  const html=`<div class="sc-card st-acc"><div class="st-head"><div><h4 style="margin:0">Accounts <span class="st-accn">${this.n(list.length)}</span></h4><p class="muted">${this.n(week)} new this week · ${this.n(n('paid'))} paying · ${this.n(n('trial'))} on a free trial · ${this.n(n('school'))} through a school · ${this.n(n('free'))} free · your own account isn’t counted</p></div><input type="search" class="lbinput st-accq" placeholder="Search an email" value="${esc(this.accQ||'')}" aria-label="Search accounts"></div>
     ${list.length?`<div class="st-tbl"><table class="sc-table"><thead><tr><th>Account</th><th>Joined</th><th>Last active</th><th>Signed in with</th><th>Plan</th></tr></thead><tbody>${shown.slice(0,500).map(x=>`<tr><td><span class="st-av">${esc((x.email[0]||'?').toUpperCase())}</span><a href="mailto:${esc(x.email)}">${esc(x.email)}</a>${x.school?`<small class="muted"> · ${esc(x.school)}</small>`:''}</td><td>${day(x.joined)}</td><td>${esc(this.ago(x.last))}</td><td>${esc(this.VIA[x.via]||'—')}</td><td>${plan(x)}</td></tr>`).join('')}</tbody></table></div>${shown.length>500?`<p class="muted">Showing the newest 500.</p>`:''}`:'<p class="muted">No accounts yet.</p>'}
     ${a.durable?'':'<p class="muted">On this server the list starts again after every update (see the note at the top).</p>'}</div>`;
   const old=root.querySelector('.st-acc');if(old)old.outerHTML=html;else root.insertAdjacentHTML('beforeend',html);
