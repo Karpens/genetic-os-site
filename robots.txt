@@ -1,7 +1,4 @@
 User-agent: *
 Allow: /
-# Media for social posts and the owner's dashboard app: not for search results
-Disallow: /social/
-Disallow: /dashboard.html
 
 Sitemap: https://fullmarkss.com/sitemap.xml
