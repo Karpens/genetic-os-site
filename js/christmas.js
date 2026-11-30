@@ -143,8 +143,8 @@ html.xmas .stage canvas.xmas-snow{display:block;position:absolute;inset:0;width:
       document.documentElement.classList.remove('xmas')
       for (const el of document.querySelectorAll('.xmas-bar,.xmas-layer,.xmas-hat,#xmas-style')) el.remove()
     })
-    const brand = document.querySelector('header .brand')
-    if (brand) brand.insertAdjacentHTML('afterbegin', hat)
+    // the logo in the sidebar and the one in the phone's top bar
+    for (const brand of document.querySelectorAll('.side .brand, header .brand')) brand.insertAdjacentHTML('afterbegin', hat)
     const stage = document.getElementById('stage')
     if (stage) {
       const layer = document.createElement('div')

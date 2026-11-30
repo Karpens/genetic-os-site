@@ -90,8 +90,7 @@ html.halloween #stage .pill b{background:#F97316;color:#fff}
       document.documentElement.classList.remove('halloween')
       for (const el of document.querySelectorAll('.spooky-bar,.spooky-layer,.spooky-hat,#spooky-style')) el.remove()
     })
-    const brand = document.querySelector('header .brand')
-    if (brand) brand.insertAdjacentHTML('afterbegin', '<svg class="spooky-hat" viewBox="0 0 44 36" aria-hidden="true"><path d="M2 30c10-4 30-4 40 0-10 4-30 4-40 0z" fill="#1E1033"/><path d="M12 29C16 20 18 10 26 2c-1 8 2 18 6 27z" fill="#2E1065"/><path d="M14 25c6-2 12-2 17 0l-1 3c-5-1-10-1-15 0z" fill="#F97316"/></svg>')
+    for (const brand of document.querySelectorAll('.side .brand, header .brand')) brand.insertAdjacentHTML('afterbegin', '<svg class="spooky-hat" viewBox="0 0 44 36" aria-hidden="true"><path d="M2 30c10-4 30-4 40 0-10 4-30 4-40 0z" fill="#1E1033"/><path d="M12 29C16 20 18 10 26 2c-1 8 2 18 6 27z" fill="#2E1065"/><path d="M14 25c6-2 12-2 17 0l-1 3c-5-1-10-1-15 0z" fill="#F97316"/></svg>')
     const stage = document.getElementById('stage')
     if (stage) {
       const layer = document.createElement('div')
