@@ -25,7 +25,7 @@ try{var q=new URLSearchParams(location.search).get('lang'),L=['sk','es','ru'],l=
 <meta name="twitter:card" content="summary_large_image">
 <script>/* The owner's dashboard app (dashboard.html, added to the Dock) reopens on the page it was last on: send it back to the app page, which plays its intro and shows the dashboard inside. */(function(){try{if(window.top===window&&/^#stats/.test(location.hash)&&(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true))location.replace('/dashboard.html')}catch(e){}})()</script>
 <script>/* Until the page script has arrived (it is large: seconds on mobile data), the home page shows as plain HTML instead of a blank page. route() takes over. */(function(){var h=location.hash.slice(1).split('/')[0];if(!h||h==='home')document.documentElement.classList.add('boot-home')})()</script>
-<script>try{document.documentElement.dataset.theme=localStorage.getItem('fm-theme')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
+<script>try{var r=document.documentElement,t=localStorage.getItem('fm-theme');r.dataset.theme=t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';if(localStorage.getItem('fm-fs')==='lg')r.classList.add('fs-lg');if(localStorage.getItem('fm-calm')==='1')r.classList.add('calm')}catch(e){document.documentElement.dataset.theme='light'}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- The fonts load alongside the page rather than before it: text shows at once in the system font and switches when they arrive. -->
@@ -2437,6 +2437,7 @@ details.deeper[open] summary{margin-bottom:12px}details.deeper[open] summary::af
 /* "Full Marks for iPhone" card above the final call to action (hidden on Android, which gets the home-screen bar) */
 .getapp{max-width:880px;margin:0 auto;display:flex;align-items:center;gap:28px;padding:28px 32px;border-radius:28px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow)}.getapp>img{width:88px;height:88px;border-radius:22px;flex:none}.getapp .ga-t{flex:1;min-width:0}.getapp h3{margin:0 0 6px;font:800 26px "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em}.getapp p{margin:0 0 16px;color:var(--muted)}.ga-btn{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:14px;background:var(--ink);color:var(--paper);font-weight:700;text-decoration:none}.ga-btn:hover{opacity:.9}.ga-btn svg{width:18px;height:22px}.ga-qr{flex:none;width:136px;text-align:center;font-size:12px;color:var(--muted)}.ga-qr svg{width:124px;height:124px;border-radius:12px;display:block;margin:0 auto 6px;border:1px solid var(--line)}@media (max-width:700px){.getapp{flex-direction:column;text-align:center;padding:24px 20px;gap:16px}.ga-qr{display:none}}.android .getapp-sec,.embed3d .getapp-sec{display:none}
 </style>
+<link rel="stylesheet" href="css/fm.css?v=2">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Full Marks free?","acceptedAnswer":{"@type":"Answer","text":"Yes, to start. The first topic of every subject, the daily challenge, flashcards, Match Up and the weekly leaderboards are free, with no card needed. Full access unlocks every topic, all the questions, topic tests, timed exams and every mock paper."}},{"@type":"Question","name":"Which exam boards and levels are covered?","acceptedAnswer":{"@type":"Answer","text":"AQA, OCR A, OCR B, Edexcel and Cambridge (CIE), for GCSE, AS, A-level and the University Foundation Programme. Pick your board and the topic list follows its own specification."}},{"@type":"Question","name":"How does the free trial work?","acceptedAnswer":{"@type":"Answer","text":"Every plan starts with a free trial: full access straight away. Cancel before it ends and you pay nothing."}},{"@type":"Question","name":"Can I cancel any time?","acceptedAnswer":{"@type":"Answer","text":"Yes. Open the Progress page and choose Manage subscription. Cancel before the next payment date and you won’t be charged again. If you subscribed in the iPhone app, cancel in your iPhone’s Settings: tap your name, then Subscriptions."}},{"@type":"Question","name":"I’m a teacher. Is it really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Once your teacher account is approved, Full Marks is free for you and for every student in your classes. Create a class, share the code, set homework and follow your students’ progress."}},{"@type":"Question","name":"Does it work on my phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. There’s a free Full Marks app for iPhone on the App Store, and on Android you can add the website to your home screen so it opens like an app. Your progress follows your account on every device."}},{"@type":"Question","name":"Can parents see how revision is going?","acceptedAnswer":{"@type":"Answer","text":"Yes. A parent can get a short email every week: days revised, minutes, questions answered and the day streak. It only starts once the parent agrees, and either of you can stop it at any time."}},{"@type":"Question","name":"Are there ads? What happens to my data?","acceptedAnswer":{"@type":"Answer","text":"There are no ads, and we never sell your data. Payments go through Stripe or the App Store, and you can delete your account at any time. The privacy policy explains the rest."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://fullmarkss.com/#org","name":"Full Marks","url":"https://fullmarkss.com/","description":"Full Marks is a revision website for GCSE, AS and A-level students: notes for every subtopic, exam-style questions with an explanation for every answer, timed mock papers, games and a weekly study plan, for AQA, OCR, Edexcel and Cambridge.","email":"hello@fullmarkss.com","sameAs":["https://www.instagram.com/full.marks1/","https://www.tiktok.com/@fullmarks.revision","https://apps.apple.com/app/id6820987528"]},{"@type":"WebSite","@id":"https://fullmarkss.com/#site","name":"Full Marks","url":"https://fullmarkss.com/","publisher":{"@id":"https://fullmarkss.com/#org"}},{"@type":"MobileApplication","@id":"https://fullmarkss.com/#app","name":"Full Marks Revision","operatingSystem":"iOS","applicationCategory":"EducationalApplication","url":"https://apps.apple.com/app/id6820987528","installUrl":"https://apps.apple.com/app/id6820987528","publisher":{"@id":"https://fullmarkss.com/#org"}}]}</script>
 <script>if(/[?&]app=3d(&|$)/.test(location.search))document.documentElement.classList.add('embed3d')</script>
@@ -2482,22 +2483,54 @@ b.addEventListener('click',async e=>{e.preventDefault();
   if(!ask){help();return}
   const p=ask;ask=null;p.prompt();const r=await p.userChoice.catch(()=>null);if(r&&r.outcome==='accepted')hide()});
 })();</script>
+<aside class="side" id="navlinks" aria-label="Main menu">
+  <a class="brand" href="#home"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="var(--stain)"/><path d="M7 12.3l3.2 3.2L17.5 8" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Full Marks</a>
+  <nav class="side-nav">
+    <a class="l" href="#home" data-ic="home">Home</a>
+    <a class="l" href="#dashboard" data-ic="dash" data-stu>Dashboard</a>
+    <div class="side-h">Learn</div>
+    <a class="l" href="#study" data-ic="book">Study</a>
+    <a class="l" href="#games" data-ic="play" data-stu>Practice and games</a>
+    <a class="l" href="#plan" data-ic="plan" data-stu>My Plan</a>
+    <a class="l" href="#me" data-ic="chart" data-stu>Progress</a>
+    <div class="side-h">Resources</div>
+    <a class="l" href="#study/papers" data-ic="paper">Past papers and mocks</a>
+    <a class="l" href="/revision/" data-ic="notes">Revision notes</a>
+    <a class="l" href="https://apps.apple.com/app/id6820987528" target="_blank" rel="noopener" data-ic="phone">iPhone app<span class="ext" aria-hidden="true">↗</span></a>
+    <div class="side-h">School</div>
+    <a class="l" href="#school" id="navSchool" data-ic="school">School</a>
+    <div class="side-h">Account</div>
+    <a class="l" href="#settings" data-ic="gear">Settings</a>
+    <a class="l" href="#pricing" data-ic="crown">Plans and pricing</a>
+    <a class="l" href="#stats" data-ic="trend" data-admin hidden>Visitors and sales</a>
+    <a class="l" href="#admin" data-ic="shield" data-admin hidden>Teacher approvals</a>
+  </nav>
+  <div class="side-foot">
+    <div class="side-up" id="sideUp"><b>Unlock everything</b><p>Every subtopic, mock paper and game, in every subject.</p><a href="#pricing">Get full access</a></div>
+    <div class="side-tools"><button type="button" id="sideTheme"></button><button type="button" id="sideLang"></button></div>
+  </div>
+</aside>
+<div class="side-scrim" id="sideScrim"></div>
 <header class="top" id="topbar">
-  <div class="wrap nav">
-    <a class="brand" href="#home"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="var(--stain)"/><path d="M7 12.3l3.2 3.2L17.5 8" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Full Marks</a>
-    <button id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
-    <nav class="navlinks" id="navlinks">
-      <a class="l" href="#study">Study</a>
-      <a class="l" href="#plan" data-stu>My Plan</a>
-      <a class="l" href="#games" data-stu>Games</a>
-      <a class="l" href="#me" data-stu>Progress</a>
-      <a class="l" href="#school" id="navSchool">School</a>
-      <button class="langbtn" id="langBtn" aria-label="Language" translate="no"></button>
-      <a class="btn sm" href="#pricing" id="navCta">Get full access</a>
-    </nav>
+  <div class="tb">
+    <button id="menuBtn" class="tb-ic" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks"></button>
+    <button id="backBtn" class="tb-back" type="button" aria-label="Back" hidden></button>
+    <a class="brand tb-brand" href="#home"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="var(--stain)"/><path d="M7 12.3l3.2 3.2L17.5 8" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Full Marks</a>
+    <div class="tb-title" id="tbTitle"></div>
+    <div class="tb-sp"></div>
+    <button class="langbtn" id="langBtn" aria-label="Language" translate="no"></button>
+    <a class="btn sm" href="#pricing" id="navCta">Get full access</a>
     <button type="button" id="acctBtn" aria-haspopup="dialog"><span class="acct-ic" aria-hidden="true">👤</span>Sign in</button>
   </div>
 </header>
+<nav class="tabbar" aria-label="Quick links">
+  <a class="l" href="#home" data-ic="home"><span>Home</span></a>
+  <a class="l" href="#study" data-ic="book"><span>Study</span></a>
+  <a class="l" href="#games" data-ic="play" data-stu><span>Practice</span></a>
+  <a class="l" href="#me" data-ic="chart" data-stu><span>Progress</span></a>
+  <a class="l" href="#settings" data-ic="gear"><span>Settings</span></a>
+</nav>
+
 
 <main>
 <section class="page" id="p-home">
@@ -2792,6 +2825,12 @@ b.addEventListener('click',async e=>{e.preventDefault();
     <p class="muted" style="max-width:700px;margin:0 0 22px">Counted without cookies or anything that identifies a visitor. A visit is an arrival from outside the site, so one person coming back tomorrow counts again.</p>
     <div id="statsMain"></div>
   </div>
+</section>
+<section class="page" id="p-dashboard">
+  <div class="wrap"><div id="dashMain"></div></div>
+</section>
+<section class="page" id="p-settings">
+  <div class="wrap"><div id="setMain"></div></div>
 </section>
 <section class="page" id="p-voices">
   <div class="wrap">
@@ -3110,7 +3149,7 @@ function crumbs(){
   if(d.full&&view.topic!=null){const t=d.topics[view.topic];parts.push(`<a href="#" data-nav="topic">Topic ${t.n}</a>`);
     if(view.sub!=null)parts.push(`<span>${t.subs[view.sub].n} ${esc(t.subs[view.sub].title)}</span>`)}
   if(session)parts.push(`<span>${esc(session.title)}</span>`);
-  $('#crumbs').innerHTML=parts.join('<span aria-hidden="true">›</span>');
+  $('#crumbs').innerHTML=parts.join('<span aria-hidden="true">›</span>');if(Shell&&Shell.page==='study')Shell.title();
 }
 $('#crumbs').onclick=e=>{const a=e.target.closest('[data-nav]');if(!a)return;e.preventDefault();endSession();
   if(a.dataset.nav==='root'){view={topic:null,sub:null,tab:'notes',check:false}}else{view.sub=null}renderStudy()};
@@ -4402,7 +4441,7 @@ function subLine(){const a=ACCOUNT||{},pn=PLAN_NAME[a.plan]||'Full access',from=
   return `${pn}${app} · ${from?from+' – ':'until '}${end} · ${a.cancelAtPeriodEnd?'cancelled, won’t renew':'renews automatically'}`}
 async function ensureAccount(){if(ACCOUNT||_acctLoading||!API_BASE||!authToken())return;_acctLoading=true;
   try{const r=await fetch(`${API_BASE}/me`,{headers:{Authorization:'Bearer '+authToken()}});ACCOUNT=await r.json();Stats.mine(ACCOUNT);renderOwned();if(location.hash==='#me')renderMe()}catch(e){}_acctLoading=false}
-function renderOwned(){const paid=premium||!!(ACCOUNT&&ACCOUNT.premium),sec=$('#p-pricing'),box=$('#ownedBox'),cta=$('#navCta'),owned=paid&&!(ACCOUNT&&ACCOUNT.plan==='bonus'),bb=$('#bonusBan');
+function renderOwned(){if(Shell)Shell.sync();const paid=premium||!!(ACCOUNT&&ACCOUNT.premium),sec=$('#p-pricing'),box=$('#ownedBox'),cta=$('#navCta'),owned=paid&&!(ACCOUNT&&ACCOUNT.plan==='bonus'),bb=$('#bonusBan');
   if(bb){bb.hidden=!viaBonus();if(viaBonus())bb.querySelector('small').textContent=`Everything is open until ${Invite.day(ACCOUNT.bonusUntil)}. Choose a plan to keep it after that.`}
   // with full access the "start free" and payment lines on the home page are just noise
   document.body.classList.toggle('has-full',!!premium);const hs=$('#heroStart');if(hs)hs.textContent=premium?T('Start revising →'):T('Start revising free →');
@@ -5041,7 +5080,7 @@ const ProgSync={
   // checklist colour changed). [kind, how, ends where the newest items go, how many to keep]
   KEYS:{'go-prog':['j','grow'],'go-rag':['j','own'],'fm-mist':['j','own'],'fm-mocks':['j','grow','end',300],'fm-recent':['j','own'],'fm-xp':['n','grow'],
     'fm-xpw':['j','grow'],'fm-days':['j','grow'],'fm-mins':['j','grow'],'fm-stats':['j','grow'],'go-sub':['s','own'],'go-lvl':['s','own'],'go-boards':['j','own'],'fm-sgrades':['j','own'],'fm-road':['j','new'],'fm-tests':['j','own']},
-  PERSONAL:['fm-plan','fm-ai','fm-lbname','fm-school','fm-school-name','fm-in-class','fm-seen-grades','fm-seen-hw','fm-join'],
+  PERSONAL:['fm-plan','fm-ai','fm-lbname','fm-dname','fm-avatar','fm-school','fm-school-name','fm-in-class','fm-seen-grades','fm-seen-hw','fm-join'],
   t:null,busy:false,again:false,ready:false,dirty:new Set(),
   on(){return !!(API_BASE&&authToken())},
   read(){const o={};for(const [k,[t]] of Object.entries(this.KEYS)){let v=null;try{v=localStorage.getItem(k)}catch(e){}if(v==null)continue;
@@ -5349,7 +5388,7 @@ const SCH={seq:0,role:null,roleAt:0,
   bindOut(main){main.querySelectorAll('[data-out]').forEach(a=>a.onclick=e=>{e.preventDefault();SCH.signOut()})},
   who(){return store.get('fm-who','')},
   // teachers get a short top bar (Study + Teacher portal); the student pages come back if they switch role
-  nav(){const a=$('#navSchool');if(!a)return;const t=this.who()==='teacher';a.setAttribute('href',t?'#teacher':'#school');a.textContent=t?T('Teacher portal'):T('School');
+  nav(){const a=$('#navSchool');if(!a)return;const t=this.who()==='teacher';a.setAttribute('href',t?'#teacher':'#school');a.innerHTML=(IC?IC('school'):'')+esc(t?T('Teacher portal'):T('School'));
     document.querySelectorAll('#navlinks [data-stu]').forEach(l=>l.hidden=t)},
   navDot(on){const a=$('#navSchool');if(!a)return;const d=a.querySelector('.sc-dot');if(on&&!d)a.insertAdjacentHTML('beforeend','<i class="sc-dot" aria-hidden="true"></i>');if(!on&&d)d.remove()}};
 
@@ -7451,17 +7490,18 @@ const Invite={
 
 const Acct={
   render(){HomeJoin.render();const b=$('#acctBtn');if(!b)return;const em=store.get('go-auth-email',''),on=!!(API_BASE&&authToken()&&em);b.classList.toggle('in',on);
-    b.innerHTML=on?`<span class="acct-av" aria-hidden="true">${esc((em[0]||'?').toUpperCase())}</span><span class="acct-em">${esc(em.split('@')[0])}</span><span class="acct-car" aria-hidden="true">▾</span>`:`<span class="acct-ic" aria-hidden="true">👤</span>${esc(T('Sign in'))}`;
+    b.innerHTML=on?`<span class="acct-av" aria-hidden="true"${Me2?` style="background:${Me2.color()};color:#fff"`:''}>${Me2?Me2.glyph():esc((em[0]||'?').toUpperCase())}</span><span class="acct-em">${esc(em.split('@')[0])}</span><span class="acct-car" aria-hidden="true">▾</span>`:`<span class="acct-ic" aria-hidden="true">👤</span>${esc(T('Sign in'))}`;
     b.setAttribute('aria-label',on?T('Your account: {0}',em):T('Sign in'));b.setAttribute('aria-haspopup',on?'menu':'dialog');b.setAttribute('aria-expanded','false');b.hidden=!API_BASE},
   open(){if(!authToken()){planSignIn('Sign in to Full Marks',()=>{Acct.render();route()});return}const m=$('.acct-menu');if(m){Acct.close();return}Acct.menu()},
   close(){const m=$('.acct-menu');if(m)m.remove();const b=$('#acctBtn');if(b)b.setAttribute('aria-expanded','false');document.removeEventListener('pointerdown',Acct._out,true);document.removeEventListener('keydown',Acct._key)},
   async menu(){const b=$('#acctBtn'),em=store.get('go-auth-email',''),m=document.createElement('div');m.className='acct-menu';m.setAttribute('role','menu');m.setAttribute('aria-label',T('Your account'));
     const item=(href,ic,label)=>`<a role="menuitem" href="${href}"><i aria-hidden="true">${ic}</i>${esc(label)}</a>`;
     const draw=role=>{const t=role&&role.teacher&&role.teacher.status==='teacher',admin=role&&role.admin,joined=role?role.joined:0;
-      m.innerHTML=`<div class="acct-head"><span class="acct-av lg" aria-hidden="true">${esc((em[0]||'?').toUpperCase())}</span><div><b>${esc(em)}</b><small class="${premium?'ok':''}">${premium?'✓ '+esc(viaBonus()?T('Free week until {0}',Invite.day(ACCOUNT.bonusUntil)):T('Full access')):esc(T('Free account'))}${t?' · '+esc(T('Teacher')):joined?' · '+esc(T('In a class')):''}</small></div></div>
+      m.innerHTML=`<div class="acct-head"><span class="acct-av lg" aria-hidden="true" style="background:${Me2.color()};color:#fff">${Me2.glyph()}</span><div><b>${esc(em)}</b><small class="${premium?'ok':''}">${premium?'✓ '+esc(viaBonus()?T('Free week until {0}',Invite.day(ACCOUNT.bonusUntil)):T('Full access')):esc(T('Free account'))}${t?' · '+esc(T('Teacher')):joined?' · '+esc(T('In a class')):''}</small></div></div>
         ${admin?item('#stats','📈',T('Visitors and sales'))+item('#admin','🛡️',T('Teacher approvals')):''}${premium&&!viaBonus()?viaSchool()?'':item('#pricing','💳',T('My subscription')):item('#pricing','⭐',T(viaBonus()?'Keep full access':'Get full access'))}
         <button type="button" role="menuitem" class="acct-inv"><i aria-hidden="true">🎁</i>${esc(T('Invite a friend: a free week each'))}</button>
         <button type="button" role="menuitem" class="acct-who"><i aria-hidden="true">${WHO.label()[0]}</i>${esc(T('I use Full Marks as: {0}',WHO.label()[1]))}</button>
+        ${item('#dashboard','🏠',T('Dashboard'))}${item('#settings','⚙️',T('Settings'))}
         <button type="button" role="menuitem" class="acct-out"><i aria-hidden="true">↪</i>${esc(T('Sign out'))}</button>`;
       m.querySelectorAll('a').forEach(a=>a.onclick=()=>Acct.close());m.querySelector('.acct-out').onclick=()=>Acct.signOut();m.querySelector('.acct-who').onclick=()=>{Acct.close();WHO.open(true)};m.querySelector('.acct-inv').onclick=()=>{Acct.close();Invite.open()}};
     draw(SCH.role);document.body.appendChild(m);
@@ -7476,27 +7516,310 @@ const Acct={
     location.hash='home';location.reload()}};
 document.addEventListener('fm-auth',()=>{SCH.role=null;Acct.render();if(authToken())WHO.afterSignIn()});
 
+/* ---------- Full Marks 2: the app shell (sidebar, top bar, tab bar), Dashboard and Settings ----------
+   Declared with var so code that runs earlier (renderOwned, Acct.render) can check they exist yet. */
+var IC=(()=>{const p={
+  home:'<path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/>',
+  dash:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
+  book:'<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/>',
+  plan:'<rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M8 14h3M8 17h6"/>',
+  play:'<rect x="3" y="7" width="18" height="11" rx="5.5"/><path d="M8 10.5v4M6 12.5h4"/><circle cx="15.5" cy="11.5" r=".9" fill="currentColor"/><circle cx="17.5" cy="13.8" r=".9" fill="currentColor"/>',
+  chart:'<path d="M4 20.5h16"/><path d="M6.5 17v-5M12 17V6.5M17.5 17v-8"/>',
+  paper:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M9.5 11h6M9.5 14.5h6M9.5 18h4"/>',
+  notes:'<path d="M5 4h11l3 3v13H5z"/><path d="M8 9h8M8 13h8M8 17h5"/>',
+  phone:'<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>',
+  school:'<path d="M3 9.5 12 5l9 4.5-9 4.5z"/><path d="M7 11.5V16c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.5M21 9.5V15"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  crown:'<path d="M4 8.5l4 3.5 4-6.5 4 6.5 4-3.5-1.5 10h-13z"/>',
+  shield:'<path d="M12 3l7.5 3v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6z"/>',
+  trend:'<path d="M4 17l5-5 4 4 7-8"/><path d="M15 8h5v5"/>',
+  back:'<path d="M15 5 8 12l7 7"/>',next:'<path d="M9 5l7 7-7 7"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+  moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>',
+  auto:'<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/>',
+  globe:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.7 5.4 3.7 8.5s-1.2 5.9-3.7 8.5c-2.5-2.6-3.7-5.4-3.7-8.5S9.5 6.1 12 3.5z"/>',
+  user:'<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/>',
+  key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/>',
+  bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+  palette:'<path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.3-.3-.3-.5-.8-.5-1.2 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1.2" fill="currentColor"/><circle cx="10.5" cy="7.5" r="1.2" fill="currentColor"/><circle cx="15" cy="7.8" r="1.2" fill="currentColor"/>',
+  sliders:'<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
+  card:'<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/>',
+  logout:'<path d="M14 4h4.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H14M10 16.5 5.5 12 10 7.5M5.5 12H15"/>',
+  download:'<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/>',trash:'<path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/>',
+  check:'<path d="M5 12.5 10 17l9-10"/>',
+  flame:'<path d="M12 21c-4 0-6.5-2.6-6.5-6 0-3.8 3.2-5.8 3.5-9.5 2.6 1.4 3.8 3.6 3.8 5.6 1-.6 1.7-1.7 1.9-3 2 1.6 3.8 4.2 3.8 6.9 0 3.4-2.5 6-6.5 6z"/>',
+  bolt:'<path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/>',target:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',
+  clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  gift:'<rect x="3.5" y="8.5" width="17" height="4.5" rx="1.2"/><path d="M5 13v6.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V13M12 8.5V21M12 8.5C10.5 5 6.5 4 6.5 6.5S10 8.5 12 8.5zm0 0c1.5-3.5 5.5-4.5 5.5-2S14 8.5 12 8.5z"/>',
+  mail:'<rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7 7.5 6 7.5-6"/>',
+  eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+  text:'<path d="M4 7V5h16v2M12 5v14M9 19h6"/>',motion:'<path d="M3 12h4l3-7 4 14 3-7h4"/>',snow:'<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/>',
+};return (n,w)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w||2}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p[n]||''}</svg>`})();
+
+/* Light, dark or the device's own setting (fm-theme: light | dark | auto). The page always gets a
+   concrete data-theme, so the 3D scenes and diagrams that read it draw in the right colours. */
+var Theme={mq:matchMedia('(prefers-color-scheme: dark)'),
+  get(){const v=store.get('fm-theme','');return v==='dark'||v==='auto'?v:'light'},
+  dark(){const v=this.get();return v==='dark'||(v==='auto'&&this.mq.matches)},
+  apply(){document.documentElement.dataset.theme=this.dark()?'dark':'light';this.label()},
+  set(v){store.set('fm-theme',v);this.apply()},
+  toggle(){this.set(this.dark()?'light':'dark');toast(this.dark()?'🌙':'☀️',T(this.dark()?'Dark mode on':'Light mode on'))},
+  label(){const d=this.dark(),tb=$('#themeBtn'),sb=$('#sideTheme');if(tb)tb.textContent=d?'☀️ '+T('Light mode'):'🌙 '+T('Dark mode');
+    if(sb){sb.innerHTML=IC(d?'sun':'moon')+`<span>${esc(T(d?'Light':'Dark'))}</span>`;sb.setAttribute('aria-label',T(d?'Switch to light mode':'Switch to dark mode'))}}};
+Theme.mq.addEventListener&&Theme.mq.addEventListener('change',()=>{if(Theme.get()==='auto')Theme.apply()});
+/* text size and motion, for this device */
+var Look={apply(){const r=document.documentElement;r.classList.toggle('fs-lg',store.get('fm-fs','')==='lg');r.classList.toggle('calm',store.get('fm-calm','')==='1')}};
+
+/* Display name and picture. Kept with the account (ProgSync PERSONAL), never shown to anyone else.
+   The picture is a colour with initials or an emoji: no photos, so nobody can be recognised. */
+var Me2={COLORS:['#4361EE','#7C3AED','#EC4899','#E0526A','#F97316','#F59E0B','#16A34A','#0D9488','#0EA5E9','#1B2236'],
+  EMOJI:['','🦊','🐼','🐯','🦄','🐙','🦉','🚀','⚡','🔥','🌟','🧠','📚','🎧','⚽','🎨'],
+  name(){return store.get('fm-dname','').trim()},
+  av(){try{const a=JSON.parse(store.get('fm-avatar','{}'));return a&&typeof a==='object'?a:{}}catch(e){return {}}},
+  label(){const n=this.name();if(n)return n;const em=store.get('go-auth-email','');return em?em.split('@')[0]:''},
+  initials(n){return (n||'?').trim().split(/[\s._-]+/).filter(Boolean).map(w=>w[0]).join('').slice(0,2).toUpperCase()||'?'},
+  color(){const a=this.av();if(this.COLORS.includes(a.c))return a.c;let h=0;for(const c of (this.label()||'x'))h=(h*31+c.charCodeAt(0))%this.COLORS.length;return this.COLORS[h]},
+  glyph(){const a=this.av();return a.e&&this.EMOJI.includes(a.e)?a.e:esc(this.initials(this.label()))}};
+
+const api2=async(method,path,body)=>{const r=await fetch(API_BASE+path,{method,headers:{Authorization:'Bearer '+authToken(),...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||T('That didn’t work. Please try again.'));return j};
+const signedIn=()=>!!(API_BASE&&authToken()&&store.get('go-auth-email',''));
+const isPaid=()=>!!(premium||(ACCOUNT&&ACCOUNT.premium));
+
+var Shell={page:'home',
+  TITLES:{dashboard:'Dashboard',study:'Study',plan:'My Plan',games:'Practice and games',me:'Progress',pricing:'Plans and pricing',school:'School',teacher:'Teacher portal',admin:'Teacher approvals',stats:'Visitors and sales',voices:'Narration voices',settings:'Settings'},
+  boot(){$$('a.l[data-ic]').forEach(a=>{if(a.querySelector('svg'))return;a.insertAdjacentHTML('afterbegin',a.closest('.tabbar')?`<i>${IC(a.dataset.ic)}</i>`:IC(a.dataset.ic))});
+    $('#menuBtn').innerHTML=IC('menu');$('#backBtn').innerHTML=IC('back',2.4);$('#backBtn').onclick=()=>this.back();
+    $('#sideScrim').onclick=()=>{$('#navlinks').classList.remove('open');$('#menuBtn').setAttribute('aria-expanded','false')};
+    $('#sideTheme').onclick=()=>Theme.toggle();
+    const sl=$('#sideLang');sl.innerHTML=IC('globe')+`<span>${esc(I18N.L.name)}</span>`;sl.setAttribute('aria-label',T('Language: {0}',I18N.L.name));sl.onclick=()=>{location.hash='settings/language'};
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#navlinks').classList.contains('open'))$('#sideScrim').click()});
+    this.admin();this.sync()},
+  // the owner's pages appear in the sidebar only for the owner
+  async admin(){if(!signedIn())return;try{const r=await SCH.getRole();$$('[data-admin]').forEach(a=>a.hidden=!(r&&r.admin))}catch(e){}},
+  sync(){const up=$('#sideUp');if(up)up.hidden=isPaid()&&!viaBonus()},
+  update(p,h){this.page=p;document.body.dataset.page=p;this.sync();const back=$('#backBtn');back.hidden=p==='home';this.title(h)},
+  title(h){const el=$('#tbTitle');if(!el)return;const p=this.page;let kick='',main=T(this.TITLES[p]||'');
+    if(p==='study'){const s=SUBJECTS[subject];kick=T('Study');main=`${s.name} ${LV(level)}`;
+      const d=levelData();if(d&&d.full&&view.topic!=null&&d.topics[view.topic]){kick=`${s.name} ${LV(level)}`;main=`${T('Topic {0}',d.topics[view.topic].n)}: ${d.topics[view.topic].title}`}
+      if(view.papers)main=T('Past papers and mocks')}
+    if(p==='settings'){const c=Settings.CATS.find(x=>x[0]===Settings.cat);if(c){kick=T('Settings');main=T(c[3])}}
+    el.innerHTML=main?`${kick?`<small>${esc(kick)}</small>`:''}<b>${esc(main)}</b>`:'';document.title=main?`${main} · Full Marks`:'Full Marks · GCSE and A-level revision: notes, questions and games'},
+  // one step up: from a quiz to its subtopic, a subtopic to its topic, a topic to the subject, then to the Dashboard
+  back(){const p=this.page;
+    if(p==='study'&&(session||view.papers||view.topic!=null)){if(session)endSession();else if(view.papers)view.papers=false;else if(view.sub!=null)view.sub=null;else view={topic:null,sub:null,tab:'notes',check:false,papers:false};
+      renderStudy();renderPicker();scrollTo(0,0);this.title();return}
+    if(p==='settings'&&Settings.cat&&innerWidth<=900){location.hash='settings';return}
+    if((p==='teacher'||p==='school')&&location.hash.includes('/')){location.hash=p;return}
+    location.hash=p==='dashboard'?'home':signedIn()?'dashboard':'home'}};
+
+/* ---------- Dashboard: where you are, what to do next, everything one tap away ---------- */
+function renderDashboard(){const main=$('#dashMain');if(!main)return;
+  const xp=XP.xp,l=lvlOf(xp),lo=xpFor(l),hi=xpFor(l+1),pct=Math.round((xp-lo)/Math.max(1,hi-lo)*100),st=XP.stats(),streak=XP.streak(),days=XP.days(),mins=jget('fm-mins',{});
+  const hr=new Date().getHours(),hello=T(hr<12?'Good morning':hr<18?'Good afternoon':'Good evening'),nm=Me2.label();
+  const s=SUBJECTS[subject],acc=st.answered?Math.round((st.correct||0)/st.answered*100):0;
+  const wk=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const k=dayKey(d);return {k,d,n:+days[k]||0,m:+mins[k]||0}}),top=Math.max(1,...wk.map(x=>x.n));
+  const wkMins=wk.reduce((a,x)=>a+x.m,0);
+  const recent=(()=>{const a=jget('fm-recent',[]);return (Array.isArray(a)?a:[]).find(e=>e&&SUBJECTS[e.subject]&&e.level&&e.topic)})();
+  let cont;if(recent){const rs=SUBJECTS[recent.subject],key=(String(recent.topic).match(/^(\d+(?:\.\d+)*[a-z]?)\s/)||[])[1];
+    const href=recent.kind==='game'?'#games':key?`#study/${recent.subject}/${recent.level}/${encodeURIComponent(key)}`:`#study/${recent.subject}/${recent.level}`;
+    cont={kick:T('Pick up where you left off'),title:String(recent.topic).replace(/ · .*$/,''),sub:`${rs.name} ${LV(recent.level)}${recent.pct!=null?' · '+T('last score {0}%',recent.pct):''}`,href}}
+  else cont={kick:T('Start here'),title:T('Your first topic in {0}',s.name),sub:`${s.name} ${LV(level)} · ${boardLabel()}`,href:'#study'};
+  const tile=(href,ic,c,b,sm)=>`<a class="db-tile" href="${href}" style="--c:${c}"><i>${IC(ic)}</i><b>${esc(T(b))}</b><small>${esc(T(sm))}</small></a>`;
+  main.innerHTML=`
+    <div class="db-hero">
+      <div class="db-hi"><h1>${esc(hello)}${nm?', '+esc(nm):''} 👋</h1><p>${esc(streak?T('You’re on a {0}-day streak. Keep it going today!',streak):T('A few questions today starts your streak.'))}</p></div>
+      <div class="db-chips">
+        <div class="db-chip"><i aria-hidden="true">🔥</i><div><big>${streak}</big><small>${esc(T('day streak'))}</small></div></div>
+        <div class="db-chip"><i aria-hidden="true">⚡</i><div><big>${fmtN(xp)}</big><small>${esc(T('total XP'))}</small></div></div>
+        <div class="db-chip"><i aria-hidden="true">🎯</i><div><big>${acc}%</big><small>${esc(T('accuracy'))}</small></div></div>
+      </div>
+    </div>
+    ${signedIn()?'':`<div class="card2 db-guest" style="margin-bottom:20px"><div class="t"><h3>${esc(T('Save your progress'))}</h3><p class="muted" style="margin:0">${esc(T('Create a free account with your email: no password, and your XP, streak and plan follow you to every device and the iPhone app.'))}</p></div><button class="btn" type="button" data-db-join>${esc(T('Create a free account'))}</button></div>`}
+    <div class="db-grid">
+      <div class="card2 db-cont"><span class="kick">${esc(cont.kick)}</span><h3>${esc(cont.title)}</h3><p class="muted" style="margin:0">${esc(cont.sub)}</p>
+        <div class="row"><a class="btn" href="${cont.href}">${esc(T('Continue'))} →</a><a class="btn ghost" href="#games">${esc(T('Quick practice'))}</a></div></div>
+      <div class="card2"><div class="db-lv"><div class="db-ring" style="--p:${pct}"><div><div><small>${esc(T('LEVEL'))}</small><b>${l}</b></div></div></div>
+        <div><h3>${esc(T('{0} XP to level {1}',fmtN(Math.max(0,hi-xp)),l+1))}</h3><p class="muted" style="margin:0">${esc(T('{0} questions answered · {1} min this week',fmtN(st.answered||0),wkMins))}</p></div></div>
+        <div class="db-week" aria-label="${esc(T('Questions in the last seven days'))}">${wk.map((x,i)=>`<div class="${i===6?'today':''}"><span class="${x.n?'':'z'}" style="height:${x.n?Math.max(10,Math.round(x.n/top*100)):6}%" title="${x.n}"></span><small>${esc(x.d.toLocaleDateString(I18N.L.html,{weekday:'narrow'}))}</small></div>`).join('')}</div></div>
+    </div>
+    <div class="db-h"><h2>${esc(T('Jump back in'))}</h2></div>
+    <div class="db-tiles">
+      ${tile('#study','book','#4361EE','Study notes','Notes, diagrams and 3D models for every topic')}
+      ${tile('#games','play','#EC4899','Practice and games','Quizzes, Daily Challenge, Boss Battle and more')}
+      ${tile('#study/papers','paper','#7C3AED','Past papers','Timed mocks, marked at the end')}
+      ${tile('#plan','plan','#0D9488','My Plan','Your week, exam dates and tests')}
+      ${tile('#me','chart','#F97316','Progress','Levels, streaks and leaderboards')}
+      ${tile('#settings','gear','#5D667A','Settings','Profile, appearance and account')}
+    </div>
+    <div class="db-h"><h2>${esc(T('Your course'))}</h2><a href="#settings/study" class="btn ghost sm">${esc(T('Change'))}</a></div>
+    <div class="card2 db-subj" style="margin-bottom:22px"><span class="db-dot" style="background:${s.color}" aria-hidden="true">${esc(s.short||s.name[0])}</span>
+      <div class="t"><b>${esc(s.name)} ${esc(LV(level))}</b><span class="muted">${esc(boardLabel())}</span></div><a class="btn" href="#study">${esc(T('Open'))}</a></div>
+    ${isPaid()&&!viaBonus()?'':`<div class="card2" style="background:var(--stage);color:#fff;border:0;display:flex;gap:18px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><h3 style="color:#fff">${esc(T('Unlock all of Full Marks'))}</h3><p style="margin:0;color:rgba(255,255,255,.86)">${esc(T('Every subtopic, mock paper, game and cheat sheet, in every subject.'))}</p></div><a class="btn" href="#pricing" style="background:#fff;color:#1B2236">${esc(T('See plans'))}</a></div>`}`;
+  const j=main.querySelector('[data-db-join]');if(j)j.onclick=()=>planSignIn('Create your free account',()=>{Acct.render();renderDashboard()})}
+
+/* ---------- Settings: everything about your account, in one place ---------- */
+var Settings={cat:'',
+  CATS:[['profile','user','#4361EE','Profile','Name, picture and racer name'],['account','key','#0D9488','Account and sign-in','Email and how you sign in'],
+    ['appearance','palette','#7C3AED','Appearance','Light or dark, text size, motion'],['notifications','bell','#F97316','Notifications','Weekly plan and parent emails'],
+    ['study','sliders','#16A34A','Study preferences','Subject, level, board and notes'],['language','globe','#0EA5E9','Language','The language Full Marks uses'],
+    ['billing','card','#F59E0B','Subscription and billing','Your plan and payments'],['privacy','shield','#E0526A','Privacy and security','Your data and your account']],
+  render(h){const main=$('#setMain');if(!main)return;let cat=(h||'').split('/')[1]||'';if(!this.CATS.some(c=>c[0]===cat))cat='';this.cat=cat;main.classList.toggle('detail',!!cat);
+    const show=cat||(innerWidth>900?'profile':''),c=this.CATS.find(x=>x[0]===show);
+    main.innerHTML=`<nav class="crumbs" aria-label="Breadcrumb"><a href="#${signedIn()?'dashboard':'home'}">${esc(T(signedIn()?'Dashboard':'Home'))}</a><span aria-hidden="true">›</span>${cat?`<a href="#settings">${esc(T('Settings'))}</a><span aria-hidden="true">›</span><span>${esc(T(c[3]))}</span>`:`<span>${esc(T('Settings'))}</span>`}</nav>
+      <div class="ph"><div><h1>${esc(T('Settings'))}</h1><p>${esc(signedIn()?T('Signed in as {0}',store.get('go-auth-email','')):T('You’re not signed in. Settings here apply to this device.'))}</p></div></div>
+      <div class="sx${cat?' detail':''}"><aside class="card2 sx-cats" aria-label="${esc(T('Settings sections'))}">
+        ${this.CATS.map(([k,ic,col,t,sm])=>`<a href="#settings/${k}" class="${k===show?'on':''}" style="--c:${col}"${k===show?' aria-current="page"':''}><i>${IC(ic)}</i><span><b>${esc(T(t))}</b><small>${esc(T(sm))}</small></span><span class="arr">${IC('next')}</span></a>`).join('')}
+        ${signedIn()?`<hr><button type="button" class="sx-out" data-out><i>${IC('logout')}</i>${esc(T('Sign out'))}</button>`:`<hr><button type="button" class="sx-out" data-in style="color:var(--stain)"><i style="background:var(--stain-soft)">${IC('user')}</i>${esc(T('Sign in or create an account'))}</button>`}
+      </aside><div class="sx-panel" id="stPanel" aria-live="polite"></div></div>`;
+    main.querySelector('[data-out]')?.addEventListener('click',()=>Acct.signOut());
+    main.querySelector('[data-in]')?.addEventListener('click',()=>this.signIn());
+    if(show){const P=$('#stPanel');P.innerHTML=`<div class="sx-head"><h2>${esc(T(c[3]))}</h2><p>${esc(T(c[4]))}</p></div>`+this[show]();this['on_'+show]&&this['on_'+show](P)}},
+  signIn(){planSignIn('Sign in to Full Marks',()=>{Acct.render();Shell.admin();route()})},
+  sec(title,rows){return `<section class="sx-sec">${title?`<h3>${esc(T(title))}</h3>`:''}${rows}</section>`},
+  row(b,sm,right,attrs){return `<div class="sx-row"${attrs||''}><div class="t"><b>${b}</b>${sm?`<small>${sm}</small>`:''}</div>${right||''}</div>`},
+  sw(id,on,label){return `<button type="button" class="sw" role="switch" id="${id}" aria-checked="${on?'true':'false'}" aria-label="${esc(label)}"></button>`},
+  bindSw(P,id,fn){const b=P.querySelector('#'+id);if(b)b.onclick=async()=>{const v=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',String(v));b.disabled=true;try{await fn(v)}catch(e){b.setAttribute('aria-checked',String(!v));toast('⚠️',esc(e.message))}b.disabled=false}},
+  guest(what){return `<section class="sx-sec sx-empty"><div class="sx-big" aria-hidden="true">🔐</div><h3>${esc(T('Sign in to manage {0}',T(what)))}</h3><p class="muted" style="margin:0 auto 14px">${esc(T('Sign in with your email, Google or Apple. No password needed.'))}</p><button class="btn" type="button" data-in2>${esc(T('Sign in or create an account'))}</button></section>`},
+  bindGuest(P){P.querySelector('[data-in2]')?.addEventListener('click',()=>this.signIn())},
+
+  profile(){const a=Me2.av(),col=Me2.color();
+    return this.sec('Picture',`<div class="sx-row"><span class="av-big" id="avPrev" style="background:${col}">${Me2.glyph()}</span><div class="t"><b>${esc(T('Your picture'))}</b><small>${esc(T('Pick a colour and, if you like, an emoji. Full Marks shows initials or an emoji, never a photo, so you stay anonymous.'))}</small></div></div>
+        <div class="sx-row col"><div class="av-sw" role="radiogroup" aria-label="${esc(T('Colour'))}">${Me2.COLORS.map(c=>`<button type="button" role="radio" aria-checked="${c===col}" data-c="${c}" style="background:${c}" aria-label="${c}"></button>`).join('')}</div>
+        <div class="av-em" role="radiogroup" aria-label="${esc(T('Emoji'))}">${Me2.EMOJI.map(e=>`<button type="button" role="radio" aria-checked="${(a.e||'')===e}" data-e="${e}" aria-label="${e||esc(T('Initials'))}">${e||'<b style="font-size:13px">Aa</b>'}</button>`).join('')}</div></div>`)
+      +this.sec('Names',`<div class="sx-row col"><label class="t" for="dName"><b>${esc(T('Display name'))}</b><small>${esc(T('Shown to you around Full Marks, for example on your Dashboard. Nobody else sees it.'))}</small></label><input class="f-in" id="dName" maxlength="30" autocomplete="nickname" value="${esc(Me2.name())}" placeholder="${esc(T('e.g. Sam'))}"></div>
+        <div class="sx-row col"><label class="t" for="rName"><b>${esc(T('Racer name'))}</b><small>${esc(T('Your username on the leaderboards. Everyone sees it, so don’t use your full real name.'))}</small></label><input class="f-in" id="rName" maxlength="16" autocomplete="off" value="${esc(LB.name)}" placeholder="${esc(T('e.g. BioBoss_7'))}"><p class="f-err" id="rErr" role="alert"></p></div>
+        <div class="sx-row"><button class="btn" type="button" id="pfSave">${esc(T('Save changes'))}</button><p class="f-ok" id="pfOk" hidden>✓ ${esc(T('Saved'))}</p></div>`)
+      +this.sec('How you use Full Marks',this.row(esc(WHO.label()[0]+' '+WHO.label()[1]),esc(T('Teachers get the teacher portal. Students at a school see their classes, homework and grades.')),`<button class="btn ghost sm" type="button" id="whoCh">${esc(T('Change'))}</button>`))},
+  on_profile(P){const prev=P.querySelector('#avPrev'),setAv=ch=>{store.set('fm-avatar',JSON.stringify({...Me2.av(),...ch}));prev.style.background=Me2.color();prev.innerHTML=Me2.glyph();Acct.render()};
+    P.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{P.querySelectorAll('[data-c]').forEach(x=>x.setAttribute('aria-checked',String(x===b)));setAv({c:b.dataset.c})});
+    P.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{P.querySelectorAll('[data-e]').forEach(x=>x.setAttribute('aria-checked',String(x===b)));setAv({e:b.dataset.e})});
+    P.querySelector('#dName').oninput=()=>{prev.innerHTML=(Me2.av().e)||esc(Me2.initials(P.querySelector('#dName').value||Me2.label()))};
+    P.querySelector('#whoCh').onclick=()=>WHO.open(true);
+    const save=P.querySelector('#pfSave');save.onclick=async()=>{const err=P.querySelector('#rErr'),ok=P.querySelector('#pfOk');err.textContent='';ok.hidden=true;
+      const dn=P.querySelector('#dName').value.trim().replace(/\s+/g,' ').slice(0,30),rn=P.querySelector('#rName').value.trim().replace(/\s+/g,' ');
+      if(rn&&rn!==LB.name){if(!/^[A-Za-z0-9 _.-]{3,16}$/.test(rn)){err.textContent=T('Use 3–16 letters, numbers, spaces, dots or dashes.');return}
+        save.disabled=true;save.textContent=T('Checking…');
+        try{const r=await fetch(`${API_BASE}/name-check`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:rn})});const j=await r.json();if(!j.ok){err.textContent=j.error;save.disabled=false;save.textContent=T('Save changes');return}}catch(e){}
+        store.set('fm-lbname',rn)}
+      store.set('fm-dname',dn);save.disabled=false;save.textContent=T('Save changes');ok.hidden=false;Acct.render();toast('✅',T('Profile saved'))}},
+
+  account(){if(!signedIn())return this.guest('your account');const em=store.get('go-auth-email','');
+    return this.sec('Email',this.row(esc(T('Signed in as')),esc(T('This email address is your account. Receipts and any emails you turn on go here.')),`<span class="v">${esc(em)}</span>`)
+        +this.row(esc(T('Change your email')),esc(T('To move your account, progress and subscription to a new address, email us from this one and we’ll move it for you.')),`<a class="btn ghost sm" href="mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent('Change my account email')}">${esc(T('Email us'))}</a>`))
+      +this.sec('Password and sign-in',this.row(esc(T('No password to remember')),esc(T('Full Marks never stores a password. You sign in with a one-time code sent to your email, or with Google or Apple, so there’s nothing to forget or leak.')),`<span class="pill2 ok">✓ ${esc(T('Secure'))}</span>`)
+        +this.row(esc(T('Keep me signed in on this device')),esc(T('Turn it off on a shared computer: you’re signed out when the browser closes.')),this.sw('swKeep',store.get('fm-keep','1')!=='0',T('Keep me signed in'))))
+      +this.sec('This device',this.row(esc(T('Sign out')),esc(T('Everything stays saved in your account. Sign in again any time.')),`<button class="btn ghost sm" type="button" id="acOut">${esc(T('Sign out'))}</button>`))},
+  on_account(P){this.bindGuest(P);P.querySelector('#acOut')?.addEventListener('click',()=>Acct.signOut());
+    this.bindSw(P,'swKeep',v=>{store.set('fm-keep',v?'1':'0');setAuthToken(authToken(),store.get('go-auth-email',''));toast('✅',T(v?'You’ll stay signed in on this device':'You’ll be signed out when the browser closes'))})},
+
+  appearance(){const th=Theme.get(),fs=store.get('fm-fs','')==='lg',calm=store.get('fm-calm','')==='1',season=!store.get('fmXmasOff','')&&!store.get('fmHalloweenOff','');
+    const pv=(bg,pa,ink,acc)=>`<span class="pv" style="background:${bg}"><i style="width:26%;background:${pa}"></i><span style="flex:1;display:flex;flex-direction:column;gap:6px"><i style="height:12px;width:70%;background:${ink};opacity:.8"></i><i style="height:26px;background:${pa}"></i><i style="height:12px;width:40%;background:${acc}"></i></span></span>`;
+    return this.sec('Theme',`<div class="sx-row col"><div class="theme-prev" role="radiogroup" aria-label="${esc(T('Theme'))}">
+        <button type="button" role="radio" aria-checked="${th==='light'}" data-th="light">${pv('#F7F8FC','#FFFFFF','#1B2236','#4361EE')}<span class="lbl">${IC('sun')}${esc(T('Light'))}</span></button>
+        <button type="button" role="radio" aria-checked="${th==='dark'}" data-th="dark">${pv('#141A2C','#1C2439','#E9EDF6','#7B93FF')}<span class="lbl">${IC('moon')}${esc(T('Dark'))}</span></button>
+        <button type="button" role="radio" aria-checked="${th==='auto'}" data-th="auto"><span class="pv" style="background:linear-gradient(90deg,#F7F8FC 50%,#141A2C 50%)"></span><span class="lbl">${IC('auto')}${esc(T('Same as my device'))}</span></button></div></div>`)
+      +this.sec('Reading',this.row(esc(T('Larger text')),esc(T('Makes the text on every page a little bigger.')),this.sw('swFs',fs,T('Larger text')))
+        +this.row(esc(T('Reduce motion')),esc(T('Turns off moving backgrounds and most animations.')),this.sw('swCalm',calm,T('Reduce motion'))))
+      +this.sec('Extras',this.row(esc(T('Seasonal decorations')),esc(T('Snow and lights at Christmas, pumpkins at Halloween.')),this.sw('swSeason',season,T('Seasonal decorations'))))},
+  on_appearance(P){P.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{P.querySelectorAll('[data-th]').forEach(x=>x.setAttribute('aria-checked',String(x===b)));Theme.set(b.dataset.th);toast('🎨',T('Theme saved'))});
+    this.bindSw(P,'swFs',v=>{store.set('fm-fs',v?'lg':'');Look.apply()});
+    this.bindSw(P,'swCalm',v=>{store.set('fm-calm',v?'1':'');Look.apply()});
+    this.bindSw(P,'swSeason',v=>{const d=new Date();try{if(v){localStorage.removeItem('fmXmasOff');localStorage.removeItem('fmHalloweenOff');toast('🎄',T('Decorations are back'));setTimeout(()=>location.reload(),700)}
+      else{localStorage.setItem('fmXmasOff',String(d.getMonth()===0?d.getFullYear()-1:d.getFullYear()));localStorage.setItem('fmHalloweenOff',String(d.getFullYear()));document.documentElement.classList.remove('xmas','halloween');
+        document.querySelectorAll('.xmas-bar,.xmas-layer,.xmas-hat,#xmas-style,.hw-bar,.hw-layer,#hw-style').forEach(el=>el.remove());toast('✅',T('Decorations off'))}}catch(e){}})},
+
+  notifications(){if(!signedIn())return this.guest('your emails');
+    return this.sec('Emails to you',`<div id="ntRem">${this.row('<span class="sk" style="width:180px"></span>','<span class="sk" style="width:260px;margin-top:8px"></span>')}</div>`)
+      +this.sec('Weekly report for a parent',`<div id="ntPar">${this.row('<span class="sk" style="width:200px"></span>','<span class="sk" style="width:240px;margin-top:8px"></span>')}</div>`)
+      +`<p class="sx-foot">${esc(T('Every email has a link at the bottom to stop it in one click.'))}</p>`},
+  async on_notifications(P){this.bindGuest(P);if(!signedIn())return;
+    const rem=P.querySelector('#ntRem'),par=P.querySelector('#ntPar'),fail=(el,again)=>{el.innerHTML=this.row(esc(T('Couldn’t load this')),esc(T('Check your connection and try again.')),`<button class="btn ghost sm" type="button">${esc(T('Try again'))}</button>`);el.querySelector('button').onclick=again};
+    const loadRem=async()=>{try{const j=await api2('GET','/me/reminders');rem.innerHTML=this.row(esc(T('Weekly study plan')),esc(T('Every Monday, the subtopics to do that week from My Plan, and a short reminder the day before a test you added.')),this.sw('swRem',j.on,T('Weekly study plan')));
+      this.bindSw(rem,'swRem',async v=>{const r=await api2('PUT','/me/reminders',{on:v});toast(v?'📬':'📭',v?(r.sent?T('On. This week’s plan is on its way to your inbox.'):T('Weekly plan emails are on')):T('Weekly plan emails are off'))})}catch(e){fail(rem,loadRem)}};
+    const drawPar=j=>{const st=j&&j.state,em=j&&j.email;
+      if(st==='on'||st==='pending'){par.innerHTML=this.row(`${esc(em)} <span class="pill2 ${st==='on'?'ok':'wait'}">${esc(T(st==='on'?'On':'Waiting to confirm'))}</span>`,esc(st==='on'?T('Every Monday they get your days and minutes of revision, questions answered and how your plan went.'):T('We emailed them a link. Reports start once they confirm.')),`<button class="btn ghost sm" type="button" id="parOff">${esc(T(st==='on'?'Stop':'Cancel'))}</button>`);
+        par.querySelector('#parOff').onclick=async e=>{e.target.disabled=true;try{await api2('DELETE','/me/parent');toast('✅',T('Parent reports are off'));drawPar(null)}catch(x){e.target.disabled=false;toast('⚠️',esc(x.message))}}}
+      else{par.innerHTML=`<div class="sx-row col"><div class="t"><b>${esc(T('Send a parent a weekly report'))}</b><small>${esc(T('A short email every Monday about your week. They confirm first, and either of you can stop it any time.'))}</small></div>
+        <div class="f-row"><input class="f-in" type="email" id="parEm" placeholder="${esc(T('Parent’s email'))}" autocomplete="off"><button class="btn" type="button" id="parGo" style="flex:none">${esc(T('Send invite'))}</button></div><p class="f-err" id="parErr" role="alert"></p></div>`;
+        const go=par.querySelector('#parGo');go.onclick=async()=>{const v=par.querySelector('#parEm').value.trim(),er=par.querySelector('#parErr');er.textContent='';if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){er.textContent=T('Enter a valid email address.');return}
+          go.disabled=true;go.textContent=T('Sending…');try{const r=await api2('PUT','/me/parent',{email:v});toast('📨',T('Invite sent to {0}',v));drawPar({email:v,state:r.state||'pending'})}catch(x){er.textContent=x.message;go.disabled=false;go.textContent=T('Send invite')}}}};
+    const loadPar=async()=>{try{drawPar(await api2('GET','/me/parent'))}catch(e){fail(par,loadPar)}};
+    loadRem();loadPar()},
+
+  study(){const sub=$('#subSel'),lvl=$('#lvlSel'),brd=$('#brdSel'),nm=store.get('fm-notes-mode','deck');
+    return this.sec('Your course',`<div class="sx-row col"><div class="f-row">
+        <label><small class="muted">${esc(T('Subject'))}</small><select class="f-sel" id="spSub">${sub?sub.innerHTML:''}</select></label>
+        <label><small class="muted">${esc(T('Level'))}</small><select class="f-sel" id="spLvl">${lvl?lvl.innerHTML:''}</select></label>
+        <label class="board-ui"><small class="muted">${esc(T('Exam board'))}</small><select class="f-sel" id="spBrd">${brd?brd.innerHTML:''}</select></label></div>
+        <small class="muted">${esc(T('Notes, questions, games and mocks follow this everywhere. Change it any time.'))}</small></div>`)
+      +this.sec('Notes',`<div class="sx-row"><div class="t"><b>${esc(T('How notes are shown'))}</b><small>${esc(T('One key point at a time, like flashcards, or all of them on one page.'))}</small></div>
+        <div class="sx-seg" role="radiogroup" aria-label="${esc(T('How notes are shown'))}" style="min-width:230px"><button type="button" role="radio" data-nm="deck" aria-checked="${nm!=='all'}">${esc(T('One at a time'))}</button><button type="button" role="radio" data-nm="all" aria-checked="${nm==='all'}">${esc(T('All at once'))}</button></div></div>`)
+      +this.sec('Planning',this.row(esc(T('My Plan')),esc(T('Your level, subjects, exam boards, exam date and tests, turned into a weekly list.')),`<a class="btn ghost sm" href="#plan">${esc(T('Open My Plan'))}</a>`))},
+  on_study(P){const pairs=[['spSub','subSel'],['spLvl','lvlSel'],['spBrd','brdSel']],fill=()=>pairs.forEach(([a,b])=>{const o=$('#'+b),m=P.querySelector('#'+a);if(o&&m){m.innerHTML=o.innerHTML;m.value=o.value}});fill();
+    pairs.forEach(([a,b])=>{const m=P.querySelector('#'+a);if(m)m.onchange=()=>{const o=$('#'+b);o.value=m.value;o.onchange({target:o});fill();Shell.title();toast('✅',T('Now studying {0}',`${SUBJECTS[subject].name} ${LV(level)} · ${boardLabel()}`))}});
+    P.querySelectorAll('[data-nm]').forEach(b=>b.onclick=()=>{store.set('fm-notes-mode',b.dataset.nm);P.querySelectorAll('[data-nm]').forEach(x=>x.setAttribute('aria-checked',String(x===b)));toast('✅',T('Saved'))})},
+
+  language(){const live=window.FM_LIVE||[],show=Object.keys(LOCALES).filter(k=>k==='en'||k===I18N.lang||(langShare[k]||0)>=.9);
+    return this.sec('Language',`<div class="lang-grid" role="radiogroup" aria-label="${esc(T('Language'))}">${show.map(k=>{const L=LOCALES[k];return `<button type="button" role="radio" aria-checked="${k===I18N.lang}" data-lang="${k}" translate="no"><span class="lf" aria-hidden="true">${L.flag}</span><span><b>${L.name}</b>${k!=='en'&&!live.includes(k)?`<small>beta</small>`:''}</span></button>`}).join('')}</div>`)
+      +`<p class="sx-foot">${esc(T('More languages appear here as soon as they are fully translated.'))}</p>`},
+  on_language(P){P.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{if(b.dataset.lang===I18N.lang)return;toast('🌐',T('Switching language…'));setLang(b.dataset.lang)})},
+
+  billing(){const paid=isPaid(),a=ACCOUNT||{},bonus=viaBonus(),school=viaSchool();
+    const name=!paid?T('Free plan'):bonus?T('Free week'):school?T('Free school access'):T(PLAN_NAME[a.plan]||'Full access');
+    const card=`<div class="sx-plan${paid?' on':''}"><span class="sx-badge">${IC(paid?'check':'crown',2.4)}</span><div class="t"><b>${esc(name)}</b><div class="muted" style="font-size:14px">${esc(paid?subLine():T('The first topic in every subject is free. Full access opens everything else.'))}</div></div><span class="pill2 ${paid?'ok':'off'}">${esc(T(paid?'Active':'Free'))}</span></div>`;
+    let rows='';
+    if(!signedIn())rows+=this.row(esc(T('Already subscribed?')),esc(T('Sign in with the email you subscribed with and full access opens on this device.')),`<button class="btn ghost sm" type="button" data-in2>${esc(T('Sign in'))}</button>`);
+    if(paid&&!bonus&&!school)rows+=this.row(esc(T('Manage subscription')),esc(viaApple()?T('You subscribed in the iPhone app, so Apple handles payments. Change or cancel it in your App Store subscriptions.'):T('Change plan, update your card, see invoices or cancel.')),`<button class="btn sm" type="button" id="stPortal">${esc(T(viaApple()?'Open App Store':'Manage'))}</button>`);
+    if(!paid||bonus)rows+=this.row(esc(T('Get full access')),esc(T('Every subtopic, mock paper, game and cheat sheet, in every subject. Cancel any time.')),`<a class="btn sm" href="#pricing">${esc(T('See plans'))}</a>`);
+    rows+=this.row(esc(T('Invite a friend')),esc(T('You both get a free week of full access.')),`<button class="btn ghost sm" type="button" id="stInv">${esc(T('Invite'))}</button>`);
+    if(!paid&&signedIn())rows+=this.row(esc(T('Paid but not unlocked?')),esc(T('We can email a sign-in link to the address you subscribed with.')),`<a class="btn ghost sm" href="#pricing" data-restore>${esc(T('Restore'))}</a>`);
+    return `<section class="sx-sec">${card}</section>`+this.sec('Manage',rows)+`<p class="sx-foot">🔒 ${esc(T('Payments go through Stripe or Apple. Full Marks never sees your card number.'))}</p>`},
+  on_billing(P){this.bindGuest(P);const pb=P.querySelector('#stPortal');if(pb)pb.onclick=()=>openPortal(pb);P.querySelector('#stInv').onclick=()=>Invite.open();
+    const rs=P.querySelector('[data-restore]');if(rs)rs.onclick=e=>{e.preventDefault();location.hash='pricing';setTimeout(()=>{const l=$('#restoreLink');if(l)l.click()},400)};
+    if(signedIn()&&!ACCOUNT)refreshPremiumFromServer().then(()=>{if(Settings.cat==='billing'||(!Settings.cat&&location.hash.startsWith('#settings')))Settings.render(location.hash.slice(1))}).catch(()=>{})},
+
+  privacy(){const counted=store.get('fm-nostats','')!=='1';
+    return this.sec('Your data',this.row(esc(T('Download my data')),esc(T('A file with everything Full Marks keeps for you: progress, XP, plan, scores and settings.')),`<button class="btn ghost sm" type="button" id="pvDl">${IC('download')} ${esc(T('Download'))}</button>`)
+        +this.row(esc(T('Count my visits')),esc(T('Full Marks counts visits without cookies or anything that identifies you. Turn it off to leave this browser out completely.')),this.sw('swCount',counted,T('Count my visits')))
+        +this.row(esc(T('Clear this device')),esc(T('Removes what Full Marks saved in this browser and signs you out here. What’s in your account stays.')),`<button class="btn ghost sm" type="button" id="pvClear">${esc(T('Clear'))}</button>`))
+      +this.sec('Security',this.row(esc(T('Passwordless sign-in')),esc(T('One-time codes, Google or Apple: no password is ever stored.')),`<span class="pill2 ok">✓ ${esc(T('On'))}</span>`)
+        +this.row(esc(T('Privacy policy')),esc(T('What we keep, why, and for how long.')),`<a class="btn ghost sm" href="/privacy.html">${esc(T('Read'))}</a>`)
+        +this.row(esc(T('Terms')),'',`<a class="btn ghost sm" href="/terms.html">${esc(T('Read'))}</a>`))
+      +(signedIn()?this.sec('Delete account',this.row(`<span style="color:var(--bad)">${esc(T('Delete my account'))}</span>`,esc(T('Deletes your account and the progress saved in it. This can’t be undone. It doesn’t cancel a subscription: cancel that first in Subscription and billing.')),`<button class="btn danger sm" type="button" id="pvDel">${IC('trash')} ${esc(T('Delete'))}</button>`)):'')},
+  on_privacy(P){P.querySelector('#pvDl').onclick=()=>{const out={exported:new Date().toISOString(),account:store.get('go-auth-email','')||null,data:{}};
+      for(const k of [...Object.keys(ProgSync.KEYS),...ProgSync.PERSONAL,'fm-theme','fm-lang','fm-notes-mode','fm-fs','fm-calm'])out.data[k]=store.get(k,null);
+      const u=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='full-marks-my-data.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);toast('📦',T('Your data is downloading'))};
+    this.bindSw(P,'swCount',v=>{try{if(v)localStorage.removeItem('fm-nostats');else localStorage.setItem('fm-nostats','1')}catch(e){}toast('✅',T(v?'Visits are counted again (anonymously)':'This browser isn’t counted any more'))});
+    P.querySelector('#pvClear').onclick=()=>{showModal('Clear this device?',`<p>${esc(T('This removes your progress, settings and sign-in from this browser. Anything saved in your account comes back when you sign in again.'))}</p><div class="f-row" style="margin-top:14px"><button class="btn danger" type="button" id="pvClearGo">${esc(T('Clear this device'))}</button></div>`);
+      $('#pvClearGo').onclick=()=>{try{Object.keys(localStorage).filter(k=>/^(fm-|go-|fm[A-Z])/.test(k)).forEach(k=>localStorage.removeItem(k));sessionStorage.clear()}catch(e){}location.hash='home';location.reload()}};
+    const del=P.querySelector('#pvDel');if(del)del.onclick=()=>{showModal('Delete your account?',`<p>${esc(T('Your account and the progress saved in it are deleted for good. Type DELETE to confirm.'))}</p>${isPaid()&&!viaBonus()&&!viaSchool()?`<p style="color:var(--bad);font-weight:700">${esc(T('You still have a subscription. Deleting the account doesn’t cancel it: cancel it first in Subscription and billing.'))}</p>`:''}<input class="f-in" id="pvDelIn" autocomplete="off" placeholder="DELETE" style="margin:6px 0 12px"><p class="f-err" id="pvDelErr" role="alert"></p><button class="btn danger" type="button" id="pvDelGo" disabled>${esc(T('Delete my account'))}</button>`);
+      const inp=$('#pvDelIn'),go=$('#pvDelGo');inp.oninput=()=>{go.disabled=inp.value.trim().toUpperCase()!=='DELETE'};inp.focus();
+      go.onclick=async()=>{go.disabled=true;go.textContent=T('Deleting…');try{await api2('DELETE','/app/account');try{for(const k of ['go-auth-token','go-auth-email','fm-in-class'])localStorage.removeItem(k);sessionStorage.removeItem('go-auth-token')}catch(e){}
+        $('#modal').classList.remove('on');toast('👋',T('Your account has been deleted'));setTimeout(()=>{location.hash='home';location.reload()},1200)}catch(e){$('#pvDelErr').textContent=e.message;go.disabled=false;go.textContent=T('Delete my account')}}}}};
+addEventListener('resize',()=>{if(Shell.page==='settings'&&!Settings.cat&&!$('#stPanel')?.childElementCount&&innerWidth>900)Settings.render('settings')});
+
 /* routing */
-const PAGES=['home','plan','study','games','me','pricing','voices','school','teacher','admin','stats'];
+const PAGES=['home','dashboard','plan','study','games','me','pricing','voices','school','teacher','admin','stats','settings'];
 // Links from the revision pages (/revision/…) open a subject and level, optionally on a board and at a subtopic:
 // #study/biology/GCSE[/aqa][/1.1[/practice|explore|topic]]. The address then goes back to #study.
 function deepStudy(h){const a=h.split('/').slice(1).map(x=>{try{return decodeURIComponent(x)}catch(e){return x}});history.replaceState(null,'',location.pathname+location.search+'#study');
+  if(a[0]==='papers'){endSession();view={topic:null,sub:null,tab:'notes',check:false,papers:true};return}
   if(!Object.prototype.hasOwnProperty.call(SUBJECTS,a[0])||!LEVELS.some(l=>l[0]===a[1])||!SUBJECTS[a[0]][a[1]])return;subject=a[0];level=a[1];let i=2;if(BOARDS.some(b=>b[0]===a[i])){setBoard(a[i]);i++}save();resetView();
   const k=a[i],tab=a[i+1],T=(levelData()||{}).topics||[],ti=k?T.findIndex(t=>(t.subs||[]).some(x=>(x.key||x.n)===k)):-1;
   if(ti>=0)view={topic:ti,sub:tab==='topic'?null:T[ti].subs.findIndex(x=>(x.key||x.n)===k),tab:tab==='practice'||tab==='explore'?tab:'notes',check:false,papers:false};
   renderPicker()}
 function route(){document.documentElement.classList.remove('boot-home');Explainer.close();const h=location.hash.slice(1),hb=h.split('/')[0],p=PAGES.includes(hb)?hb:'home';document.body.classList.toggle('not-home',p!=='home');if(p==='study'&&h.includes('/'))deepStudy(h);
   $$('section.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));
-  $$('.nav a.l').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+p));
+  $$('a.l').forEach(a=>{const on=a.getAttribute('href')==='#'+p;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   $('#navlinks').classList.remove('open');$('#menuBtn').setAttribute('aria-expanded','false');
   document.body.classList.toggle('on-home',p==='home');topbar.classList.toggle('scrolled',p!=='home'&&scrollY>20);
   if(p!=='study')Track.set(p==='games'?{kind:'games',subject,level,topic:T('Games')}:null);
-  if(p!=='games')stopGame();if(p==='study')renderStudy();else endSession();if(p==='games')renderGames();if(p==='me')renderMe();if(p==='plan')renderPlan();if(p==='voices')renderVoices();else stopVoicePreview();if(p==='school')renderSchool(h);if(p==='teacher')renderTeacher(h);if(p==='admin')renderAdmin();if(p==='stats')renderStats();Stats.page(p);window.scrollTo(0,0)}
+  if(p!=='games')stopGame();if(p==='study')renderStudy();else endSession();if(p==='games')renderGames();if(p==='me')renderMe();if(p==='plan')renderPlan();if(p==='voices')renderVoices();else stopVoicePreview();if(p==='school')renderSchool(h);if(p==='teacher')renderTeacher(h);if(p==='admin')renderAdmin();if(p==='stats')renderStats();if(p==='dashboard')renderDashboard();if(p==='settings')Settings.render(h);Shell.update(p,h);Stats.page(p);window.scrollTo(0,0)}
 addEventListener('hashchange',route);
-$$('.nav a.l, .brand').forEach(x=>x.addEventListener('click',e=>{if(x.getAttribute('href')===location.hash){e.preventDefault();route()}}));
+$$('a.l, .brand').forEach(x=>x.addEventListener('click',e=>{if(x.getAttribute('href')===location.hash){e.preventDefault();route()}}));
 $('#menuBtn').onclick=()=>{const o=$('#navlinks').classList.toggle('open');$('#menuBtn').setAttribute('aria-expanded',o)};
-{const r=document.documentElement,tb=$('#themeBtn'),lbl=()=>{tb.textContent=r.dataset.theme==='dark'?'☀️ '+T('Light mode'):'🌙 '+T('Dark mode')};
-  r.dataset.theme=store.get('fm-theme','')==='dark'?'dark':'light';lbl();tb.onclick=e=>{e.preventDefault();r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';store.set('fm-theme',r.dataset.theme);lbl()}}
+Theme.apply();Look.apply();$('#themeBtn').onclick=e=>{e.preventDefault();Theme.toggle()};Shell.boot();
 $('#yr').textContent=new Date().getFullYear();$('#mailto').href='mailto:'+SUPPORT_EMAIL;
 $('#tourBtn').onclick=()=>Explainer.open(tourDeckSpoken());
 if(EMBED3D)Embed3D.boot();else{renderPicker();route();Invite.boot();PlanSync.pull();ProgSync.pull();Reviews.load();if(authToken())setTimeout(()=>Welcome.claim(),2500)}
