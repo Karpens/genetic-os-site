@@ -3613,7 +3613,7 @@ async function refreshPremiumFromServer(){
   if(!API_BASE || !authToken())return;
   try{
     const r=await fetch(`${API_BASE}/me`,{headers:{Authorization:'Bearer '+authToken()}});
-    const data=await r.json();ACCOUNT=data;Stats.mine(data);
+    const data=await r.json();ACCOUNT=data;Stats.mine(data);renderOwned();
     if(data.premium)await loadPremium();else setPremium(false);
   }catch(e){/* offline or backend unreachable — stay on the free content */}
 }
@@ -4344,7 +4344,7 @@ function meGrades(P){const used=Object.keys(SUBJECTS).filter(k=>Object.keys(P).s
 function accountCard(){const em=store.get('go-auth-email','');
   if(premium&&viaSchool())return `<div class="acct on"><div><b>✓ Full access is active</b><span>${esc(subLine())}</span><span>${em?`Signed in as ${esc(em)}. `:''}Free through your school, nothing to pay.</span></div><a class="btn" href="#${ACCOUNT.schoolRole==='teacher'?'teacher':'school'}">${ACCOUNT.schoolRole==='teacher'?'Teacher portal':'My classes'}</a></div>`;
   if(viaBonus())return `<div class="acct on"><div><b>✓ Full access is active</b><span>${esc(subLine())}</span><span>${em?`Signed in as ${esc(em)}. `:''}Choose a plan before it ends to keep everything open.</span></div><a class="btn" href="#pricing">See plans</a><button class="btn ghost" id="meInvite">🎁 Invite a friend</button></div>`;
-  if(premium)return `<div class="acct on"><div><b>✓ Full access is active</b><span>${subLine()}</span><span>${em?`Signed in as ${esc(em)}. `:''}Cancel, switch plan, update your card or download invoices.</span></div><button class="btn" id="manageSub">Manage subscription</button></div>`;
+  if(premium)return `<div class="acct on"><div><b>✓ Full access is active</b><span>${subLine()}</span><span>${em?`Signed in as ${esc(em)}. `:''}${viaApple()?'Bought in the iPhone app: change or cancel it in the App Store.':'Cancel, switch plan, update your card or download invoices.'}</span></div><button class="btn" id="manageSub">${viaApple()?'Manage in the App Store':'Manage subscription'}</button></div>`;
   const paid=!!(ACCOUNT&&(ACCOUNT.periodEnd||ACCOUNT.status||ACCOUNT.plan));
   if(authToken())return `<div class="acct"><div><b>${paid?'No active subscription':'Free account'}</b><span>${em?`Signed in as ${esc(em)}. `:''}${paid?'Your plan has ended or was cancelled.':'The first topic of every subject is free.'} Invite a friend and you both get a free week.</span></div><a class="btn" href="#pricing">See plans</a><button class="btn ghost" id="meInvite">🎁 Invite a friend</button>${paid?'<button class="btn ghost" id="manageSub">Billing history</button>':''}</div>`;
   return `<div class="acct"><div><b>Using Full Marks for free</b><span>Already subscribed on another device? Restore access with the email you paid with.</span></div><button class="btn ghost" id="meRestore">Restore access</button><a class="btn" href="#pricing">See plans</a></div>`}
@@ -4352,9 +4352,9 @@ function wireAccount(){
   const r=$('#meRestore');if(r)r.onclick=()=>$('#restoreLink')?.click();
   const iv=$('#meInvite');if(iv)iv.onclick=()=>Invite.open();
   const m=$('#manageSub');if(m)m.onclick=()=>openPortal(m)}
-async function openPortal(m){{if(!API_BASE)return;m.disabled=true;const old=m.textContent;m.textContent='Opening…';
+async function openPortal(m){{if(viaApple())return appleModal();if(!API_BASE)return;m.disabled=true;const old=m.textContent;m.textContent='Opening…';
     try{const res=await fetch(`${API_BASE}/portal`,{method:'POST',headers:{Authorization:'Bearer '+authToken()}});const j=await res.json();
-      if(j.url){location.href=j.url;return}showModal('Manage subscription',`<p>${esc(j.error||'Please try again in a moment.')}</p><p>You can always cancel by emailing <a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a>.</p>`)}
+      if(j.url){location.href=j.url;return}if(j.appStore){m.disabled=false;m.textContent=old;return appleModal()}showModal('Manage subscription',`<p>${esc(j.error||'Please try again in a moment.')}</p><p>You can always cancel by emailing <a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a>.</p>`)}
     catch(e){showModal('Could not reach the server',`<p>Check your connection and try again, or email <a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a>.</p>`)}
     m.disabled=false;m.textContent=old}}
 
@@ -4391,26 +4391,28 @@ var ACCOUNT=null,_acctLoading=false;
 const fmtD=t=>t?new Date(t*1000).toLocaleDateString(I18N.L.html,{day:'numeric',month:'short',year:'numeric'}):'';
 const PLAN_NAME={monthly:'Monthly plan',quarterly:'3-month plan',annual:'Annual plan'};
 const viaSchool=()=>!!(ACCOUNT&&ACCOUNT.plan==='school');
+function viaApple(){return !!(ACCOUNT&&ACCOUNT.store==='app_store')} // bought in the iPhone app: Apple handles it
+function appleModal(){showModal('Manage subscription',`<p>You subscribed in the Full Marks iPhone app, so Apple takes the payments.</p><p>To change or cancel it, on your iPhone open <b>Settings → your name → Subscriptions → Full Marks</b>.</p><p><a class="btn" href="https://apps.apple.com/account/subscriptions" target="_blank" rel="noopener">Open my App Store subscriptions</a></p>`)}
 const viaBonus=()=>!!(premium&&ACCOUNT&&ACCOUNT.plan==='bonus'); // a free week from an invite
 function subLine(){const a=ACCOUNT||{},pn=PLAN_NAME[a.plan]||'Full access',from=fmtD(a.since||a.periodStart);
   if(a.plan==='bonus')return `Free week from an invite · until ${fmtD(Math.floor(a.bonusUntil/1000))}`;
   if(a.plan==='school')return `Free school access${a.school?' · '+a.school:''} · ${a.schoolRole==='teacher'?'with your teacher account':'while you’re in your teacher’s class'}`;
   if(a.status==='trialing'&&a.trialEnd)return `Free trial · ${from?from+' – ':''}${fmtD(a.trialEnd)} · ${a.cancelAtPeriodEnd?'won’t continue after the trial':`then your ${pn.toLowerCase()} starts`}`;
-  const end=fmtD(a.periodEnd);if(!end)return pn;
-  return `${pn} · ${from?from+' – ':'until '}${end} · ${a.cancelAtPeriodEnd?'cancelled, won’t renew':'renews automatically'}`}
+  const end=fmtD(a.periodEnd),app=a.store==='app_store'?' · App Store':'';if(!end)return pn+app;
+  return `${pn}${app} · ${from?from+' – ':'until '}${end} · ${a.cancelAtPeriodEnd?'cancelled, won’t renew':'renews automatically'}`}
 async function ensureAccount(){if(ACCOUNT||_acctLoading||!API_BASE||!authToken())return;_acctLoading=true;
   try{const r=await fetch(`${API_BASE}/me`,{headers:{Authorization:'Bearer '+authToken()}});ACCOUNT=await r.json();Stats.mine(ACCOUNT);renderOwned();if(location.hash==='#me')renderMe()}catch(e){}_acctLoading=false}
-function renderOwned(){const sec=$('#p-pricing'),box=$('#ownedBox'),cta=$('#navCta'),owned=premium&&!viaBonus(),bb=$('#bonusBan');
+function renderOwned(){const paid=premium||!!(ACCOUNT&&ACCOUNT.premium),sec=$('#p-pricing'),box=$('#ownedBox'),cta=$('#navCta'),owned=paid&&!(ACCOUNT&&ACCOUNT.plan==='bonus'),bb=$('#bonusBan');
   if(bb){bb.hidden=!viaBonus();if(viaBonus())bb.querySelector('small').textContent=`Everything is open until ${Invite.day(ACCOUNT.bonusUntil)}. Choose a plan to keep it after that.`}
   // with full access the "start free" and payment lines on the home page are just noise
   document.body.classList.toggle('has-full',!!premium);const hs=$('#heroStart');if(hs)hs.textContent=premium?T('Start revising →'):T('Start revising free →');
   if(!sec||!box)return;
   sec.classList.toggle('owned-on',owned);box.hidden=!owned;
   if(cta)cta.hidden=owned;
-  if(!premium)return;if(!ACCOUNT)ensureAccount();if(!owned)return;
+  if(!paid)return;if(!ACCOUNT)ensureAccount();if(!owned)return;
   box.innerHTML=`<div class="owned-badge" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="23"/><path d="M15 27l7 7 15-16"/></svg></div>
     <div class="owned-txt"><span class="eyebrow">Your plan</span><h3>You already have full access 🎉</h3><p>Every subject, level and exam board is unlocked. There’s nothing else to buy.</p><small>${esc(subLine())}</small></div>
-    <div class="owned-btns"><a class="btn" href="#study">Start revising →</a>${viaSchool()?`<a class="btn ghost" href="#${ACCOUNT.schoolRole==='teacher'?'teacher':'school'}">${ACCOUNT.schoolRole==='teacher'?'Teacher portal':'My classes'}</a>`:'<button class="btn ghost" id="ownedManage">Manage subscription</button>'}</div>`;
+    <div class="owned-btns"><a class="btn" href="#study">Start revising →</a>${viaSchool()?`<a class="btn ghost" href="#${ACCOUNT.schoolRole==='teacher'?'teacher':'school'}">${ACCOUNT.schoolRole==='teacher'?'Teacher portal':'My classes'}</a>`:`<button class="btn ghost" id="ownedManage">${viaApple()?'Manage in the App Store':'Manage subscription'}</button>`}</div>`;
   const om=$('#ownedManage');if(om)om.onclick=()=>openPortal(om)}
 renderOwned();
 
