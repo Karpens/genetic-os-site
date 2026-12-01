@@ -281,3 +281,23 @@ body[data-page="pricing"] #sideUp,body[data-page="pricing"] #navCta{display:none
   .db-chip big{font-size:19px}
   .db-chip i{font-size:18px}
 }
+
+/* Dashboard: your subjects */
+.db-subs{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:26px}
+@media (max-width:1100px){.db-subs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.db-subs{grid-template-columns:1fr}}
+.db-sc{display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:var(--r);background:var(--paper);border:1px solid var(--line);box-shadow:var(--card-sh)}
+.db-sc.now{border-color:color-mix(in srgb,var(--c) 55%,var(--line));box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 14%,transparent),var(--card-sh)}
+.db-sc-top{display:flex;align-items:center;gap:12px}
+.db-sc-top .t{flex:1;min-width:0}
+.db-sc-top b{display:block;font:800 17px var(--fh)}
+.db-sc-top small{color:var(--muted);font-size:13px}
+.db-sc .db-dot{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;color:#fff;font:800 16px var(--fh);flex:none}
+.db-bar{height:8px;border-radius:8px;background:var(--bg2);overflow:hidden}
+.db-bar i{display:block;height:100%;border-radius:8px;background:var(--c);min-width:0}
+.db-sc .btn{align-self:flex-start;margin-top:auto}
+.db-sc.add{align-items:center;justify-content:center;text-align:center;text-decoration:none;color:var(--ink);border-style:dashed;box-shadow:none;background:transparent;min-height:170px}
+.db-sc.add span{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--stain-soft);color:var(--stain);font-size:24px;font-weight:800}
+.db-sc.add:hover{border-color:var(--stain)}
+/* one sales prompt per screen: the Dashboard has its own */
+body[data-page="dashboard"] #sideUp{display:none!important}
