@@ -5066,7 +5066,7 @@ const PlanSync={t:null,busy:false,again:false,state:'',msg:'',
     try{const r=await fetch(`${API_BASE}/me/plan`,{headers:{Authorization:'Bearer '+authToken()}});
       if(r.status===401){this.set('signin');return}if(!r.ok)return;
       const j=await r.json(),merged=mergePlan(PLAN,j.data);
-      if(merged&&JSON.stringify(merged)!==JSON.stringify(PLAN)){const was=planReady();PLAN=merged;planSaveLocal();applyPlanBoards();if(!was&&planReady()){planDraft=null;planStep=0}if(location.hash==='#plan')renderPlan()}
+      if(merged&&JSON.stringify(merged)!==JSON.stringify(PLAN)){const was=planReady();PLAN=merged;planSaveLocal();applyPlanBoards();if(!was&&planReady()){planDraft=null;planStep=0}if(location.hash==='#plan')renderPlan();if(location.hash==='#dashboard')renderDashboard()}
       if(PLAN&&JSON.stringify(PLAN)!==JSON.stringify(j.data))this.send();else this.set('saved')}
     catch(e){/* offline: the copy on this device still works */}},
   set(s,msg=''){this.state=s;this.msg=msg;const el=$('#plSync');if(el)el.outerHTML=syncCard()}};
@@ -7622,7 +7622,9 @@ function renderDashboard(){const main=$('#dashMain');if(!main)return;
   const s=SUBJECTS[subject],acc=st.answered?Math.round((st.correct||0)/st.answered*100):0;
   const wk=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const k=dayKey(d);return {k,d,n:+days[k]||0,m:+mins[k]||0}}),top=Math.max(1,...wk.map(x=>x.n));
   const wkMins=wk.reduce((a,x)=>a+x.m,0);
-  const recent=(()=>{const a=jget('fm-recent',[]);return (Array.isArray(a)?a:[]).find(e=>e&&SUBJECTS[e.subject]&&e.level&&e.topic)})();
+  // the last thing studied, among the subjects in My Plan when there is one
+  const inPlan=e=>!planReady()||(e.level===PLAN.level&&planSubs().some(x=>x.s===e.subject));
+  const recent=(()=>{const a=jget('fm-recent',[]);return (Array.isArray(a)?a:[]).find(e=>e&&SUBJECTS[e.subject]&&e.level&&e.topic&&inPlan(e))})();
   let cont;if(recent){const rs=SUBJECTS[recent.subject],key=(String(recent.topic).match(/^(\d+(?:\.\d+)*[a-z]?)\s/)||[])[1];
     const href=recent.kind==='game'?'#games':key?`#study/${recent.subject}/${recent.level}/${encodeURIComponent(key)}`:`#study/${recent.subject}/${recent.level}`;
     cont={kick:T('Pick up where you left off'),title:String(recent.topic).replace(/ · .*$/,''),sub:`${rs.name} ${LV(recent.level)}${recent.pct!=null?' · '+T('last score {0}%',recent.pct):''}`,href}}
@@ -7661,13 +7663,10 @@ function renderDashboard(){const main=$('#dashMain');if(!main)return;
   // open one of your subjects: it becomes the subject on Study, Practice and everywhere else
   main.querySelectorAll('[data-open-sub]').forEach(b=>b.onclick=()=>{const [k,l,bd]=b.dataset.openSub.split('|');subject=k;level=l;if(bd){boards[k]=bd;store.set('go-boards',JSON.stringify(boards))}save();resetView();renderPicker();location.hash='study'})}
 
-/* The student's subjects: My Plan first, then the open one and anything they have practised. */
-function mySubjects(){const out=[],seen=new Set(),add=(k,l,b)=>{const id=k+':'+l;if(!k||!l||seen.has(id)||!SUBJECTS[k]||!SUBJECTS[k][l])return;seen.add(id);out.push({k,l,b:b||boards[k]||''})};
-  if(planReady())planSubs().forEach(x=>add(x.s,PLAN.level,x.b));
-  add(subject,level,boards[subject]);
-  Object.keys(getProg()).forEach(x=>{const [k,l]=x.split(':');add(k,l)});
-  (jget('fm-recent',[])||[]).forEach(e=>e&&add(e.subject,e.level));
-  return out.slice(0,9)}
+/* The student's subjects are the ones in My Plan, so changing the plan changes them here too.
+   Without a plan yet: just the subject that is open, with a nudge to set the plan up. */
+function mySubjects(){if(planReady())return planSubs().map(x=>({k:x.s,l:PLAN.level,b:x.b||boards[x.s]||''}));
+  return SUBJECTS[subject]&&SUBJECTS[subject][level]?[{k:subject,l:level,b:boards[subject]||''}]:[]}
 function dbSubjects(){const P=getProg(),list=mySubjects();
   const card=({k,l,b})=>{const S=SUBJECTS[k];let total=0;try{const d=ldFor(S[l],b||boardOf(k));total=((d&&d.topics)||[]).reduce((a,t)=>a+((t.subs||[]).length),0)}catch(e){}
     const vals=Object.entries(P).filter(([x])=>x.startsWith(k+':'+l+':')).map(([,v])=>+v||0),done=total?Math.min(vals.length,total):vals.length,avg=vals.length?Math.round(vals.reduce((a,v)=>a+v,0)/vals.length):null,pct=total?Math.round(done/total*100):0,now=k===subject&&l===level;
@@ -7676,7 +7675,7 @@ function dbSubjects(){const P=getProg(),list=mySubjects();
       <div class="db-bar"><i style="width:${pct}%"></i></div><small class="muted">${done?esc(T('{0} of {1} subtopics',done,total||done))+(avg!=null?' · '+esc(T('average {0}%',avg)):''):esc(T('Not started yet'))}</small>
       <button class="btn ${now?'':'ghost '}sm" type="button" data-open-sub="${esc(k+'|'+l+'|'+(b||''))}">${esc(T(done?'Continue':'Start'))}</button></div>`};
   return `<div class="db-h"><h2>${esc(T('Your subjects'))}</h2><a href="#plan" class="btn ghost sm">${esc(T(planReady()?'Edit in My Plan':'Set up My Plan'))}</a></div>
-    <div class="db-subs">${list.map(card).join('')}<a class="db-sc add" href="#plan"><span aria-hidden="true">＋</span><b>${esc(T('Add a subject'))}</b><small class="muted">${esc(T('Every subject you take, in one plan'))}</small></a></div>`}
+    <div class="db-subs">${list.map(card).join('')}<a class="db-sc add" href="#plan"><span aria-hidden="true">＋</span><b>${esc(T(planReady()?'Add or change subjects':'Add all your subjects'))}</b><small class="muted">${esc(T(planReady()?'Your subjects come from My Plan':'Set up My Plan and they all appear here'))}</small></a></div>`}
 
 /* ---------- Settings: everything about your account, in one place ---------- */
 var Settings={cat:'',
