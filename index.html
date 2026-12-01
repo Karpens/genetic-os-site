@@ -5414,7 +5414,9 @@ const WHO={
   // after signing in, ask once the sign-in window has closed
   afterSignIn(){if(SCH.who())return;let n=0;const t=setInterval(()=>{n++;if(SCH.who()||n>90){clearInterval(t);return}if(!$('#modal').classList.contains('on')&&!$('.who')&&!Invite.busy){clearInterval(t);WHO.open(true)}},400)},
   boot(){SCH.nav();const f=$('#whoFoot');if(f)f.onclick=e=>{e.preventDefault();WHO.open(true)};
-    const h=location.hash.slice(1);if(!SCH.who()&&!Invite.code()&&(!h||h==='home'))setTimeout(()=>{if(!SCH.who()&&!Invite.code()&&!$('#modal').classList.contains('on'))WHO.open(false)},900)}};
+    // Not straight away on arrival: when they press a Start button, or after a minute on the home page.
+    document.addEventListener('click',e=>{const a=e.target.closest('[data-scroll="build"]');if(!a||SCH.who()||Invite.code()||$('.who'))return;e.preventDefault();e.stopPropagation();WHO.open(false)},true);
+    const h=location.hash.slice(1);if(!SCH.who()&&!Invite.code()&&(!h||h==='home'))setTimeout(()=>{const at=location.hash.slice(1);if(!SCH.who()&&!Invite.code()&&(!at||at==='home')&&!$('#modal').classList.contains('on')&&!$('.who'))WHO.open(false)},60000)}};
 
 /* What a student is doing on the site (notes, 3D models, levels, videos, games) and for how long.
    It is kept on the device and shared only with the teachers of the classes they are in. */
