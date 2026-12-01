@@ -2437,7 +2437,7 @@ details.deeper[open] summary{margin-bottom:12px}details.deeper[open] summary::af
 /* "Full Marks for iPhone" card above the final call to action (hidden on Android, which gets the home-screen bar) */
 .getapp{max-width:880px;margin:0 auto;display:flex;align-items:center;gap:28px;padding:28px 32px;border-radius:28px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow)}.getapp>img{width:88px;height:88px;border-radius:22px;flex:none}.getapp .ga-t{flex:1;min-width:0}.getapp h3{margin:0 0 6px;font:800 26px "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em}.getapp p{margin:0 0 16px;color:var(--muted)}.ga-btn{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:14px;background:var(--ink);color:var(--paper);font-weight:700;text-decoration:none}.ga-btn:hover{opacity:.9}.ga-btn svg{width:18px;height:22px}.ga-qr{flex:none;width:136px;text-align:center;font-size:12px;color:var(--muted)}.ga-qr svg{width:124px;height:124px;border-radius:12px;display:block;margin:0 auto 6px;border:1px solid var(--line)}@media (max-width:700px){.getapp{flex-direction:column;text-align:center;padding:24px 20px;gap:16px}.ga-qr{display:none}}.android .getapp-sec,.embed3d .getapp-sec{display:none}
 </style>
-<link rel="stylesheet" href="css/fm.css?v=2">
+<link rel="stylesheet" href="css/fm.css?v=3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Full Marks free?","acceptedAnswer":{"@type":"Answer","text":"Yes, to start. The first topic of every subject, the daily challenge, flashcards, Match Up and the weekly leaderboards are free, with no card needed. Full access unlocks every topic, all the questions, topic tests, timed exams and every mock paper."}},{"@type":"Question","name":"Which exam boards and levels are covered?","acceptedAnswer":{"@type":"Answer","text":"AQA, OCR A, OCR B, Edexcel and Cambridge (CIE), for GCSE, AS, A-level and the University Foundation Programme. Pick your board and the topic list follows its own specification."}},{"@type":"Question","name":"How does the free trial work?","acceptedAnswer":{"@type":"Answer","text":"Every plan starts with a free trial: full access straight away. Cancel before it ends and you pay nothing."}},{"@type":"Question","name":"Can I cancel any time?","acceptedAnswer":{"@type":"Answer","text":"Yes. Open the Progress page and choose Manage subscription. Cancel before the next payment date and you won’t be charged again. If you subscribed in the iPhone app, cancel in your iPhone’s Settings: tap your name, then Subscriptions."}},{"@type":"Question","name":"I’m a teacher. Is it really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Once your teacher account is approved, Full Marks is free for you and for every student in your classes. Create a class, share the code, set homework and follow your students’ progress."}},{"@type":"Question","name":"Does it work on my phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. There’s a free Full Marks app for iPhone on the App Store, and on Android you can add the website to your home screen so it opens like an app. Your progress follows your account on every device."}},{"@type":"Question","name":"Can parents see how revision is going?","acceptedAnswer":{"@type":"Answer","text":"Yes. A parent can get a short email every week: days revised, minutes, questions answered and the day streak. It only starts once the parent agrees, and either of you can stop it at any time."}},{"@type":"Question","name":"Are there ads? What happens to my data?","acceptedAnswer":{"@type":"Answer","text":"There are no ads, and we never sell your data. Payments go through Stripe or the App Store, and you can delete your account at any time. The privacy policy explains the rest."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://fullmarkss.com/#org","name":"Full Marks","url":"https://fullmarkss.com/","description":"Full Marks is a revision website for GCSE, AS and A-level students: notes for every subtopic, exam-style questions with an explanation for every answer, timed mock papers, games and a weekly study plan, for AQA, OCR, Edexcel and Cambridge.","email":"hello@fullmarkss.com","sameAs":["https://www.instagram.com/full.marks1/","https://www.tiktok.com/@fullmarks.revision","https://apps.apple.com/app/id6820987528"]},{"@type":"WebSite","@id":"https://fullmarkss.com/#site","name":"Full Marks","url":"https://fullmarkss.com/","publisher":{"@id":"https://fullmarkss.com/#org"}},{"@type":"MobileApplication","@id":"https://fullmarkss.com/#app","name":"Full Marks Revision","operatingSystem":"iOS","applicationCategory":"EducationalApplication","url":"https://apps.apple.com/app/id6820987528","installUrl":"https://apps.apple.com/app/id6820987528","publisher":{"@id":"https://fullmarkss.com/#org"}}]}</script>
 <script>if(/[?&]app=3d(&|$)/.test(location.search))document.documentElement.classList.add('embed3d')</script>
@@ -7492,7 +7492,7 @@ const Invite={
 
 const Acct={
   render(){HomeJoin.render();const b=$('#acctBtn');if(!b)return;const em=store.get('go-auth-email',''),on=!!(API_BASE&&authToken()&&em);b.classList.toggle('in',on);
-    b.innerHTML=on?`<span class="acct-av" aria-hidden="true"${Me2?` style="background:${Me2.color()};color:#fff"`:''}>${Me2?Me2.glyph():esc((em[0]||'?').toUpperCase())}</span><span class="acct-em">${esc(em.split('@')[0])}</span><span class="acct-car" aria-hidden="true">▾</span>`:`<span class="acct-ic" aria-hidden="true">👤</span>${esc(T('Sign in'))}`;
+    b.innerHTML=on?`<span class="acct-av" aria-hidden="true"${Me2?` style="background:${Me2.color()};color:#fff"`:''}>${Me2?Me2.glyph():esc((em[0]||'?').toUpperCase())}</span><span class="acct-em">${esc(Me2?Me2.label():em.split('@')[0])}</span><span class="acct-car" aria-hidden="true">▾</span>`:`<span class="acct-ic" aria-hidden="true">👤</span>${esc(T('Sign in'))}`;
     b.setAttribute('aria-label',on?T('Your account: {0}',em):T('Sign in'));b.setAttribute('aria-haspopup',on?'menu':'dialog');b.setAttribute('aria-expanded','false');b.hidden=!API_BASE},
   open(){if(!authToken()){planSignIn('Sign in to Full Marks',()=>{Acct.render();route()});return}const m=$('.acct-menu');if(m){Acct.close();return}Acct.menu()},
   close(){const m=$('.acct-menu');if(m)m.remove();const b=$('#acctBtn');if(b)b.setAttribute('aria-expanded','false');document.removeEventListener('pointerdown',Acct._out,true);document.removeEventListener('keydown',Acct._key)},
@@ -7626,7 +7626,8 @@ function renderDashboard(){const main=$('#dashMain');if(!main)return;
   let cont;if(recent){const rs=SUBJECTS[recent.subject],key=(String(recent.topic).match(/^(\d+(?:\.\d+)*[a-z]?)\s/)||[])[1];
     const href=recent.kind==='game'?'#games':key?`#study/${recent.subject}/${recent.level}/${encodeURIComponent(key)}`:`#study/${recent.subject}/${recent.level}`;
     cont={kick:T('Pick up where you left off'),title:String(recent.topic).replace(/ · .*$/,''),sub:`${rs.name} ${LV(recent.level)}${recent.pct!=null?' · '+T('last score {0}%',recent.pct):''}`,href}}
-  else cont={kick:T('Start here'),title:T('Your first topic in {0}',s.name),sub:`${s.name} ${LV(level)} · ${boardLabel()}`,href:'#study'};
+  else{const n=Object.keys(getProg()).filter(x=>x.startsWith(subject+':'+level+':')).length;
+    cont=n?{kick:T('Keep going'),title:`${s.name} ${LV(level)}`,sub:`${boardLabel()} · ${T('{0} subtopics practised',n)}`,href:'#study'}:{kick:T('Start here'),title:T('Your first topic in {0}',s.name),sub:`${s.name} ${LV(level)} · ${boardLabel()}`,href:'#study'}}
   const tile=(href,ic,c,b,sm)=>`<a class="db-tile" href="${href}" style="--c:${c}"><i>${IC(ic)}</i><b>${esc(T(b))}</b><small>${esc(T(sm))}</small></a>`;
   main.innerHTML=`
     <div class="db-hero">
@@ -7634,7 +7635,7 @@ function renderDashboard(){const main=$('#dashMain');if(!main)return;
       <div class="db-chips">
         <div class="db-chip"><i aria-hidden="true">🔥</i><div><big>${streak}</big><small>${esc(T('day streak'))}</small></div></div>
         <div class="db-chip"><i aria-hidden="true">⚡</i><div><big>${fmtN(xp)}</big><small>${esc(T('total XP'))}</small></div></div>
-        <div class="db-chip"><i aria-hidden="true">🎯</i><div><big>${acc}%</big><small>${esc(T('accuracy'))}</small></div></div>
+        <div class="db-chip"><i aria-hidden="true">🎯</i><div><big>${st.answered?acc+'%':'–'}</big><small>${esc(T('accuracy'))}</small></div></div>
       </div>
     </div>
     ${signedIn()?'':`<div class="card2 db-guest" style="margin-bottom:20px"><div class="t"><h3>${esc(T('Save your progress'))}</h3><p class="muted" style="margin:0">${esc(T('Create a free account with your email: no password, and your XP, streak and plan follow you to every device and the iPhone app.'))}</p></div><button class="btn" type="button" data-db-join>${esc(T('Create a free account'))}</button></div>`}
@@ -7645,6 +7646,7 @@ function renderDashboard(){const main=$('#dashMain');if(!main)return;
         <div><h3>${esc(T('{0} XP to level {1}',fmtN(Math.max(0,hi-xp)),l+1))}</h3><p class="muted" style="margin:0">${esc(T('{0} questions answered · {1} min this week',fmtN(st.answered||0),wkMins))}</p></div></div>
         <div class="db-week" aria-label="${esc(T('Questions in the last seven days'))}">${wk.map((x,i)=>`<div class="${i===6?'today':''}"><span class="${x.n?'':'z'}" style="height:${x.n?Math.max(10,Math.round(x.n/top*100)):6}%" title="${x.n}"></span><small>${esc(x.d.toLocaleDateString(I18N.L.html,{weekday:'narrow'}))}</small></div>`).join('')}</div></div>
     </div>
+    ${dbSubjects()}
     <div class="db-h"><h2>${esc(T('Jump back in'))}</h2></div>
     <div class="db-tiles">
       ${tile('#study','book','#4361EE','Study notes','Notes, diagrams and 3D models for every topic')}
@@ -7654,11 +7656,27 @@ function renderDashboard(){const main=$('#dashMain');if(!main)return;
       ${tile('#me','chart','#F97316','Progress','Levels, streaks and leaderboards')}
       ${tile('#settings','gear','#5D667A','Settings','Profile, appearance and account')}
     </div>
-    <div class="db-h"><h2>${esc(T('Your course'))}</h2><a href="#settings/study" class="btn ghost sm">${esc(T('Change'))}</a></div>
-    <div class="card2 db-subj" style="margin-bottom:22px"><span class="db-dot" style="background:${s.color}" aria-hidden="true">${esc(s.short||s.name[0])}</span>
-      <div class="t"><b>${esc(s.name)} ${esc(LV(level))}</b><span class="muted">${esc(boardLabel())}</span></div><a class="btn" href="#study">${esc(T('Open'))}</a></div>
     ${isPaid()&&!viaBonus()?'':`<div class="card2" style="background:var(--stage);color:#fff;border:0;display:flex;gap:18px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><h3 style="color:#fff">${esc(T('Unlock all of Full Marks'))}</h3><p style="margin:0;color:rgba(255,255,255,.86)">${esc(T('Every subtopic, mock paper, game and cheat sheet, in every subject.'))}</p></div><a class="btn" href="#pricing" style="background:#fff;color:#1B2236">${esc(T('See plans'))}</a></div>`}`;
-  const j=main.querySelector('[data-db-join]');if(j)j.onclick=()=>planSignIn('Create your free account',()=>{Acct.render();renderDashboard()})}
+  const j=main.querySelector('[data-db-join]');if(j)j.onclick=()=>planSignIn('Create your free account',()=>{Acct.render();renderDashboard()});
+  // open one of your subjects: it becomes the subject on Study, Practice and everywhere else
+  main.querySelectorAll('[data-open-sub]').forEach(b=>b.onclick=()=>{const [k,l,bd]=b.dataset.openSub.split('|');subject=k;level=l;if(bd){boards[k]=bd;store.set('go-boards',JSON.stringify(boards))}save();resetView();renderPicker();location.hash='study'})}
+
+/* The student's subjects: My Plan first, then the open one and anything they have practised. */
+function mySubjects(){const out=[],seen=new Set(),add=(k,l,b)=>{const id=k+':'+l;if(!k||!l||seen.has(id)||!SUBJECTS[k]||!SUBJECTS[k][l])return;seen.add(id);out.push({k,l,b:b||boards[k]||''})};
+  if(planReady())planSubs().forEach(x=>add(x.s,PLAN.level,x.b));
+  add(subject,level,boards[subject]);
+  Object.keys(getProg()).forEach(x=>{const [k,l]=x.split(':');add(k,l)});
+  (jget('fm-recent',[])||[]).forEach(e=>e&&add(e.subject,e.level));
+  return out.slice(0,9)}
+function dbSubjects(){const P=getProg(),list=mySubjects();
+  const card=({k,l,b})=>{const S=SUBJECTS[k];let total=0;try{const d=ldFor(S[l],b||boardOf(k));total=((d&&d.topics)||[]).reduce((a,t)=>a+((t.subs||[]).length),0)}catch(e){}
+    const vals=Object.entries(P).filter(([x])=>x.startsWith(k+':'+l+':')).map(([,v])=>+v||0),done=total?Math.min(vals.length,total):vals.length,avg=vals.length?Math.round(vals.reduce((a,v)=>a+v,0)/vals.length):null,pct=total?Math.round(done/total*100):0,now=k===subject&&l===level;
+    const bl=l==='UFP'?'UFP':b?bName(b,k):'';
+    return `<div class="db-sc${now?' now':''}" style="--c:${S.color}"><div class="db-sc-top"><span class="db-dot" style="background:${S.color}" aria-hidden="true">${esc(S.short||S.name[0])}</span><div class="t"><b>${esc(S.name)}</b><small>${esc(LV(l))}${bl?' · '+esc(bl):''}</small></div>${now?`<span class="pill2 ok">${esc(T('Open now'))}</span>`:''}</div>
+      <div class="db-bar"><i style="width:${pct}%"></i></div><small class="muted">${done?esc(T('{0} of {1} subtopics',done,total||done))+(avg!=null?' · '+esc(T('average {0}%',avg)):''):esc(T('Not started yet'))}</small>
+      <button class="btn ${now?'':'ghost '}sm" type="button" data-open-sub="${esc(k+'|'+l+'|'+(b||''))}">${esc(T(done?'Continue':'Start'))}</button></div>`};
+  return `<div class="db-h"><h2>${esc(T('Your subjects'))}</h2><a href="#plan" class="btn ghost sm">${esc(T(planReady()?'Edit in My Plan':'Set up My Plan'))}</a></div>
+    <div class="db-subs">${list.map(card).join('')}<a class="db-sc add" href="#plan"><span aria-hidden="true">＋</span><b>${esc(T('Add a subject'))}</b><small class="muted">${esc(T('Every subject you take, in one plan'))}</small></a></div>`}
 
 /* ---------- Settings: everything about your account, in one place ---------- */
 var Settings={cat:'',
@@ -7824,6 +7842,7 @@ $('#menuBtn').onclick=()=>{const o=$('#navlinks').classList.toggle('open');$('#m
 Theme.apply();Look.apply();$('#themeBtn').onclick=e=>{e.preventDefault();Theme.toggle()};Shell.boot();
 $('#yr').textContent=new Date().getFullYear();$('#mailto').href='mailto:'+SUPPORT_EMAIL;
 $('#tourBtn').onclick=()=>Explainer.open(tourDeckSpoken());
+if(!EMBED3D&&!location.hash&&!location.search&&SCH.who()!=='teacher'&&(signedIn()||XP.xp>0))history.replaceState(null,'',location.pathname+'#dashboard');
 if(EMBED3D)Embed3D.boot();else{renderPicker();route();Invite.boot();PlanSync.pull();ProgSync.pull();Reviews.load();if(authToken())setTimeout(()=>Welcome.claim(),2500)}
 {const qs=new URLSearchParams(location.search),k=['school','review'].find(x=>qs.has(x));if(k){qs.delete(k);history.replaceState(null,'',location.pathname+(qs.toString()?'?'+qs:'')+location.hash);setTimeout(()=>k==='school'?SchoolEnq.open():Reviews.open(),600)}}{const pre=()=>L3.lib().catch(()=>{}),c=navigator.connection;if(!EMBED3D&&!(c&&c.saveData))setTimeout(pre,2500)}if(!EMBED3D){WHO.boot();StuAct.boot();Mins.boot()}
 if(!EMBED3D)document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-(StuAct.at||0)>180e3)StuAct.boot()});Acct.render();$('#acctBtn').onclick=Acct.open;
