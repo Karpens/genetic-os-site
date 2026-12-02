@@ -3,7 +3,7 @@
 // Desktop/JARVIS/Full Marks Instagram/<date>/.
 //
 //   node fm-insta.mjs                     next post (format, subject, level and look rotate)
-//   node fm-insta.mjs --subject physics   a chosen subject (--level GCSE|AS|A2,
+//   node fm-insta.mjs --subject physics   a chosen subject (--level GCSE|AS|A2, --board aqa|ocr|ocrb|edexcel|cie,
 //                                         --format quiz|challenge|notes|flashcards)
 //
 // Formats: quiz (one question), challenge (three questions), notes (a subtopic in
@@ -18,6 +18,7 @@ import { dirname, join } from 'node:path'
 import { homedir } from 'node:os'
 import { fileURLToPath } from 'node:url'
 import { execFile } from 'node:child_process'
+import { loadSpecs, pickCombo, boardName, specName, onBoard } from './rotation.mjs'
 import { FM_INSTAGRAM, today } from './plocha.mjs'
 import { creativeCaption } from './popis.mjs'
 import { C, BRAND_BG, SUBJECT_COLOUR, fontCss, mascot, logo, icon, esc, FIT_SCRIPT, shoot } from './fm-look.mjs'
@@ -30,6 +31,8 @@ const OUT = FM_INSTAGRAM
 const MEMORY = join(here, 'fm-historia.json')
 const SITE = 'fullmarkss.com'
 const LEVELS = ['GCSE', 'AS', 'A2']
+const SPECS = loadSpecs()
+let board = null // set when the post is picked; subtopics are filtered to it
 const LEVEL_NAME = { GCSE: 'GCSE', AS: 'A-level · Year 12', A2: 'A-level · Year 13' }
 // Notes and flashcards only: the 3D reels and the app carry the quizzes (a quiz is only the fallback
 // when a subject has no notes left).
@@ -45,17 +48,17 @@ const usedSubs = new Set(memo.subs)
 // The extra questions (content/extra/<subject>.<level>.json) are used when the backend copy has them.
 const extraCache = {}
 const extraOf = (s, l) => (extraCache[`${s}.${l}`] ??= (() => { try { return JSON.parse(readFileSync(join(dirname(BANK), 'extra', `${s}.${l}.json`), 'utf8')) } catch { return {} } })())
-const subsOf = (s, l) => {
+const subsOf = (s, l, b = board) => {
   const d = SUBJECTS[s]?.[l]
-  return d?.full ? d.topics.flatMap((t) => t.subs.map((x) => ({ ...x, topic: t.title }))) : []
+  return d?.full ? d.topics.flatMap((t) => t.subs.filter((x) => !b || onBoard(x, b)).map((x) => ({ ...x, topic: t.title }))) : []
 }
 // Fill-in-the-gap questions made from the notes read badly as posts, so they are left out.
 const shortQ = (q) => Array.isArray(q?.[1]) && q[1].length === 4 && !/^complete the|_{3,}/i.test(q[0]) && q[0].length <= 150 && q[1].every((o) => o.length <= 64) && String(q[3] ?? '').length >= 30 && String(q[3] ?? '').length <= 230 && !used.has(q[0])
-const questionsOf = (s, l) => {
+const questionsOf = (s, l, b = board) => {
   const d = SUBJECTS[s]?.[l]
   if (!d) return []
   const ex = extraOf(s, l)
-  const all = d.full ? subsOf(s, l).flatMap((x) => [...(x.q ?? []), ...(ex[x.n] ?? [])]) : d.q ?? []
+  const all = d.full ? subsOf(s, l, b).flatMap((x) => [...(x.q ?? []), ...(ex[x.n] ?? [])]) : d.q ?? []
   return all.filter(shortQ)
 }
 const plain = (n) => String(n).replace(/\*\*/g, '').trim()
@@ -97,30 +100,29 @@ const shortTitle = (t) => {
   const cut = head.slice(0, 37).replace(/\s+\S*$/, '')
   return SMALL.test(cut) ? cut.replace(SMALL, '') : cut + '…'
 }
-const subsFor = (s, l, f) => subsOf(s, l).filter((x) => !usedSubs.has(`${s}.${l}.${x.n}`) && (f === 'notes' ? notesFor(x).key.length >= 4 : cardsFor(x).length >= 4))
-const canDo = (s, l, f) => (f === 'quiz' || f === 'challenge') ? questionsOf(s, l).length >= 3 : subsFor(s, l, f).length > 0
+const subsFor = (s, l, f, b = board) => subsOf(s, l, b).filter((x) => !usedSubs.has(`${s}.${l}.${x.n}`) && (f === 'notes' ? notesFor(x).key.length >= 4 : cardsFor(x).length >= 4))
+const canDo = (s, l, f, b = board) => (f === 'quiz' || f === 'challenge') ? questionsOf(s, l, b).length >= 3 : subsFor(s, l, f, b).length > 0
 
 // ---------- what to post ----------
 const lastFormat = memo.posts.at(-1)?.format
 let format = FORMATS.includes(args.format) ? args.format : FORMATS[(FORMATS.indexOf(lastFormat) + 1) % FORMATS.length]
 const subjects = Object.keys(SUBJECTS).filter((s) => LEVELS.some((l) => SUBJECTS[s]?.[l]))
-const lastAt = (s) => Math.max(-1, ...memo.posts.map((p, i) => (p.subject === s ? i : -1)))
-const pickSubject = (f) => SUBJECTS[args.subject] ? args.subject
-  : subjects.slice().sort((a, b) => lastAt(a) - lastAt(b) || Math.random() - 0.5).find((s) => LEVELS.some((l) => canDo(s, l, f)))
-let subject = pickSubject(format)
-if (!subject || !LEVELS.some((l) => canDo(subject, l, format))) {
-  // The bank on this Mac has no notes for this format: fall back to a quiz.
+// Subject, level and exam board rotate together (rotation.mjs), so posts do not keep landing on one of them.
+const fixed = { subject: SUBJECTS[args.subject] ? args.subject : undefined, level: LEVELS.includes(args.level) ? args.level : undefined, board: typeof args.board === 'string' ? args.board : undefined }
+let chosen = pickCombo(memo.posts, subjects, SPECS, (s, l, b) => canDo(s, l, format, b), fixed)
+if (!chosen) {
+  // Nothing left for this format: fall back to a quiz.
   format = format === 'challenge' ? 'challenge' : 'quiz'
-  subject = pickSubject(format)
+  chosen = pickCombo(memo.posts, subjects, SPECS, (s, l, b) => canDo(s, l, format, b), fixed)
 }
-if (!subject) throw new Error('Every question has been used – clear fm-historia.json to start again.')
-const levelCount = (l) => memo.posts.filter((p) => p.subject === subject && p.level === l).length
-const level = LEVELS.includes(args.level) && canDo(subject, args.level, format) ? args.level
-  : LEVELS.filter((l) => canDo(subject, l, format)).sort((a, b) => levelCount(a) - levelCount(b) || Math.random() - 0.5)[0]
-if (!level) throw new Error(`No ${format} left for ${subject}.`)
+if (!chosen) throw new Error('Every question has been used – clear fm-historia.json to start again.')
+const { subject, level } = chosen
+board = chosen.board
 const name = SUBJECTS[subject].name ?? subject
 const acc = SUBJECT_COLOUR[subject] ?? C.indigo
-const tag = `${name} · ${LEVEL_NAME[level]}`
+const bName = board ? boardName(SPECS, subject, board) : ''
+const spec = board ? specName(SPECS, subject, board, level) : ''
+const tag = `${name} · ${LEVEL_NAME[level]}${bName ? ` · ${bName}` : ''}`
 
 let qs = []; let sub = null; let notes = null; let cards = []; let check = null
 if (format === 'quiz' || format === 'challenge') {
@@ -296,25 +298,26 @@ for (const [i, html] of slides.entries()) await shoot(tab, html, join(dir, `${i 
 await browser.close()
 
 // ---------- caption ----------
-const tags = ['#alevel', '#revision', '#studygram', '#studytips', `#${subject === 'computing' ? 'computerscience' : subject === 'further' ? 'furthermaths' : subject}`, `#${level === 'GCSE' ? 'gcserevision' : 'alevelrevision'}`, '#exams', '#fullmarks', '#ukstudents']
+const tags = [level === 'GCSE' ? '#gcse' : '#alevel', '#revision', '#studygram', '#studytips', `#${subject === 'computing' ? 'computerscience' : subject === 'further' ? 'furthermaths' : subject}`, `#${level === 'GCSE' ? 'gcserevision' : 'alevelrevision'}`, '#exams', '#fullmarks', '#ukstudents']
 const answerAt = format === 'quiz' ? 3 : 5
 const STORE = 'Free on the App Store 📲 '
+const SPEC = spec ? `For ${spec} – check the topic is on your exam board's current specification.\n\n` : ''
 const APP = 'Notes, exam-style questions and 300+ topics in 3D: search “Full Marks Revision” on the App Store (link in bio).'
 let caption = {
   quiz: () => `${STORE}${name} quiz 🧠\n\n${qs[0][0]}\n${qs[0][1].map((o, k) => `${L[k]}) ${o}`).join('\n')}\n\nComment your answer 👇 – it's on slide ${answerAt}.\n\n${APP}`,
   challenge: () => `${STORE}${name} challenge – how many can you get? 🔥\n\nAnswers on slide ${answerAt}. Comment your score 👇\n\n${APP}`,
   notes: () => `${STORE}${shortTitle(sub.title)} in 60 seconds (${name}) 📚\n\nSave this for revision 🔖${check ? ' and test yourself on the quick check at the end' : ''}.\n\n${APP}`,
   flashcards: () => `${STORE}${cards.length} key terms for ${shortTitle(sub.title)} (${name}) 🗂️\n\nSave this, cover each definition and say it out loud before you swipe.\n\n${APP}`,
-}[format]() + `\n\n${tags.join(' ')}`
+}[format]().replace(APP, SPEC + APP) + `\n\n${tags.join(' ')}`
 const about = { quiz: 'one-question quiz carousel', challenge: '3-question challenge carousel', notes: '60-second revision notes carousel with a quick check', flashcards: 'key-term flashcards carousel' }[format]
-caption = await creativeCaption('fullmarks', caption, `${about}, ${name} ${LEVEL_NAME[level]}${sub ? `, topic: ${sub.title}` : ''}`)
+caption = await creativeCaption('fullmarks', caption, `${about}, ${name} ${LEVEL_NAME[level]}${spec ? `, ${spec}` : ''}${sub ? `, topic: ${sub.title}` : ''}`)
 writeFileSync(join(dir, 'popis.txt'), `${caption}\n`)
 
-memo.posts.push({ date, dir: dir.split(/[\\/]/).pop(), subject, level, format, look: lookName, hook: hookId, created: Date.now() })
+memo.posts.push({ date, dir: dir.split(/[\\/]/).pop(), subject, level, board, format, look: lookName, hook: hookId, created: Date.now() })
 memo.used.push(...qs.map((q) => q[0]), ...(check ? [check[0]] : []))
 if (sub) memo.subs.push(`${subject}.${level}.${sub.n}`)
 memo.grid = grid + 1
 writeFileSync(MEMORY, JSON.stringify(memo, null, 1))
 const what = { quiz: 'quiz', challenge: '3-question challenge', notes: `60-second notes on ${shortTitle(sub?.title ?? '')}`, flashcards: `${cards.length} flashcards on ${shortTitle(sub?.title ?? '')}` }[format]
-console.log(`Full Marks Instagram post ready: ${what} (${slides.length} pictures), ${name} ${level}, ${lookName} look: ${dir}\n\n${caption}`)
+console.log(`Full Marks Instagram post ready: ${what} (${slides.length} pictures), ${name} ${level}${bName ? ` ${bName}` : ''}, ${lookName} look: ${dir}\n\n${caption}`)
 if (process.platform === 'darwin' && !process.env.NO_OPEN) execFile('open', [dir])

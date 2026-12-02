@@ -5,7 +5,7 @@
 // Into <Full Marks Instagram>/<date>-reel/: reel.mp4, cover.jpg, popis.txt.
 //
 //   node fm-reel.mjs                     next subject in turn
-//   node fm-reel.mjs --subject physics   a chosen subject (--level GCSE|AS|A2)
+//   node fm-reel.mjs --subject physics   a chosen subject (--level GCSE|AS|A2, --board aqa|ocr|ocrb|edexcel|cie)
 //
 // Shares fm-historia.json with fm-insta.mjs: questions never repeat, and the
 // cover follows the same brand → paper → night order so the grid stays tidy.
@@ -16,6 +16,7 @@ import { homedir } from 'node:os'
 import { fileURLToPath } from 'node:url'
 import { execFileSync } from 'node:child_process'
 import { createRequire } from 'node:module'
+import { loadSpecs, pickCombo, boardName, specName, onBoard } from './rotation.mjs'
 import { FM_INSTAGRAM, today } from './plocha.mjs'
 import { C, BRAND_BG, SUBJECT_COLOUR, fontCss, mascot, logo, icon, esc, FIT_SCRIPT } from './fm-look.mjs'
 
@@ -39,23 +40,27 @@ const used = new Set(memo.used)
 // ---------- a short question nobody has seen yet ----------
 const extraOf = (s, l) => { try { return JSON.parse(readFileSync(join(dirname(BANK), 'extra', `${s}.${l}.json`), 'utf8')) } catch { return {} } }
 const fits = (q) => Array.isArray(q?.[1]) && q[1].length === 4 && !/^complete the|_{3,}/i.test(q[0]) && q[0].length <= 120 && q[1].every((o) => o.length <= 48) && String(q[3] ?? '').length >= 30 && String(q[3] ?? '').length <= 200 && !used.has(q[0])
-const questionsOf = (s, l) => {
+const questionsOf = (s, l, b = null) => {
   const d = SUBJECTS[s]?.[l]
   if (!d) return []
   const ex = extraOf(s, l)
-  return (d.full ? d.topics.flatMap((t) => t.subs.flatMap((x) => [...(x.q ?? []), ...(ex[x.n] ?? [])])) : d.q ?? []).filter(fits)
+  return (d.full ? d.topics.flatMap((t) => t.subs.filter((x) => !b || onBoard(x, b)).flatMap((x) => [...(x.q ?? []), ...(ex[x.n] ?? [])])) : d.q ?? []).filter(fits)
 }
 const subjects = Object.keys(SUBJECTS).filter((s) => LEVELS.some((l) => SUBJECTS[s]?.[l]))
 const lastAt = (s) => Math.max(-1, ...memo.posts.map((p, i) => (p.subject === s ? i : -1)))
-const subject = SUBJECTS[args.subject] ? args.subject : subjects.slice().sort((a, b) => lastAt(a) - lastAt(b) || Math.random() - 0.5).find((s) => LEVELS.some((l) => questionsOf(s, l).length))
-if (!subject) throw new Error('No unused question left – clear fm-historia.json to start again.')
-const level = LEVELS.includes(args.level) && questionsOf(subject, args.level).length ? args.level
-  : LEVELS.filter((l) => questionsOf(subject, l).length).sort((a, b) => memo.posts.filter((p) => p.subject === subject && p.level === a).length - memo.posts.filter((p) => p.subject === subject && p.level === b).length || Math.random() - 0.5)[0]
-const pool = questionsOf(subject, level)
+// Subject, level and exam board rotate together (rotation.mjs).
+const SPECS = loadSpecs()
+const chosen = pickCombo(memo.posts, subjects, SPECS, (s, l, b) => questionsOf(s, l, b).length > 0,
+  { subject: SUBJECTS[args.subject] ? args.subject : undefined, level: LEVELS.includes(args.level) ? args.level : undefined, board: typeof args.board === 'string' ? args.board : undefined })
+if (!chosen) throw new Error('No unused question left – clear fm-historia.json to start again.')
+const { subject, level, board } = chosen
+const pool = questionsOf(subject, level, board)
 const q = pool[Math.floor(Math.random() * pool.length)]
 const name = SUBJECTS[subject].name ?? subject
 const acc = SUBJECT_COLOUR[subject] ?? C.indigo
-const tag = `${name} · ${LEVEL_NAME[level]}`
+const bName = board ? boardName(SPECS, subject, board) : ''
+const spec = board ? specName(SPECS, subject, board, level) : ''
+const tag = `${name} · ${LEVEL_NAME[level]}${bName ? ` · ${bName}` : ''}`
 
 // ---------- the look (same rotation as the posts) ----------
 const LOOK_ORDER = ['brand', 'paper', 'night']
@@ -174,19 +179,19 @@ execFileSync(ffmpeg, ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i
   '-c:a', 'aac', '-b:a', '128k', '-shortest', '-movflags', '+faststart', join(dir, 'reel.mp4')])
 rmSync(frames, { recursive: true, force: true })
 
-const tags = ['#gcse', '#alevel', '#revision', '#studygram', '#quiz', `#${subject === 'computing' ? 'computerscience' : subject === 'further' ? 'furthermaths' : subject}`, `#${level === 'GCSE' ? 'gcserevision' : 'alevelrevision'}`, '#exams', '#fullmarks', '#ukstudents']
-const caption = `Can you answer this in 5 seconds? ⏱️ (${name}, ${LEVEL_NAME[level]})
+const tags = [level === 'GCSE' ? '#gcse' : '#alevel', '#revision', '#studygram', '#quiz', `#${subject === 'computing' ? 'computerscience' : subject === 'further' ? 'furthermaths' : subject}`, `#${level === 'GCSE' ? 'gcserevision' : 'alevelrevision'}`, '#exams', '#fullmarks', '#ukstudents']
+const caption = `Can you answer this in 5 seconds? ⏱️ (${name}, ${LEVEL_NAME[level]}${bName ? `, ${bName}` : ''})
 
 ${q[0]}
 ${q[1].map((o, i) => `${L[i]}) ${o}`).join('\n')}
 
 Comment your answer before the reveal 👇 Follow for a new quiz every day.
 
-100,000+ exam-style questions and notes on ${SITE} (link in bio).
+${spec ? `For ${spec}.\n\n` : ''}100,000+ exam-style questions and notes on ${SITE} (link in bio).
 
 ${tags.join(' ')}`
 writeFileSync(join(dir, 'popis.txt'), `${caption}\n`)
-memo.posts.push({ date, dir: dir.split(/[\\/]/).pop(), subject, level, format: 'reel', look: lookName, created: Date.now() })
+memo.posts.push({ date, dir: dir.split(/[\\/]/).pop(), subject, level, board, format: 'reel', look: lookName, created: Date.now() })
 memo.used.push(q[0])
 memo.grid = grid + 1
 writeFileSync(MEMORY, JSON.stringify(memo, null, 1))
