@@ -68,6 +68,31 @@
    "format": "reel",
    "look": "brand",
    "created": 1792528450629
+  },
+  {
+   "date": "2026-11-29",
+   "dir": "3d-reel-textbook-vs-3d",
+   "subject": "biology",
+   "level": "GCSE",
+   "format": "3d-reel"
+  },
+  {
+   "date": "2026-12-01",
+   "dir": "3d-reel-body-facts",
+   "subject": "biology",
+   "level": "GCSE",
+   "format": "3d-reel"
+  },
+  {
+   "date": "2026-12-02",
+   "dir": "2026-12-02-2",
+   "subject": "economics",
+   "level": "A2",
+   "board": "edexcel",
+   "format": "notes",
+   "look": "paper",
+   "hook": "n2",
+   "created": 1796237395322
   }
  ],
  "used": [
@@ -83,27 +108,45 @@
   "What is 5% of 250?",
   "What is a record?",
   "Why must PET tracers be made close to the hospital?",
-  "Fixed costs are £24,000. Output rises from 4,000 to 8,000 units. What happens to fixed cost per unit?"
+  "Fixed costs are £24,000. Output rises from 4,000 to 8,000 units. What happens to fixed cost per unit?",
+  "A town loses its steel plant and workers lack skills for new local jobs. Which policy best targets the resulting unemployment?"
  ],
  "subs": [
   "chemistry.AS.6.7",
   "chemistry.GCSE.8.4",
   "geography.AS.4.6",
-  "physics.A2.27.5"
+  "physics.A2.27.5",
+  "economics.A2.14.2"
  ],
- "grid": 7,
+ "grid": 8,
  "daily": [
   {
    "date": "2026-10-20",
    "kind": "reel"
+  },
+  {
+   "date": "2026-12-02",
+   "kind": "post"
   }
  ],
- "tips": [],
+ "tips": [
+  "Exam tip: use correct terms: enzymes are released by **exocytosis** from the acrosome, and the cortical reaction **hardens the zona pellucida**, not the oocyte membrane. Don't say the acrosome 'bursts'."
+ ],
  "stories": [
   {
    "date": "2026-10-20",
    "mode": "quiz",
    "subject": "business",
+   "level": "AS"
+  },
+  {
+   "date": "2026-12-02",
+   "mode": "promo"
+  },
+  {
+   "date": "2026-12-02",
+   "mode": "tip",
+   "subject": "biology",
    "level": "AS"
   }
  ]
