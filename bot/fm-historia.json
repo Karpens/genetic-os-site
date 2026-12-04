@@ -93,6 +93,24 @@
    "look": "paper",
    "hook": "n2",
    "created": 1796237395322
+  },
+  {
+   "date": "2026-12-03",
+   "dir": "3d-reel-earth-facts",
+   "subject": "geography",
+   "level": "GCSE",
+   "format": "3d-reel"
+  },
+  {
+   "date": "2026-12-04",
+   "dir": "2026-12-04",
+   "subject": "psychology",
+   "level": "AS",
+   "board": "ocr",
+   "format": "notes",
+   "look": "night",
+   "hook": "n1",
+   "created": 1796410212485
   }
  ],
  "used": [
@@ -109,16 +127,18 @@
   "What is a record?",
   "Why must PET tracers be made close to the hospital?",
   "Fixed costs are £24,000. Output rises from 4,000 to 8,000 units. What happens to fixed cost per unit?",
-  "A town loses its steel plant and workers lack skills for new local jobs. Which policy best targets the resulting unemployment?"
+  "A town loses its steel plant and workers lack skills for new local jobs. Which policy best targets the resulting unemployment?",
+  "A nurse records a pseudo-patient's note-taking as 'writing behaviour'. Which concept does this show?"
  ],
  "subs": [
   "chemistry.AS.6.7",
   "chemistry.GCSE.8.4",
   "geography.AS.4.6",
   "physics.A2.27.5",
-  "economics.A2.14.2"
+  "economics.A2.14.2",
+  "psychology.AS.9.6"
  ],
- "grid": 8,
+ "grid": 9,
  "daily": [
   {
    "date": "2026-10-20",
@@ -127,10 +147,15 @@
   {
    "date": "2026-12-02",
    "kind": "post"
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "post"
   }
  ],
  "tips": [
-  "Exam tip: use correct terms: enzymes are released by **exocytosis** from the acrosome, and the cortical reaction **hardens the zona pellucida**, not the oocyte membrane. Don't say the acrosome 'bursts'."
+  "Exam tip: use correct terms: enzymes are released by **exocytosis** from the acrosome, and the cortical reaction **hardens the zona pellucida**, not the oocyte membrane. Don't say the acrosome 'bursts'.",
+  "Exam tip: always give start and end colours (e.g. 'blue to brick-red precipitate', 'yellow-brown to blue-black'). Never write 'goes red' or 'goes clear'."
  ],
  "stories": [
   {
@@ -145,6 +170,16 @@
   },
   {
    "date": "2026-12-02",
+   "mode": "tip",
+   "subject": "biology",
+   "level": "AS"
+  },
+  {
+   "date": "2026-12-04",
+   "mode": "promo"
+  },
+  {
+   "date": "2026-12-04",
    "mode": "tip",
    "subject": "biology",
    "level": "AS"
