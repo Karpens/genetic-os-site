@@ -111,6 +111,17 @@
    "look": "night",
    "hook": "n1",
    "created": 1796410212485
+  },
+  {
+   "date": "2026-12-05",
+   "dir": "2026-12-05",
+   "subject": "business",
+   "level": "A2",
+   "board": "cie",
+   "format": "flashcards",
+   "look": "brand",
+   "hook": "f0",
+   "created": 1796496520449
   }
  ],
  "used": [
@@ -136,9 +147,10 @@
   "geography.AS.4.6",
   "physics.A2.27.5",
   "economics.A2.14.2",
-  "psychology.AS.9.6"
+  "psychology.AS.9.6",
+  "business.A2.10.6"
  ],
- "grid": 9,
+ "grid": 10,
  "daily": [
   {
    "date": "2026-10-20",
@@ -151,11 +163,16 @@
   {
    "date": "2026-12-04",
    "kind": "post"
+  },
+  {
+   "date": "2026-12-05",
+   "kind": "post"
   }
  ],
  "tips": [
   "Exam tip: use correct terms: enzymes are released by **exocytosis** from the acrosome, and the cortical reaction **hardens the zona pellucida**, not the oocyte membrane. Don't say the acrosome 'bursts'.",
-  "Exam tip: always give start and end colours (e.g. 'blue to brick-red precipitate', 'yellow-brown to blue-black'). Never write 'goes red' or 'goes clear'."
+  "Exam tip: always give start and end colours (e.g. 'blue to brick-red precipitate', 'yellow-brown to blue-black'). Never write 'goes red' or 'goes clear'.",
+  "Exam technique: when tracing, use a **trace table** with one column per variable and update it on every iteration. Check loop boundaries (off-by-one errors) and whether the loop test is before or after the body."
  ],
  "stories": [
   {
@@ -183,6 +200,16 @@
    "mode": "tip",
    "subject": "biology",
    "level": "AS"
+  },
+  {
+   "date": "2026-12-05",
+   "mode": "promo"
+  },
+  {
+   "date": "2026-12-05",
+   "mode": "tip",
+   "subject": "computing",
+   "level": "A2"
   }
  ]
 }
