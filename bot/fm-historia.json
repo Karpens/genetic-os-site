@@ -122,6 +122,17 @@
    "look": "brand",
    "hook": "f0",
    "created": 1796496520449
+  },
+  {
+   "date": "2026-12-06",
+   "dir": "2026-12-06",
+   "subject": "physics",
+   "level": "GCSE",
+   "board": "aqa",
+   "format": "notes",
+   "look": "paper",
+   "hook": "n0",
+   "created": 1796582915963
   }
  ],
  "used": [
@@ -139,7 +150,8 @@
   "Why must PET tracers be made close to the hospital?",
   "Fixed costs are £24,000. Output rises from 4,000 to 8,000 units. What happens to fixed cost per unit?",
   "A town loses its steel plant and workers lack skills for new local jobs. Which policy best targets the resulting unemployment?",
-  "A nurse records a pseudo-patient's note-taking as 'writing behaviour'. Which concept does this show?"
+  "A nurse records a pseudo-patient's note-taking as 'writing behaviour'. Which concept does this show?",
+  "An atom has a radius of 1 × 10⁻¹⁰ m and its nucleus has a radius of 1 × 10⁻¹⁴ m. How many times larger is the atom's radius?"
  ],
  "subs": [
   "chemistry.AS.6.7",
@@ -148,9 +160,10 @@
   "physics.A2.27.5",
   "economics.A2.14.2",
   "psychology.AS.9.6",
-  "business.A2.10.6"
+  "business.A2.10.6",
+  "physics.GCSE.4.3"
  ],
- "grid": 10,
+ "grid": 11,
  "daily": [
   {
    "date": "2026-10-20",
@@ -167,12 +180,17 @@
   {
    "date": "2026-12-05",
    "kind": "post"
+  },
+  {
+   "date": "2026-12-06",
+   "kind": "post"
   }
  ],
  "tips": [
   "Exam tip: use correct terms: enzymes are released by **exocytosis** from the acrosome, and the cortical reaction **hardens the zona pellucida**, not the oocyte membrane. Don't say the acrosome 'bursts'.",
   "Exam tip: always give start and end colours (e.g. 'blue to brick-red precipitate', 'yellow-brown to blue-black'). Never write 'goes red' or 'goes clear'.",
-  "Exam technique: when tracing, use a **trace table** with one column per variable and update it on every iteration. Check loop boundaries (off-by-one errors) and whether the loop test is before or after the body."
+  "Exam technique: when tracing, use a **trace table** with one column per variable and update it on every iteration. Check loop boundaries (off-by-one errors) and whether the loop test is before or after the body.",
+  "Exam tip: when evaluating, compare methods directly. Official statistics miss the dark figure, victim surveys depend on recall, and self-report depends on honesty. Using all three gives the most complete picture."
  ],
  "stories": [
   {
@@ -210,6 +228,16 @@
    "mode": "tip",
    "subject": "computing",
    "level": "A2"
+  },
+  {
+   "date": "2026-12-06",
+   "mode": "promo"
+  },
+  {
+   "date": "2026-12-06",
+   "mode": "tip",
+   "subject": "psychology",
+   "level": "GCSE"
   }
  ]
 }
