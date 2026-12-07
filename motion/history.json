@@ -1,0 +1,77 @@
+{
+ "videos": [
+  {
+   "date": "2026-12-02",
+   "slug": "forssmann-heart",
+   "subject": "biology",
+   "level": "GCSE",
+   "topic": "cardiac catheter history",
+   "format": "minimal line documentary"
+  },
+  {
+   "date": "2026-12-06",
+   "slug": "mpemba-anim",
+   "subject": "physics",
+   "level": "GCSE",
+   "topic": "Mpemba effect",
+   "format": "AI cartoon story"
+  },
+  {
+   "date": "2026-12-07",
+   "slug": "paper-moon",
+   "subject": "maths",
+   "level": "GCSE",
+   "topic": "exponential growth",
+   "format": "motion graphics"
+  },
+  {
+   "date": "2026-12-07",
+   "slug": "maxwell-boltzmann",
+   "subject": "chemistry",
+   "level": "A-level",
+   "board": "AQA/OCR/Edexcel",
+   "topic": "kinetics: Maxwell-Boltzmann, temperature, catalysts",
+   "format": "3D scientific simulation"
+  },
+  {
+   "date": "2026-12-07",
+   "slug": "photoelectric",
+   "subject": "physics",
+   "level": "A-level",
+   "topic": "photoelectric effect",
+   "format": "3D simulation"
+  },
+  {
+   "date": "2026-12-08",
+   "slug": "first-principles",
+   "subject": "maths",
+   "level": "A-level",
+   "topic": "differentiation from first principles",
+   "format": "motion graphics deep dive"
+  },
+  {
+   "date": "2026-12-09",
+   "slug": "bohr-effect",
+   "subject": "biology",
+   "level": "A-level",
+   "topic": "oxygen dissociation curve, Bohr effect",
+   "format": "3D molecular visualisation"
+  },
+  {
+   "date": "2026-12-10",
+   "slug": "multiplier",
+   "subject": "economics",
+   "level": "A-level",
+   "topic": "the multiplier",
+   "format": "animated case study, 3D bars"
+  },
+  {
+   "date": "2026-12-11",
+   "slug": "binary-search",
+   "subject": "computing",
+   "level": "GCSE/A-level",
+   "topic": "binary search",
+   "format": "visual experiment"
+  }
+ ]
+}

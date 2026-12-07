@@ -1,0 +1,67 @@
+[
+ {
+  "slug": "photoelectric",
+  "date": "2026-12-07",
+  "subject": "physics",
+  "level": "A-level",
+  "topic": "photoelectric effect",
+  "format": "3D simulation",
+  "key": "Red light can't free a single electron",
+  "caption": "Red light can't free a single electron. Dim UV frees them instantly ⚡ Why?\n\nOne photon, energy E = hf, frees at most one electron, and only if hf is bigger than the work function φ. The rest becomes kinetic energy: Eₖ(max) = hf − φ. Brighter light means more photons, so more electrons per second, but not faster ones.\n\nExam tip: on a graph of Eₖ(max) against f, the gradient is h and the x-intercept is the threshold frequency f₀.\n\nFor A-level Physics (quantum phenomena) – check the topic is on your exam board's current specification.\n\nNotes, exam-style questions and 300+ topics in 3D: search “Full Marks Revision” on the App Store (link in bio).\n\n#alevelphysics #physics #quantum #photoelectriceffect #revision #studygram #fullmarks #ukstudents",
+  "tiktok_caption": "Red light can't free ONE electron. Dim UV frees them instantly ⚡ Why? #physics #alevelphysics #quantum #photoelectriceffect #studytok #fullmarks",
+  "video": "https://raw.githubusercontent.com/Karpens/genetic-os-site/claude/epic-babbage-0tron3-ig-media/motion/videos/photoelectric.mp4",
+  "cover": "https://raw.githubusercontent.com/Karpens/genetic-os-site/claude/epic-babbage-0tron3-ig-media/motion/videos/photoelectric.jpg"
+ },
+ {
+  "slug": "first-principles",
+  "date": "2026-12-08",
+  "subject": "maths",
+  "level": "A-level",
+  "topic": "differentiation from first principles",
+  "format": "motion graphics deep dive",
+  "key": "How steep is a curve at ONE point",
+  "caption": "How steep is a curve at ONE point? 📈\n\nTake a chord from x to x + h on y = x². Its gradient is ((x + h)² − x²) / h = 2x + h. Shrink h towards 0 and the chord becomes the tangent: dy/dx = 2x. At x = 3 the gradient is 6.\n\nThat's differentiation from first principles: f′(x) = lim h→0 of (f(x + h) − f(x)) / h.\n\nFor A-level Maths (differentiation) – check the topic is on your exam board's current specification.\n\nNotes, exam-style questions and 300+ topics in 3D: search “Full Marks Revision” on the App Store (link in bio).\n\n#alevelmaths #maths #calculus #differentiation #revision #studygram #fullmarks #ukstudents",
+  "tiktok_caption": "How steep is a curve at ONE point? 📈 Differentiation from first principles #alevelmaths #maths #calculus #studytok #revision #fullmarks",
+  "video": "https://raw.githubusercontent.com/Karpens/genetic-os-site/claude/epic-babbage-0tron3-ig-media/motion/videos/first-principles.mp4",
+  "cover": "https://raw.githubusercontent.com/Karpens/genetic-os-site/claude/epic-babbage-0tron3-ig-media/motion/videos/first-principles.jpg"
+ },
+ {
+  "slug": "bohr-effect",
+  "date": "2026-12-09",
+  "subject": "biology",
+  "level": "A-level",
+  "topic": "oxygen dissociation curve, Bohr effect",
+  "format": "3D molecular visualisation",
+  "key": "Your blood knows where oxygen is needed",
+  "caption": "Your blood knows where oxygen is needed 🩸\n\nHaemoglobin carries 4 O₂. When the first binds, its shape changes and the next ones bind more easily (cooperative binding), giving the S-shaped dissociation curve. High pO₂ in the lungs: almost fully saturated. Low pO₂ in respiring tissue: O₂ released.\n\nMore CO₂ makes the blood more acidic, lowers haemoglobin's affinity for O₂ and shifts the curve right: the Bohr effect. Even more O₂ is unloaded where it's needed.\n\nFor A-level Biology (mass transport) – check the topic is on your exam board's current specification.\n\nNotes, exam-style questions and 300+ topics in 3D: search “Full Marks Revision” on the App Store (link in bio).\n\n#alevelbiology #biology #haemoglobin #bohreffect #revision #studygram #fullmarks #ukstudents",
+  "tiktok_caption": "Your blood knows where oxygen is needed 🩸 The Bohr effect #alevelbiology #biology #haemoglobin #studytok #revision #fullmarks",
+  "video": "https://raw.githubusercontent.com/Karpens/genetic-os-site/claude/epic-babbage-0tron3-ig-media/motion/videos/bohr-effect.mp4",
+  "cover": "https://raw.githubusercontent.com/Karpens/genetic-os-site/claude/epic-babbage-0tron3-ig-media/motion/videos/bohr-effect.jpg"
+ },
+ {
+  "slug": "multiplier",
+  "date": "2026-12-10",
+  "subject": "economics",
+  "level": "A-level",
+  "topic": "the multiplier",
+  "format": "animated case study, 3D bars",
+  "key": "Spend £100m, grow the economy by £250m",
+  "caption": "Spend £100m, grow the economy by £250m? 💷\n\nEvery round of spending, some money leaks out into saving, taxes and imports. If 40% leaks each round, 60% is spent again: 100 + 60 + 36 + 21.6 + … = 250.\n\nThe multiplier k = 1 ÷ MPW = 1 ÷ 0.4 = 2.5. The bigger the leakages, the smaller the multiplier.\n\nFor A-level Economics (macroeconomics) – check the topic is on your exam board's current specification.\n\nNotes, exam-style questions and 300+ topics in 3D: search “Full Marks Revision” on the App Store (link in bio).\n\n#aleveleconomics #economics #macroeconomics #multiplier #revision #studygram #fullmarks #ukstudents",
+  "tiktok_caption": "Spend £100m, grow the economy by £250m? 💷 The multiplier #aleveleconomics #economics #macroeconomics #studytok #fullmarks",
+  "video": "https://raw.githubusercontent.com/Karpens/genetic-os-site/claude/epic-babbage-0tron3-ig-media/motion/videos/multiplier.mp4",
+  "cover": "https://raw.githubusercontent.com/Karpens/genetic-os-site/claude/epic-babbage-0tron3-ig-media/motion/videos/multiplier.jpg"
+ },
+ {
+  "slug": "binary-search",
+  "date": "2026-12-11",
+  "subject": "computing",
+  "level": "GCSE/A-level",
+  "topic": "binary search",
+  "format": "visual experiment",
+  "key": "I'll find your number in 20 guesses",
+  "caption": "1 to 1,000,000. I'll find your number in 20 guesses 🔍\n\nBinary search: guess the middle, and each “higher” or “lower” throws away half of what's left. 2²⁰ = 1,048,576, which is more than a million, so 20 halvings always leave one number. It only works on sorted data and takes about log₂(n) steps. Linear search could need a million checks.\n\nFor GCSE and A-level Computer Science (searching algorithms) – check the topic is on your exam board's current specification.\n\nNotes, exam-style questions and 300+ topics in 3D: search “Full Marks Revision” on the App Store (link in bio).\n\n#computerscience #algorithms #coding #gcse #alevel #revision #studygram #fullmarks",
+  "tiktok_caption": "1 to 1,000,000. I'll find your number in 20 guesses 🔍 #computerscience #algorithms #coding #gcse #studytok #fullmarks",
+  "video": "https://raw.githubusercontent.com/Karpens/genetic-os-site/claude/epic-babbage-0tron3-ig-media/motion/videos/binary-search.mp4",
+  "cover": "https://raw.githubusercontent.com/Karpens/genetic-os-site/claude/epic-babbage-0tron3-ig-media/motion/videos/binary-search.jpg"
+ }
+]
