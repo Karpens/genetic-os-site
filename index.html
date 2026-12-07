@@ -2016,7 +2016,7 @@ html.i18n .board-ui{display:none!important}
 .l3{display:flex;flex-direction:column;gap:12px}
 .l3-vars{margin:0}
 .l3-wrap{position:relative}
-.l3-stage{position:relative;aspect-ratio:16/9;max-height:74vh;border-radius:18px;overflow:hidden;background:radial-gradient(120% 95% at 50% 26%,#FFFFFF 0%,#EEF1FB 50%,#DCE2F3 100%);box-shadow:inset 0 0 0 1px var(--line);touch-action:pan-y;outline-offset:3px;user-select:none;-webkit-user-select:none;cursor:grab}
+.l3-stage{position:relative;aspect-ratio:16/9;max-height:74vh;border-radius:22px;overflow:hidden;background:radial-gradient(70% 55% at 50% 22%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 70%),linear-gradient(180deg,#F4F6FD 0%,#E9EDF9 58%,#D9DFF1 100%);box-shadow:inset 0 0 0 1px var(--line),inset 0 -80px 90px -70px rgba(67,97,238,.16),0 24px 48px -30px rgba(40,50,120,.35);touch-action:pan-y;outline-offset:3px;user-select:none;-webkit-user-select:none;cursor:grab}
 :root[data-theme=dark] .l3-stage{background:radial-gradient(120% 95% at 50% 26%,#2B3454 0%,#1B2238 58%,#131A2C 100%)}
 @media (max-width:700px){.l3-stage{aspect-ratio:4/5}}
 .l3-stage.drag{cursor:grabbing}.l3-stage.hot{cursor:pointer}
@@ -6852,8 +6852,11 @@ const L3={
     let R;try{R=new T3.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){return this.flat(host,st)}
     const touch=matchMedia('(pointer:coarse)').matches;
     R.setPixelRatio(Math.min(touch?3:2.5,Math.max(devicePixelRatio||1,touch?1:1.5)));let fN=0,fS=0;R.outputEncoding=T3.sRGBEncoding;R.toneMapping=T3.NoToneMapping;R.localClippingEnabled=true;msg.hidden=true;
+    // soft real-time shadows from the key light onto an invisible floor (cheaper map on phones)
+    R.shadowMap.enabled=true;R.shadowMap.type=T3.PCFSoftShadowMap;
     const scene=new T3.Scene(),cam=new T3.PerspectiveCamera(34,1,.05,200);scene.environment=this.env(T3,R);
-    scene.add(new T3.HemisphereLight(0xffffff,0xb8b2d8,.42));const key=new T3.DirectionalLight(0xffffff,1.0);key.position.set(4,7,5);scene.add(key);const rim=new T3.DirectionalLight(0xd6e4ff,.4);rim.position.set(-6,2,-5);scene.add(rim);
+    scene.add(new T3.HemisphereLight(0xffffff,0xb8b2d8,.42));const key=new T3.DirectionalLight(0xfff6ea,1.15);key.position.set(4,7,5);key.castShadow=true;key.shadow.mapSize.set(touch?1024:2048,touch?1024:2048);key.shadow.bias=-.0004;key.shadow.normalBias=.03;key.shadow.radius=6;scene.add(key);scene.add(key.target);
+    const floor=new T3.Mesh(new T3.PlaneGeometry(1,1),new T3.ShadowMaterial({opacity:.16,transparent:true,depthWrite:false}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;floor.renderOrder=-1;scene.add(floor);const rim=new T3.DirectionalLight(0xd6e4ff,.4);rim.position.set(-6,2,-5);scene.add(rim);
     const shadow=new T3.Mesh(new T3.PlaneGeometry(1,1),new T3.MeshBasicMaterial({map:this.tex(T3,'shadow'),transparent:true,depthWrite:false,opacity:.5,toneMapped:false}));shadow.rotation.x=-Math.PI/2;scene.add(shadow);
     const halo=new T3.Sprite(new T3.SpriteMaterial({map:this.tex(T3,'glow'),transparent:true,depthWrite:false,opacity:0,toneMapped:false}));scene.add(halo);
     const planes=[new T3.Plane(),new T3.Plane()],ray=new T3.Raycaster(),oRay=new T3.Raycaster(),v2=new T3.Vector2(),v3=new T3.Vector3(),tmp=new T3.Vector3(),camL=new T3.Vector3();
@@ -6874,7 +6877,9 @@ const L3={
         if(o.userData.clip||(o.parent&&o.parent.userData.clip)){m.clippingPlanes=planes;m.clipIntersection=true}mats.push({m,o,gh:false})}});
       const [pi,ya]=M.view||[.3,.6];G.pitch=V.pitch=pi;G.yaw=ya;V.yaw=ya-.7;G.dist=home;V.dist=home*1.5;G.t.copy(M.c);V.t.copy(M.c);G.off=V.off=0;spin=!RM;setSpin();
       if(M.cut){const u=M.cut.u.map(a=>new T3.Vector3(...a).normalize());planes.forEach((pl,i)=>pl.normal.copy(u[i]).negate());cut=0;cutGoal=0;intro=setTimeout(()=>{cutGoal=M.cut.def;syncSl()},700)}
-      shadow.position.set(M.c.x,M.c.y-(M.ground||M.radius*.92),M.c.z);shadow.scale.setScalar(M.radius*3.1);shadow.visible=M.ground!==0;
+      shadow.position.set(M.c.x,M.c.y-(M.ground||M.radius*.92),M.c.z);floor.position.copy(shadow.position);floor.position.y+=.002;floor.scale.setScalar(M.radius*8);floor.visible=M.ground!==0;
+      {const r=M.radius*1.7,sc=key.shadow.camera;sc.left=sc.bottom=-r;sc.right=sc.top=r;sc.near=.1;sc.far=M.radius*12;sc.updateProjectionMatrix();key.target.position.copy(M.c);key.position.copy(M.c).add(tmp.set(.55,1,.45).normalize().multiplyScalar(M.radius*4));
+       M.group.traverse(o=>{if(o.isMesh&&!o.isInstancedMesh||o.isInstancedMesh){const m=[].concat(o.material)[0],solid=!!m&&!m.transparent&&m.visible!==false&&!m.isMeshBasicMaterial,flat=o.geometry&&o.geometry.type==='PlaneGeometry';o.castShadow=solid&&!flat;o.receiveShadow=solid}})}shadow.scale.setScalar(M.radius*3.1);shadow.visible=M.ground!==0;
       M.tags=M.tags||[];M.tags.forEach(t=>{t.minor=!L3.forLevel(meta,t.id)&&meta.parts.some(z=>z[0]===t.id)});tagsEl.innerHTML=M.tags.map(t=>{const lv=(meta.parts.find(z=>z[0]===t.id)||[])[3];return `<span class="l3-tag${lv==='A'?' ax':''}" data-part="${esc(t.id)}" style="--tc:${this.hex(st,t.id)}">${esc(t.name||name(t.id))}</span>`}).join('');
       this.chips(host,st,meta,(id,how)=>{stopTour();stopJourney();if(quiz)return;select(id,{how})});host.querySelector('.l3-intro').textContent=meta.intro;
       const ex=host.querySelector('.l3-extra');ex.innerHTML='';if(M.extra)M.extra(ex,()=>{need=true});
