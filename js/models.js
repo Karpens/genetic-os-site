@@ -1729,14 +1729,16 @@ LIB.health={title:['🧍','Body and health in 3D','Zoom from a cell to a whole o
 const num=n=>{const r=Math.round(n*100)/100;return (Object.is(r,-0)?0:r).toString().replace('-','−')};
 const poly=terms=>{let s='';for(const [k,t] of terms){const r=Math.round(k*100)/100;if(!r)continue;const neg=r<0,a=Math.abs(r),coef=t&&a===1?'':String(a);s+=s?(neg?' − ':' + '):(neg?'−':'');s+=coef+t}return s||'0'};
 // A square-grid board standing up in the xy plane, with axes, for graphs. Returns helpers to draw on it.
-const board=(T3,K,U=.5,R=6)=>{const W=R*2*U+.3,c=document.createElement('canvas');c.width=c.height=1024;const x=c.getContext('2d');x.fillStyle='#FFFFFF';x.fillRect(0,0,1024,1024);
-  const n=R*2,st=1024/(n+.6),o=st*.3;for(let i=0;i<=n;i++){x.strokeStyle=i===R?'#ADB5BD':'#E3E8F4';x.lineWidth=i===R?3:2;x.beginPath();x.moveTo(o+i*st,0);x.lineTo(o+i*st,1024);x.stroke();x.beginPath();x.moveTo(0,o+i*st);x.lineTo(1024,o+i*st);x.stroke()}
-  x.fillStyle='#868E96';x.font='600 26px Inter,sans-serif';x.textAlign='center';for(let i=-R+2;i<=R;i+=2){if(!i)continue;x.fillText(String(i).replace('-','−'),o+(i+R)*st,o+R*st+30);x.fillText(String(-i).replace('-','−'),o+R*st-22,o+(i+R)*st+9)}
-  const tx=new T3.CanvasTexture(c);tx.encoding=T3.sRGBEncoding;tx.anisotropy=8;K.put(null,new T3.Mesh(new T3.PlaneGeometry(W,W),new T3.MeshStandardMaterial({map:tx,roughness:.9})),{p:[0,0,-.04]});K.box(null,[0,0,-.1],[W+.12,W+.12,.1],0xDEE2E6,{});
-  K.arrow('axes',[-R*U-.1,0,0],[R*U+.25,0,0],0x1B2236,{w:.025});K.arrow('axes',[0,-R*U-.1,0],[0,R*U+.25,0],0x1B2236,{w:.025});txt(T3,K,'x',[R*U+.35,-.18,0],{bg:false,h:.28,part:'axes'});txt(T3,K,'y',[.2,R*U+.3,0],{bg:false,h:.28,part:'axes'});
+// The maths graph board: a dark glass panel with a lit grid (the same look as the 2D graphs), so the glowing curves stand out.
+const board=(T3,K,U=.5,R=6)=>{const W=R*2*U+.3,c=document.createElement('canvas');c.width=c.height=1024;const x=c.getContext('2d');const bgr=x.createRadialGradient(512,300,0,512,300,820);bgr.addColorStop(0,'#26306A');bgr.addColorStop(.6,'#151B3A');bgr.addColorStop(1,'#0B1026');x.fillStyle=bgr;x.fillRect(0,0,1024,1024);
+  const n=R*2,st=1024/(n+.6),o=st*.3;x.strokeStyle='rgba(150,170,255,.10)';x.lineWidth=1.5;for(let i=0;i<n;i++){const q=o+(i+.5)*st;x.beginPath();x.moveTo(q,0);x.lineTo(q,1024);x.stroke();x.beginPath();x.moveTo(0,q);x.lineTo(1024,q);x.stroke()}
+  for(let i=0;i<=n;i++){x.strokeStyle=i===R?'rgba(220,228,255,.75)':'rgba(150,170,255,.24)';x.lineWidth=i===R?3:2;x.beginPath();x.moveTo(o+i*st,0);x.lineTo(o+i*st,1024);x.stroke();x.beginPath();x.moveTo(0,o+i*st);x.lineTo(1024,o+i*st);x.stroke()}
+  x.fillStyle='#A9B3D6';x.font='600 26px Inter,sans-serif';x.textAlign='center';for(let i=-R+2;i<=R;i+=2){if(!i)continue;x.fillText(String(i).replace('-','−'),o+(i+R)*st,o+R*st+30);x.fillText(String(-i).replace('-','−'),o+R*st-22,o+(i+R)*st+9)}
+  const tx=new T3.CanvasTexture(c);tx.encoding=T3.sRGBEncoding;tx.anisotropy=8;K.put(null,new T3.Mesh(new T3.PlaneGeometry(W,W),new T3.MeshStandardMaterial({map:tx,roughness:.32,metalness:.15,emissive:0xffffff,emissiveMap:tx,emissiveIntensity:.35})),{p:[0,0,-.04]});K.box(null,[0,0,-.1],[W+.12,W+.12,.1],0x1A2147,{gloss:1});
+  K.arrow('axes',[-R*U-.1,0,0],[R*U+.25,0,0],0xB8C4FF,{w:.025});K.arrow('axes',[0,-R*U-.1,0],[0,R*U+.25,0],0xB8C4FF,{w:.025});txt(T3,K,'x',[R*U+.35,-.18,0],{bg:false,h:.28,part:'axes',c:'#7B93FF'});txt(T3,K,'y',[.2,R*U+.3,0],{bg:false,h:.28,part:'axes',c:'#7B93FF'});
   const lines={};const segs=(f,x0=-R-.2,x1=R+.2,dx=.03)=>{const out=[];let cur=[],py=null;for(let xx=x0;xx<=x1+1e-9;xx+=dx){const y=f(xx);if(!isFinite(y)||Math.abs(y)>R+.3){if(cur.length>1)out.push(cur);cur=[];py=null;continue}if(py!=null&&Math.abs(y-py)>2.5){if(cur.length>1)out.push(cur);cur=[]}cur.push([xx*U,y*U,.02]);py=y}if(cur.length>1)out.push(cur);return out};
-  const draw=(key,id,c,list,r=.04)=>{(lines[key]||[]).forEach(m=>{m.parent.remove(m);m.geometry.dispose()});const mt=K.mat(id,c,{gloss:1,mo:{emissive:c,emissiveIntensity:.2}});lines[key]=list.filter(p=>p.length>1).map(p=>{const m=new T3.Mesh(new T3.TubeGeometry(new T3.CatmullRomCurve3(p.map(q=>V(...q))),Math.min(700,p.length*2),r,8),mt);m.userData.part=id;K.put(id,m);return m})};
-  const dot=(id,c,r=.1)=>K.sph(id,[0,0,0],r,c,{gloss:1,mo:{emissive:c,emissiveIntensity:.25}});const at=(x,y)=>[x*U,y*U,.04];return {U,R,segs,draw,dot,at}};
+  const draw=(key,id,c,list,r=.04)=>{(lines[key]||[]).forEach(m=>{m.parent.remove(m);m.geometry.dispose()});const mt=K.mat(id,c,{gloss:1,mo:{emissive:c,emissiveIntensity:.6}});lines[key]=list.filter(p=>p.length>1).map(p=>{const m=new T3.Mesh(new T3.TubeGeometry(new T3.CatmullRomCurve3(p.map(q=>V(...q))),Math.min(700,p.length*2),r,8),mt);m.userData.part=id;K.put(id,m);return m})};
+  const dot=(id,c,r=.1)=>K.sph(id,[0,0,0],r,c,{gloss:1,mo:{emissive:c,emissiveIntensity:.55}});const at=(x,y)=>[x*U,y*U,.04];return {U,R,segs,draw,dot,at}};
 L3.lx.board=board;L3.lx.num=num;L3.lx.poly=poly;
 
 // ===== Graphs of functions =====
@@ -7683,9 +7685,11 @@ const r1=x=>Math.round(x*10)/10,r2=x=>Math.round(x*100)/100,sci=(x,d=2)=>{if(x==
 const dark=(K,c=0x101828)=>{K.lin=1;K.box(null,[0,-.05,0],[7,.1,4],c,{gloss:1})};
 const floor=(K,c=0xE9ECEF)=>{K.lin=1;K.box(null,[0,-.05,0],[7,.1,4],c,{gloss:1})};
 // a 2D graph board: board(T3,K,p,w,h,xl,yl) → {P(x,y), g, line(id,pts,c), clear()}
-const board=(T3,K,p,w,h,xl,yl,o={})=>{const g=K.grp(o.id||null,{p});K.box(o.id||null,[0,0,-.03],[w+.2,h+.2,.04],0xFFFFFF,{to:g,gloss:1});const P=(x,y)=>V(-w/2+x*w,-h/2+y*h,0);K.arrow(null,P(0,0).toArray(),P(1.03,0).toArray(),0x212529,{w:.01,to:g});K.arrow(null,P(0,0).toArray(),P(0,1.03).toArray(),0x212529,{w:.01,to:g});
+// A chart card inside a 3D scene: white glossy card with a faint graph-paper grid and a brand-coloured top edge; plotted lines glow softly.
+const board=(T3,K,p,w,h,xl,yl,o={})=>{const g=K.grp(o.id||null,{p});K.box(o.id||null,[0,0,-.03],[w+.2,h+.2,.04],0xFFFFFF,{to:g,gloss:1});K.box(null,[0,(h+.2)/2-.012,-.005],[w+.2,.024,.05],0x4361EE,{to:g,gloss:1,mo:{emissive:0x4361EE,emissiveIntensity:.35}});
+  {const gp=[],nx=10,ny=8;for(let i=1;i<nx;i++){const xx=-w/2+i*w/nx;gp.push(xx,-h/2,-.008,xx,h/2,-.008)}for(let j=1;j<ny;j++){const yy=-h/2+j*h/ny;gp.push(-w/2,yy,-.008,w/2,yy,-.008)}const gg=new T3.BufferGeometry();gg.setAttribute('position',new T3.Float32BufferAttribute(gp,3));g.add(new T3.LineSegments(gg,new T3.LineBasicMaterial({color:0xDCE3F5})))}const P=(x,y)=>V(-w/2+x*w,-h/2+y*h,0);K.arrow(null,P(0,0).toArray(),P(1.03,0).toArray(),0x212529,{w:.01,to:g});K.arrow(null,P(0,0).toArray(),P(0,1.03).toArray(),0x212529,{w:.01,to:g});
   txt(T3,K,xl,P(.85,-.09).toArray(),{h:.09,to:g,bg:false,c:'#495057'});txt(T3,K,yl,P(.08,1.07).toArray(),{h:.09,to:g,bg:false,c:'#495057'});const dyn=[];
-  return {g,P,line(id,pts,c,r=.016){if(pts.length<2){const q=pts[0]||[0,0];pts=[q,[q[0]+.002,q[1]]]}const m=K.tube(id,pts.map(q=>P(q[0],q[1])),r,c,{to:g,seg:Math.max(8,pts.length*2)});dyn.push(m);return m},clear(){dyn.forEach(m=>{g.remove(m);m.geometry.dispose()});dyn.length=0}}};
+  return {g,P,line(id,pts,c,r=.016){if(pts.length<2){const q=pts[0]||[0,0];pts=[q,[q[0]+.002,q[1]]]}const m=K.tube(id,pts.map(q=>P(q[0],q[1])),r,c,{to:g,seg:Math.max(8,pts.length*2),gloss:1,mo:{emissive:c,emissiveIntensity:.3}});dyn.push(m);return m},clear(){dyn.forEach(m=>{g.remove(m);m.geometry.dispose()});dyn.length=0}}};
 L3.lx.gboard=board;
 
 // ===== Particle physics: quarks and hadrons, antiparticles, exchange particles and Feynman diagrams, the Standard Model, accelerators =====

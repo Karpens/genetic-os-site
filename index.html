@@ -1798,6 +1798,13 @@ html.i18n .board-ui{display:none!important}
 .sc-heat{display:grid;grid-template-columns:repeat(28,1fr);gap:3px;margin:8px 0 4px}
 .sc-heat i{aspect-ratio:1;border-radius:3px;background:var(--bg2)}
 .sc-heat i.l1{background:color-mix(in srgb,var(--stain) 30%,var(--bg2))}.sc-heat i.l2{background:color-mix(in srgb,var(--stain) 60%,var(--bg2))}.sc-heat i.l3{background:var(--stain)}
+.act-mins i{box-shadow:0 6px 16px -8px color-mix(in srgb,var(--stain) 80%,transparent);transition:transform .25s cubic-bezier(.2,1.3,.3,1),filter .25s}
+.act-mins>div:hover i{transform:scaleY(1.06);filter:brightness(1.12) saturate(1.1)}
+.sc-bar i::after{background:linear-gradient(90deg,color-mix(in srgb,var(--c,var(--stain)) 70%,#fff),var(--c,var(--stain)));box-shadow:0 0 12px -2px color-mix(in srgb,var(--c,var(--stain)) 70%,transparent)}
+.sc-bar{transition:transform .2s}.sc-bar:hover{transform:translateX(2px)}
+.sc-heat i,.heat i{transition:transform .18s cubic-bezier(.2,1.3,.3,1),box-shadow .18s}
+.sc-heat i:hover,.heat i:hover{transform:scale(1.35);box-shadow:0 4px 12px -3px color-mix(in srgb,var(--stain) 70%,transparent);position:relative;z-index:1}
+.sc-heat i.l3,.heat i.l3{background:linear-gradient(135deg,color-mix(in srgb,var(--stain) 80%,#fff),var(--stain))}
 .sc-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .sc-list li{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:10px 12px;border-radius:14px;background:var(--bg);font-size:14px}
 .sc-list li a{color:var(--ink);font-weight:700;text-decoration:none}
@@ -2003,8 +2010,8 @@ html.i18n .board-ui{display:none!important}
 .pl-seg{display:flex;gap:6px;grid-column:1/-1}
 .pl-hint{grid-column:1/-1;margin:0;font-size:14px}
 .pl-info ul{margin:12px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14.5px;line-height:1.5}
-.sm-stage{border-radius:18px;overflow:hidden;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
-.sm-hud{position:absolute;left:12px;top:8px;right:12px;font:700 12.5px "Inter",sans-serif;color:var(--muted);pointer-events:none;text-shadow:0 1px 0 var(--bg)}
+.sm-stage{border-radius:22px;overflow:hidden;background:#080C1F;box-shadow:0 0 0 1px color-mix(in srgb,var(--stain) 14%,var(--line)),0 18px 40px -22px color-mix(in srgb,var(--stain) 45%,transparent)}
+.sm-hud{position:absolute;left:12px;top:10px;right:12px;font:700 12.5px "Inter",sans-serif;color:#C9D1F2;pointer-events:none;text-shadow:0 1px 6px rgba(0,0,0,.6);letter-spacing:.01em}
 .sm-bar{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
 .sm-bar button{width:42px;height:38px;border:0;border-radius:12px;background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink);font-size:16px;cursor:pointer}
 .sm-bar .sm-play{background:var(--stain);color:#fff;box-shadow:none;width:52px}
@@ -2016,7 +2023,7 @@ html.i18n .board-ui{display:none!important}
 .l3{display:flex;flex-direction:column;gap:12px}
 .l3-vars{margin:0}
 .l3-wrap{position:relative}
-.l3-stage{position:relative;aspect-ratio:16/9;max-height:74vh;border-radius:18px;overflow:hidden;background:radial-gradient(120% 95% at 50% 26%,#FFFFFF 0%,#EEF1FB 50%,#DCE2F3 100%);box-shadow:inset 0 0 0 1px var(--line);touch-action:pan-y;outline-offset:3px;user-select:none;-webkit-user-select:none;cursor:grab}
+.l3-stage{position:relative;aspect-ratio:16/9;max-height:74vh;border-radius:22px;overflow:hidden;background:radial-gradient(70% 55% at 50% 22%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 70%),linear-gradient(180deg,#F4F6FD 0%,#E9EDF9 58%,#D9DFF1 100%);box-shadow:inset 0 0 0 1px var(--line),inset 0 -80px 90px -70px rgba(67,97,238,.16),0 24px 48px -30px rgba(40,50,120,.35);touch-action:pan-y;outline-offset:3px;user-select:none;-webkit-user-select:none;cursor:grab}
 :root[data-theme=dark] .l3-stage{background:radial-gradient(120% 95% at 50% 26%,#2B3454 0%,#1B2238 58%,#131A2C 100%)}
 @media (max-width:700px){.l3-stage{aspect-ratio:4/5}}
 .l3-stage.drag{cursor:grabbing}.l3-stage.hot{cursor:pointer}
@@ -6392,7 +6399,7 @@ const Plot={
     box.querySelectorAll('input').forEach(i=>{const out=box.querySelector(`[data-v="${i.dataset.k}"]`);out.textContent=fmt(i.dataset.k,i.value);i.oninput=()=>{out.textContent=fmt(i.dataset.k,i.value);const k=i.dataset.k,to=+i.value,s=list.find(z=>z.k===k),from=i._v==null?+s.v:i._v;cancelAnimationFrame(i._r);
         // multi-step sliders glide to the new value so the graph morphs instead of jumping (switches like on/off snap)
         if(RM||(s.max-s.min)/s.st<=2||Math.abs(to-from)<=s.st*1.01){i._v=to;on(k,to);return}const t0=performance.now();
-        const run=()=>{const q=Math.min(1,(performance.now()-t0)/220),e=1-Math.pow(1-q,3),v=q<1?from+(to-from)*e:to;i._v=v;on(k,v);if(q<1)i._r=requestAnimationFrame(run)};run()}});
+        const whole=Number.isInteger(+s.st)&&Number.isInteger(+s.min),run=()=>{const q=Math.min(1,(performance.now()-t0)/220),e=1-Math.pow(1-q,3);let v=q<1?from+(to-from)*e:to;if(whole)v=Math.round((v-s.min)/s.st)*s.st+s.min;i._v=v;on(k,v);if(q<1)i._r=requestAnimationFrame(run)};run()}});
     return {set(k,v){const i=box.querySelector(`input[data-k="${k}"]`);if(i){i.value=v;box.querySelector(`[data-v="${k}"]`).textContent=fmt(k,v)}}}},
   shell(host,chips,cur){host.innerHTML=`<div class="pl">${chips?`<div class="pl-chips" role="tablist">${chips.map(([k,l])=>`<button type="button" role="tab" data-p="${k}" aria-selected="${k===cur}" class="${k===cur?'on':''}">${esc(l)}</button>`).join('')}</div>`:''}
     <div class="pl-eq" aria-live="polite"></div><div class="pl-board"><div class="pl-tools"></div></div><div class="pl-ctls"></div><div class="pl-info" aria-live="polite"></div></div>`;
@@ -6518,7 +6525,12 @@ const Sim={
     const cv=host.querySelector('canvas'),c=cv.getContext('2d'),hud=host.querySelector('.sm-hud'),play=host.querySelector('.sm-play');
     const R={cv,c,w:0,h:0,dpr:1,speed:1,on:!RM,vis:true,hud,ctls:host.querySelector('.pl-ctls'),info:host.querySelector('.pl-info'),chips:host.querySelector('.pl-chips'),
       fit(){const r=cv.parentNode.getBoundingClientRect(),w=Math.max(260,r.width),h=Math.round(Math.min(460,Math.max(230,w*(o.ratio||.55))));if(w===this.w&&h===this.h)return false;this.dpr=Math.min(2,devicePixelRatio||1);cv.width=w*this.dpr;cv.height=h*this.dpr;cv.style.height=h+'px';this.w=w;this.h=h;return true},
-      draw(){if(this.fit()&&o.resize)o.resize(this);c.setTransform(this.dpr,0,0,this.dpr,0,0);c.clearRect(0,0,this.w,this.h);o.draw(c,this,Plot.col())},
+      draw(){if(this.fit()&&o.resize)o.resize(this);const C=Plot.col();c.setTransform(this.dpr,0,0,this.dpr,0,0);c.clearRect(0,0,this.w,this.h);
+        // the same lit dark stage as the graphs; moving things glow softly in their own colour
+        const bg=c.createRadialGradient(this.w*.5,this.h*.15,0,this.w*.5,this.h*.15,Math.max(this.w,this.h)*.95);bg.addColorStop(0,Plot.mix(C.paper,C.stain,.16));bg.addColorStop(.55,C.paper);bg.addColorStop(1,C.bg);c.fillStyle=bg;c.fillRect(0,0,this.w,this.h);
+        const fl=c.fill,st=c.stroke;c.fill=function(...a){if(typeof this.fillStyle==='string'&&this.fillStyle[0]==='#'&&!this.shadowBlur){this.shadowBlur=10;this.shadowColor=Plot.alpha(this.fillStyle,.5);fl.apply(this,a);this.shadowBlur=0}else fl.apply(this,a)};
+        c.stroke=function(...a){if(this.lineWidth>=2.4&&typeof this.strokeStyle==='string'&&this.strokeStyle[0]==='#'&&!this.shadowBlur){this.shadowBlur=12;this.shadowColor=Plot.alpha(this.strokeStyle,.5);st.apply(this,a);this.shadowBlur=0}else st.apply(this,a)};
+        try{o.draw(c,this,C)}finally{c.fill=fl;c.stroke=st;c.shadowBlur=0}},
       setPlay(v){this.on=v;play.textContent=v?'⏸':'▶';play.setAttribute('aria-label',v?T('Pause'):T('Play'))}};
     R.setPlay(R.on);play.onclick=()=>R.setPlay(!R.on);
     host.querySelector('[data-step]').onclick=()=>{R.setPlay(false);for(let i=0;i<6;i++)o.step(1/60,R);R.draw()};
@@ -6852,8 +6864,11 @@ const L3={
     let R;try{R=new T3.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){return this.flat(host,st)}
     const touch=matchMedia('(pointer:coarse)').matches;
     R.setPixelRatio(Math.min(touch?3:2.5,Math.max(devicePixelRatio||1,touch?1:1.5)));let fN=0,fS=0;R.outputEncoding=T3.sRGBEncoding;R.toneMapping=T3.NoToneMapping;R.localClippingEnabled=true;msg.hidden=true;
+    // soft real-time shadows from the key light onto an invisible floor (cheaper map on phones)
+    R.shadowMap.enabled=true;R.shadowMap.type=T3.PCFSoftShadowMap;
     const scene=new T3.Scene(),cam=new T3.PerspectiveCamera(34,1,.05,200);scene.environment=this.env(T3,R);
-    scene.add(new T3.HemisphereLight(0xffffff,0xb8b2d8,.42));const key=new T3.DirectionalLight(0xffffff,1.0);key.position.set(4,7,5);scene.add(key);const rim=new T3.DirectionalLight(0xd6e4ff,.4);rim.position.set(-6,2,-5);scene.add(rim);
+    scene.add(new T3.HemisphereLight(0xffffff,0xb8b2d8,.42));const key=new T3.DirectionalLight(0xfff6ea,1.15);key.position.set(4,7,5);key.castShadow=true;key.shadow.mapSize.set(touch?1024:2048,touch?1024:2048);key.shadow.bias=-.0004;key.shadow.normalBias=.03;key.shadow.radius=6;scene.add(key);scene.add(key.target);
+    const floor=new T3.Mesh(new T3.PlaneGeometry(1,1),new T3.ShadowMaterial({opacity:.16,transparent:true,depthWrite:false}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;floor.renderOrder=-1;scene.add(floor);const rim=new T3.DirectionalLight(0xd6e4ff,.4);rim.position.set(-6,2,-5);scene.add(rim);
     const shadow=new T3.Mesh(new T3.PlaneGeometry(1,1),new T3.MeshBasicMaterial({map:this.tex(T3,'shadow'),transparent:true,depthWrite:false,opacity:.5,toneMapped:false}));shadow.rotation.x=-Math.PI/2;scene.add(shadow);
     const halo=new T3.Sprite(new T3.SpriteMaterial({map:this.tex(T3,'glow'),transparent:true,depthWrite:false,opacity:0,toneMapped:false}));scene.add(halo);
     const planes=[new T3.Plane(),new T3.Plane()],ray=new T3.Raycaster(),oRay=new T3.Raycaster(),v2=new T3.Vector2(),v3=new T3.Vector3(),tmp=new T3.Vector3(),camL=new T3.Vector3();
@@ -6874,7 +6889,9 @@ const L3={
         if(o.userData.clip||(o.parent&&o.parent.userData.clip)){m.clippingPlanes=planes;m.clipIntersection=true}mats.push({m,o,gh:false})}});
       const [pi,ya]=M.view||[.3,.6];G.pitch=V.pitch=pi;G.yaw=ya;V.yaw=ya-.7;G.dist=home;V.dist=home*1.5;G.t.copy(M.c);V.t.copy(M.c);G.off=V.off=0;spin=!RM;setSpin();
       if(M.cut){const u=M.cut.u.map(a=>new T3.Vector3(...a).normalize());planes.forEach((pl,i)=>pl.normal.copy(u[i]).negate());cut=0;cutGoal=0;intro=setTimeout(()=>{cutGoal=M.cut.def;syncSl()},700)}
-      shadow.position.set(M.c.x,M.c.y-(M.ground||M.radius*.92),M.c.z);shadow.scale.setScalar(M.radius*3.1);shadow.visible=M.ground!==0;
+      shadow.position.set(M.c.x,M.c.y-(M.ground||M.radius*.92),M.c.z);floor.position.copy(shadow.position);floor.position.y+=.002;floor.scale.setScalar(M.radius*8);floor.visible=M.ground!==0;
+      {const r=M.radius*1.7,sc=key.shadow.camera;sc.left=sc.bottom=-r;sc.right=sc.top=r;sc.near=.1;sc.far=M.radius*12;sc.updateProjectionMatrix();key.target.position.copy(M.c);key.position.copy(M.c).add(tmp.set(.55,1,.45).normalize().multiplyScalar(M.radius*4));
+       M.group.traverse(o=>{if(o.isMesh&&!o.isInstancedMesh||o.isInstancedMesh){const m=[].concat(o.material)[0],solid=!!m&&!m.transparent&&m.visible!==false&&!m.isMeshBasicMaterial,flat=o.geometry&&o.geometry.type==='PlaneGeometry';o.castShadow=solid&&!flat;o.receiveShadow=solid}})}shadow.scale.setScalar(M.radius*3.1);shadow.visible=M.ground!==0;
       M.tags=M.tags||[];M.tags.forEach(t=>{t.minor=!L3.forLevel(meta,t.id)&&meta.parts.some(z=>z[0]===t.id)});tagsEl.innerHTML=M.tags.map(t=>{const lv=(meta.parts.find(z=>z[0]===t.id)||[])[3];return `<span class="l3-tag${lv==='A'?' ax':''}" data-part="${esc(t.id)}" style="--tc:${this.hex(st,t.id)}">${esc(t.name||name(t.id))}</span>`}).join('');
       this.chips(host,st,meta,(id,how)=>{stopTour();stopJourney();if(quiz)return;select(id,{how})});host.querySelector('.l3-intro').textContent=meta.intro;
       const ex=host.querySelector('.l3-extra');ex.innerHTML='';if(M.extra)M.extra(ex,()=>{need=true});
