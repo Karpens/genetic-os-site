@@ -72,6 +72,22 @@
    "level": "GCSE/A-level",
    "topic": "binary search",
    "format": "visual experiment"
+  },
+  {
+   "date": "2026-12-12",
+   "slug": "tsunami",
+   "subject": "geography",
+   "level": "GCSE",
+   "topic": "tsunamis",
+   "format": "cinematic 3D diorama"
+  },
+  {
+   "date": "2026-12-13",
+   "slug": "milgram",
+   "subject": "psychology",
+   "level": "A-level",
+   "topic": "Milgram obedience study",
+   "format": "data story with 3D shock generator"
   }
  ]
 }
