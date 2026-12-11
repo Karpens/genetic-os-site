@@ -89,5 +89,31 @@
   "tiktok_caption": "Would you give a stranger 450 V? ⚡ Milgram's obedience study #psychology #alevelpsychology #milgram #studytok #revision #fullmarks",
   "video": "https://raw.githubusercontent.com/Karpens/genetic-os-site/claude/epic-babbage-0tron3-ig-media/motion/videos/milgram.mp4",
   "cover": "https://raw.githubusercontent.com/Karpens/genetic-os-site/claude/epic-babbage-0tron3-ig-media/motion/videos/milgram.jpg"
+ },
+ {
+  "slug": "skydive",
+  "date": "2026-12-14",
+  "subject": "physics",
+  "level": "GCSE",
+  "topic": "terminal velocity",
+  "format": "3D skydive with live velocity-time graph",
+  "key": "A skydiver at 200 km/h stops speeding up",
+  "caption": "A skydiver at 200 km/h stops speeding up 🪂 Gravity didn't switch off, so why?\n\nAt the jump, weight is the only big force, so she accelerates. The faster she falls, the bigger the air resistance, so the resultant force and the acceleration get smaller. After about 12 s, air resistance = weight: forces balanced, resultant force zero, constant speed. That's terminal velocity. Opening the parachute increases the area, so air resistance is bigger than weight, the resultant force points up and she slows down until the forces balance again at a much lower terminal velocity.\n\nFor GCSE Physics (forces and motion) – check the topic is on your exam board's current specification.\n\nNotes, exam-style questions and 300+ topics in 3D: search “Full Marks Revision” on the App Store (link in bio).\n\n#physics #gcsephysics #terminalvelocity #forces #skydiving #revision #studygram #fullmarks",
+  "tiktok_caption": "A skydiver at 200 km/h stops speeding up 🪂 Terminal velocity explained #physics #gcse #gcsephysics #studytok #revision #fullmarks",
+  "video": "https://raw.githubusercontent.com/Karpens/genetic-os-site/claude/epic-babbage-0tron3-ig-media/motion/videos/skydive.mp4",
+  "cover": "https://raw.githubusercontent.com/Karpens/genetic-os-site/claude/epic-babbage-0tron3-ig-media/motion/videos/skydive.jpg"
+ },
+ {
+  "slug": "carbon",
+  "date": "2026-12-15",
+  "subject": "chemistry",
+  "level": "GCSE",
+  "topic": "diamond and graphite (giant covalent structures)",
+  "format": "3D crystal lattice comparison",
+  "key": "Your pencil and a diamond ring are the same atom",
+  "caption": "Your pencil and a diamond ring are the same atom: carbon 💎✏️\n\nDiamond: each carbon forms 4 strong covalent bonds in a rigid 3D giant covalent structure. To scratch or melt it you'd have to break lots of strong bonds, so it's very hard with a very high melting point. It doesn't conduct electricity.\n\nGraphite: each carbon bonds to only 3 others, making flat layers of hexagons with only weak forces between the layers, so the layers slide. That makes it soft and slippery (and it leaves a mark on paper). The spare 4th electron is delocalised, so graphite conducts electricity.\n\nFor GCSE Chemistry (structure and bonding) – check the topic is on your exam board's current specification.\n\nNotes, exam-style questions and 300+ topics in 3D: search “Full Marks Revision” on the App Store (link in bio).\n\n#chemistry #gcsechemistry #bonding #diamond #graphite #revision #studygram #fullmarks",
+  "tiktok_caption": "Your pencil and a diamond ring are the same atom 💎✏️ Diamond vs graphite #chemistry #gcse #gcsechemistry #studytok #revision #fullmarks",
+  "video": "https://raw.githubusercontent.com/Karpens/genetic-os-site/claude/epic-babbage-0tron3-ig-media/motion/videos/carbon.mp4",
+  "cover": "https://raw.githubusercontent.com/Karpens/genetic-os-site/claude/epic-babbage-0tron3-ig-media/motion/videos/carbon.jpg"
  }
 ]

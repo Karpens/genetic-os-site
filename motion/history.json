@@ -88,6 +88,22 @@
    "level": "A-level",
    "topic": "Milgram obedience study",
    "format": "data story with 3D shock generator"
+  },
+  {
+   "date": "2026-12-14",
+   "slug": "skydive",
+   "subject": "physics",
+   "level": "GCSE",
+   "topic": "terminal velocity",
+   "format": "3D skydive with live velocity-time graph"
+  },
+  {
+   "date": "2026-12-15",
+   "slug": "carbon",
+   "subject": "chemistry",
+   "level": "GCSE",
+   "topic": "diamond and graphite (giant covalent structures)",
+   "format": "3D crystal lattice comparison"
   }
  ]
 }
