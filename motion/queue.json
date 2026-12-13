@@ -115,5 +115,31 @@
   "tiktok_caption": "Your pencil and a diamond ring are the same atom 💎✏️ Diamond vs graphite #chemistry #gcse #gcsechemistry #studytok #revision #fullmarks",
   "video": "https://raw.githubusercontent.com/Karpens/genetic-os-site/claude/epic-babbage-0tron3-ig-media/motion/videos/carbon.mp4",
   "cover": "https://raw.githubusercontent.com/Karpens/genetic-os-site/claude/epic-babbage-0tron3-ig-media/motion/videos/carbon.jpg"
+ },
+ {
+  "slug": "bell",
+  "date": "2026-12-16",
+  "subject": "maths",
+  "level": "A-level",
+  "topic": "normal distribution (68–95–99.7)",
+  "format": "3D Galton board simulation",
+  "key": "1,000 balls, random pegs, and always the same shape",
+  "caption": "1,000 balls, random pegs, and always the same shape 🔔\n\nAt every peg a ball goes left or right, 50/50. Most balls get a mix of lefts and rights, so they land near the middle; landing at the edge needs (almost) every bounce the same way, which is rare (all 10 right: 1 in 1024). The result is a bell curve: the normal distribution, set by just two numbers, the mean μ (centre) and the standard deviation σ (spread). About 68% of values lie within ±1σ of the mean, 95% within ±2σ and 99.7% within ±3σ.\n\nFor A-level Maths (statistics: the normal distribution) – check the topic is on your exam board's current specification.\n\nNotes, exam-style questions and 300+ topics in 3D: search “Full Marks Revision” on the App Store (link in bio).\n\n#maths #alevelmaths #statistics #normaldistribution #probability #revision #studygram #fullmarks",
+  "tiktok_caption": "1,000 balls, random pegs, always the same shape 🔔 The normal distribution #maths #alevelmaths #statistics #studytok #revision #fullmarks",
+  "video": "https://raw.githubusercontent.com/Karpens/genetic-os-site/claude/epic-babbage-0tron3-ig-media/motion/videos/bell.mp4",
+  "cover": "https://raw.githubusercontent.com/Karpens/genetic-os-site/claude/epic-babbage-0tron3-ig-media/motion/videos/bell.jpg"
+ },
+ {
+  "slug": "germ",
+  "date": "2026-12-17",
+  "subject": "biology",
+  "level": "GCSE",
+  "topic": "antibiotic resistance (natural selection)",
+  "format": "3D petri dish population simulation",
+  "key": "One resistant bacterium survives",
+  "caption": "One resistant bacterium survives. In ideal conditions, 12 hours later there could be billions 🦠\n\nA bacterial population isn't identical: random mutations can make a few bacteria resistant to an antibiotic. The antibiotic kills the non-resistant bacteria, but the resistant ones survive and reproduce. Bacteria can divide as often as every 20 minutes, so the resistant strain spreads fast. That's natural selection in real time. Strains like MRSA are resistant to several antibiotics. To slow it down: no antibiotics for viral infections, and take antibiotics exactly as prescribed.\n\nFor GCSE Biology (infection and response / evolution) – check the topic is on your exam board's current specification.\n\nNotes, exam-style questions and 300+ topics in 3D: search “Full Marks Revision” on the App Store (link in bio).\n\n#biology #gcsebiology #antibiotics #bacteria #naturalselection #revision #studygram #fullmarks",
+  "tiktok_caption": "One resistant bacterium survives… 🦠 How antibiotic resistance spreads #biology #gcse #gcsebiology #studytok #revision #fullmarks",
+  "video": "https://raw.githubusercontent.com/Karpens/genetic-os-site/claude/epic-babbage-0tron3-ig-media/motion/videos/germ.mp4",
+  "cover": "https://raw.githubusercontent.com/Karpens/genetic-os-site/claude/epic-babbage-0tron3-ig-media/motion/videos/germ.jpg"
  }
 ]

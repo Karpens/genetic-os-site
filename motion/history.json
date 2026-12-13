@@ -104,6 +104,22 @@
    "level": "GCSE",
    "topic": "diamond and graphite (giant covalent structures)",
    "format": "3D crystal lattice comparison"
+  },
+  {
+   "date": "2026-12-16",
+   "slug": "bell",
+   "subject": "maths",
+   "level": "A-level",
+   "topic": "normal distribution (68–95–99.7)",
+   "format": "3D Galton board simulation"
+  },
+  {
+   "date": "2026-12-17",
+   "slug": "germ",
+   "subject": "biology",
+   "level": "GCSE",
+   "topic": "antibiotic resistance (natural selection)",
+   "format": "3D petri dish population simulation"
   }
  ]
 }
