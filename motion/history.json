@@ -120,6 +120,22 @@
    "level": "GCSE",
    "topic": "antibiotic resistance (natural selection)",
    "format": "3D petri dish population simulation"
+  },
+  {
+   "date": "2026-12-18",
+   "slug": "orbit",
+   "subject": "physics",
+   "level": "A-level",
+   "topic": "orbits and free fall (ISS, Newton's cannon)",
+   "format": "3D space cinematic"
+  },
+  {
+   "date": "2026-12-19",
+   "slug": "breakeven",
+   "subject": "business",
+   "level": "A-level",
+   "topic": "break-even analysis",
+   "format": "3D break-even chart case study"
   }
  ]
 }

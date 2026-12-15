@@ -141,5 +141,31 @@
   "tiktok_caption": "One resistant bacterium survives… 🦠 How antibiotic resistance spreads #biology #gcse #gcsebiology #studytok #revision #fullmarks",
   "video": "https://raw.githubusercontent.com/Karpens/genetic-os-site/claude/epic-babbage-0tron3-ig-media/motion/videos/germ.mp4",
   "cover": "https://raw.githubusercontent.com/Karpens/genetic-os-site/claude/epic-babbage-0tron3-ig-media/motion/videos/germ.jpg"
+ },
+ {
+  "slug": "orbit",
+  "date": "2026-12-18",
+  "subject": "physics",
+  "level": "A-level",
+  "topic": "orbits and free fall (ISS, Newton's cannon)",
+  "format": "3D space cinematic",
+  "key": "The ISS is falling at about 28,000 km/h",
+  "caption": "The ISS is falling at about 28,000 km/h, and it never hits the ground 🛰️\n\nAt about 400 km up, gravity is still roughly 90% as strong as at the surface (g ≈ 8.7 N/kg vs 9.8 N/kg). Newton's cannon explains why it stays up: fire a cannonball sideways and it lands further away the faster it goes. Fire it fast enough and the Earth curves away beneath it as fast as it falls, so it's in orbit. The ISS goes round about every 90 minutes. Gravity provides the centripetal force, and the station and astronauts fall together, so the astronauts float. It's free fall, not zero gravity.\n\nFor A-level Physics (gravitational fields and circular motion) – check the topic is on your exam board's current specification.\n\nNotes, exam-style questions and 300+ topics in 3D: search “Full Marks Revision” on the App Store (link in bio).\n\n#physics #alevelphysics #space #iss #gravity #revision #studygram #fullmarks",
+  "tiktok_caption": "The ISS is falling at 28,000 km/h and never hits the ground 🛰️ #physics #alevelphysics #space #studytok #revision #fullmarks",
+  "video": "https://raw.githubusercontent.com/Karpens/genetic-os-site/claude/epic-babbage-0tron3-ig-media/motion/videos/orbit.mp4",
+  "cover": "https://raw.githubusercontent.com/Karpens/genetic-os-site/claude/epic-babbage-0tron3-ig-media/motion/videos/orbit.jpg"
+ },
+ {
+  "slug": "breakeven",
+  "date": "2026-12-19",
+  "subject": "business",
+  "level": "A-level",
+  "topic": "break-even analysis",
+  "format": "3D break-even chart case study",
+  "key": "This coffee cart sells 100 cups a week and still loses money",
+  "caption": "This coffee cart sells 100 cups a week and still loses money ☕\n\nFixed costs: £300 a week (rent + machine), however many cups it sells. Variable cost: £1 per cup. Price: £3. So each cup gives a contribution of £3 − £1 = £2 towards fixed costs. Break-even = fixed costs ÷ contribution per unit = £300 ÷ £2 = 150 cups. At 100 cups it makes a £100 loss (revenue £300, costs £400). At 200 cups the margin of safety is 50 cups and profit is £100.\n\nFor A-level Business (break-even analysis) – check the topic is on your exam board's current specification.\n\nNotes, exam-style questions and 300+ topics in 3D: search “Full Marks Revision” on the App Store (link in bio).\n\n#business #alevelbusiness #breakeven #economics #entrepreneur #revision #studygram #fullmarks",
+  "tiktok_caption": "Sells 100 coffees a week and still loses money ☕ Break-even explained #business #alevelbusiness #breakeven #studytok #revision #fullmarks",
+  "video": "https://raw.githubusercontent.com/Karpens/genetic-os-site/claude/epic-babbage-0tron3-ig-media/motion/videos/breakeven.mp4",
+  "cover": "https://raw.githubusercontent.com/Karpens/genetic-os-site/claude/epic-babbage-0tron3-ig-media/motion/videos/breakeven.jpg"
  }
 ]
