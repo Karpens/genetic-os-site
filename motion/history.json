@@ -136,6 +136,22 @@
    "level": "A-level",
    "topic": "break-even analysis",
    "format": "3D break-even chart case study"
+  },
+  {
+   "date": "2026-12-20",
+   "slug": "binary",
+   "subject": "computer science",
+   "level": "GCSE",
+   "topic": "binary and place values (bits, bytes, overflow)",
+   "format": "3D finger-bit counter"
+  },
+  {
+   "date": "2026-12-21",
+   "slug": "greenhouse",
+   "subject": "geography",
+   "level": "GCSE",
+   "topic": "the greenhouse effect and climate change",
+   "format": "3D atmosphere radiation simulation"
   }
  ]
 }

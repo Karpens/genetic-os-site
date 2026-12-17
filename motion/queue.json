@@ -167,5 +167,31 @@
   "tiktok_caption": "Sells 100 coffees a week and still loses money ☕ Break-even explained #business #alevelbusiness #breakeven #studytok #revision #fullmarks",
   "video": "https://raw.githubusercontent.com/Karpens/genetic-os-site/claude/epic-babbage-0tron3-ig-media/motion/videos/breakeven.mp4",
   "cover": "https://raw.githubusercontent.com/Karpens/genetic-os-site/claude/epic-babbage-0tron3-ig-media/motion/videos/breakeven.jpg"
+ },
+ {
+  "slug": "binary",
+  "date": "2026-12-20",
+  "subject": "computer science",
+  "level": "GCSE",
+  "topic": "binary and place values (bits, bytes, overflow)",
+  "format": "3D finger-bit counter",
+  "key": "You can count to 1,023 on your fingers",
+  "caption": "You can count to 1,023 on your fingers 🖐️🖐️\n\nTreat each finger as a bit: down = 0, up = 1. Each finger has a place value that doubles: 1, 2, 4, 8, 16, … 512. To make a number, add the values of the fingers that are up: 5 = 4 + 1, 19 = 16 + 2 + 1. All 10 up = 2¹⁰ − 1 = 1,023. One byte (8 bits) stores 2⁸ = 256 values, from 0 to 255. Add 1 to a full byte (11111111) and it overflows back to 0.\n\nFor GCSE Computer Science (data representation: binary) – check the topic is on your exam board's current specification.\n\nNotes, exam-style questions and 300+ topics in 3D: search “Full Marks Revision” on the App Store (link in bio).\n\n#computerscience #gcsecomputerscience #binary #coding #programming #revision #studygram #fullmarks",
+  "tiktok_caption": "You can count to 1,023 on your fingers 🖐️ Binary explained #computerscience #gcse #binary #coding #studytok #fullmarks",
+  "video": "https://raw.githubusercontent.com/Karpens/genetic-os-site/claude/epic-babbage-0tron3-ig-media/motion/videos/binary.mp4",
+  "cover": "https://raw.githubusercontent.com/Karpens/genetic-os-site/claude/epic-babbage-0tron3-ig-media/motion/videos/binary.jpg"
+ },
+ {
+  "slug": "greenhouse",
+  "date": "2026-12-21",
+  "subject": "geography",
+  "level": "GCSE",
+  "topic": "the greenhouse effect and climate change",
+  "format": "3D atmosphere radiation simulation",
+  "key": "Without the greenhouse effect, Earth would average about −18 °C",
+  "caption": "Without the greenhouse effect, Earth would average about −18 °C. Instead it's around 15 °C 🌍\n\nSunlight is mostly short-wave radiation: it passes through the atmosphere and warms the ground. The warm Earth gives off long-wave infrared. Greenhouse gases (carbon dioxide, methane, water vapour) absorb some of this infrared and re-emit it in all directions, including back down, so the lower atmosphere stays warmer. That's the natural greenhouse effect, and we need it. Burning fossil fuels has raised CO₂ from about 280 ppm before the Industrial Revolution to over 420 ppm today. More greenhouse gas traps more heat: the enhanced greenhouse effect, driving global warming.\n\nFor GCSE Geography (climate change) – check the topic is on your exam board's current specification.\n\nNotes, exam-style questions and 300+ topics in 3D: search “Full Marks Revision” on the App Store (link in bio).\n\n#geography #gcsegeography #climatechange #greenhouseeffect #globalwarming #revision #studygram #fullmarks",
+  "tiktok_caption": "Without it, Earth would be −18 °C 🌍 The greenhouse effect explained #geography #gcse #climatechange #studytok #revision #fullmarks",
+  "video": "https://raw.githubusercontent.com/Karpens/genetic-os-site/claude/epic-babbage-0tron3-ig-media/motion/videos/greenhouse.mp4",
+  "cover": "https://raw.githubusercontent.com/Karpens/genetic-os-site/claude/epic-babbage-0tron3-ig-media/motion/videos/greenhouse.jpg"
  }
 ]
